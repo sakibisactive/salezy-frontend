@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="51.9233" height="51.9233" viewBox="0 0 51.9233 51.9233" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Icon/Smart Watches" clip-path="url(#clip0_3_8)">
+<path id="Vector" d="M32.452 12.9808H19.4712C15.8867 12.9808 12.9808 15.8867 12.9808 19.4712V32.4521C12.9808 36.0366 15.8867 38.9425 19.4712 38.9425H32.452C36.0366 38.9425 38.9424 36.0366 38.9424 32.4521V19.4712C38.9424 15.8867 36.0366 12.9808 32.452 12.9808Z" stroke="#2B7FFF" stroke-width="2.16347" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Vector_2" d="M19.4712 38.9424V45.4329H32.452V38.9424" stroke="#2B7FFF" stroke-width="2.16347" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Vector_3" d="M19.4712 12.9808V6.49042H32.452V12.9808" stroke="#2B7FFF" stroke-width="2.16347" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="Frame 724">
+<line id="Line 11" x1="22.4074" y1="19.4713" x2="22.4074" y2="31.3703" stroke="#2B7FFF" stroke-width="2.16347" stroke-linecap="round"/>
+<line id="Line 10" x1="26.7343" y1="24.8799" x2="26.7343" y2="31.3703" stroke="#2B7FFF" stroke-width="2.16347" stroke-linecap="round"/>
+<line id="Line 9" x1="31.0612" y1="22.7164" x2="31.0612" y2="31.3703" stroke="#2B7FFF" stroke-width="2.16347" stroke-linecap="round"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_3_8">
+<rect width="51.9233" height="51.9233" fill="white"/>
+</clipPath>
+</defs>
+</svg>

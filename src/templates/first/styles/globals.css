@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+
+  --font-sans: var(--font-public-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-logo: var(--font-audiowide), ui-sans-serif, system-ui, sans-serif;
+
+  --text-2xs: 0.625rem;
+  --text-2xs--line-height: 0.9375rem;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.125rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.3125rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5rem;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.6875rem;
+  --text-h2: 2.5rem;
+  --text-h2--line-height: 1.2;
+
+  --text-section-title: 1.5rem;
+  --text-section-title--line-height: 1.2;
+
+  --color-brand: #2b7fff;
+  --color-brand-bright: #007cfb;
+  --color-brand-navy: #162456;
+  --color-brand-sky: #2da5f3;
+  --color-brand-deep: #052f4a;
+
+  --color-ink-10: #f0f2f6;
+  --color-ink-20: #d9ddea;
+  --color-ink-30: #c1c7de;
+  --color-ink-50: #8c92ab;
+  --color-ink-60: #737992;
+  --color-ink-70: #5b6178;
+  --color-ink-80: #454a5f;
+  --color-ink-900: #191c1f;
+  --color-ink-black: #1e2022;
+  --color-ink-title: #1e202c;
+  --color-ink-contrast: #141414;
+
+  --color-surface: #ffffff;
+  --color-surface-50: #f2f4f5;
+  --color-surface-100: #f1f3f7;
+  --color-surface-200: #e1e4ed;
+  --color-surface-muted: #f5f5f5;
+
+  --color-line: #a6acc4;
+
+  --color-info: #3370ff;
+  --color-info-light: #eef5ff;
+  --color-warning: #ebc80c;
+  --color-warning-light: #efd33d;
+  --color-amber: #f0b100;
+  --color-heat: #b85e09;
+  --color-slate-muted: #6d758f;
+
+  --shadow-card: 0 4px 12px 0 rgb(0 0 0 / 0.05), 0 1px 3px 0 rgb(0 0 0 / 0.07);
+  --shadow-subtle: 0 1px 4px 0 rgb(25 33 61 / 0.08);
+
+  --container-page: 90rem;
+  --container-content: 75rem;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  @apply bg-surface text-ink-80 font-sans antialiased;
+}

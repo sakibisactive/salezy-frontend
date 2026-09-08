@@ -1,0 +1,10 @@
+export type * from "./api";
+export type * from "./blogs";
+export type * from "./categories";
+export type * from "./footer";
+export type * from "./navigation";
+export type * from "./partners";
+export type * from "./products";
+export type * from "./testimonials";
+export type * from "./user";
+export type * from "./widgets";

@@ -1,0 +1,227 @@
+"use client";
+
+import Link from "next/link";
+import { useCheckoutStore } from "@/templates/second/store/useCheckoutStore";
+import { mockDistricts } from "@/templates/second/lib/mock/checkout";
+import { ReturnArrowIcon, ChevronDownIcon } from "./icons";
+
+interface CheckoutAddressFormProps {
+  returnHref?: string;
+  districts?: typeof mockDistricts;
+  className?: string;
+}
+
+export default function CheckoutAddressForm({
+  returnHref = "/cart",
+  districts = mockDistricts,
+  className = "",
+}: CheckoutAddressFormProps) {
+  const formData = useCheckoutStore((state) => state.formData);
+  const errors = useCheckoutStore((state) => state.errors);
+  const setField = useCheckoutStore((state) => state.setField);
+
+  return (
+    <div className={`flex flex-col gap-6 w-full ${className}`}>
+      {/* Form Container Card */}
+      <div className="flex flex-col gap-6 rounded-xl border border-[#A6ACC4] bg-white p-6 sm:p-8 shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
+        <form className="flex flex-col gap-5 sm:gap-6" noValidate onSubmit={(e) => e.preventDefault()}>
+          {/* Row 1: First Name & Last Name */}
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6">
+            {/* First Name */}
+            <div className="flex flex-col gap-2">
+              <label htmlFor="firstName" className="text-sm sm:text-base font-semibold text-ink">
+                First Name<span className="text-brand">*</span>
+              </label>
+              <input
+                id="firstName"
+                type="text"
+                value={formData.firstName}
+                onChange={(e) => setField("firstName", e.target.value)}
+                placeholder="Enter your first name"
+                className={`h-14 w-full rounded-lg border bg-white px-4 text-base text-ink placeholder:text-[#727891] transition-colors focus:outline-none ${
+                  errors.firstName
+                    ? "border-danger ring-1 ring-danger/30"
+                    : "border-[#A6ACC4] focus:border-brand"
+                }`}
+              />
+              {errors.firstName && (
+                <span className="text-xs font-medium text-danger">{errors.firstName}</span>
+              )}
+            </div>
+
+            {/* Last Name */}
+            <div className="flex flex-col gap-2">
+              <label htmlFor="lastName" className="text-sm sm:text-base font-semibold text-ink">
+                Last Name<span className="text-brand">*</span>
+              </label>
+              <input
+                id="lastName"
+                type="text"
+                value={formData.lastName}
+                onChange={(e) => setField("lastName", e.target.value)}
+                placeholder="Enter your last name"
+                className={`h-14 w-full rounded-lg border bg-white px-4 text-base text-ink placeholder:text-[#727891] transition-colors focus:outline-none ${
+                  errors.lastName
+                    ? "border-danger ring-1 ring-danger/30"
+                    : "border-[#A6ACC4] focus:border-brand"
+                }`}
+              />
+              {errors.lastName && (
+                <span className="text-xs font-medium text-danger">{errors.lastName}</span>
+              )}
+            </div>
+          </div>
+
+          {/* Row 2: Address */}
+          <div className="flex flex-col gap-2">
+            <label htmlFor="address" className="text-sm sm:text-base font-semibold text-ink">
+              Address<span className="text-brand">*</span>
+            </label>
+            <input
+              id="address"
+              type="text"
+              value={formData.address}
+              onChange={(e) => setField("address", e.target.value)}
+              placeholder="Enter your Address"
+              className={`h-14 w-full rounded-lg border bg-white px-4 text-base text-ink placeholder:text-[#727891] transition-colors focus:outline-none ${
+                errors.address
+                  ? "border-danger ring-1 ring-danger/30"
+                  : "border-[#A6ACC4] focus:border-brand"
+              }`}
+            />
+            {errors.address && (
+              <span className="text-xs font-medium text-danger">{errors.address}</span>
+            )}
+          </div>
+
+          {/* Row 3: Upazila/Thana & District */}
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6">
+            {/* Upazila / Thana */}
+            <div className="flex flex-col gap-2">
+              <label htmlFor="upazilaThana" className="text-sm sm:text-base font-semibold text-ink">
+                Upazila/Thana<span className="text-brand">*</span>
+              </label>
+              <input
+                id="upazilaThana"
+                type="text"
+                value={formData.upazilaThana}
+                onChange={(e) => setField("upazilaThana", e.target.value)}
+                placeholder="Upazila/Thana"
+                className={`h-14 w-full rounded-lg border bg-white px-4 text-base text-ink placeholder:text-[#727891] transition-colors focus:outline-none ${
+                  errors.upazilaThana
+                    ? "border-danger ring-1 ring-danger/30"
+                    : "border-[#A6ACC4] focus:border-brand"
+                }`}
+              />
+              {errors.upazilaThana && (
+                <span className="text-xs font-medium text-danger">{errors.upazilaThana}</span>
+              )}
+            </div>
+
+            {/* District Dropdown */}
+            <div className="flex flex-col gap-2">
+              <label htmlFor="district" className="text-sm sm:text-base font-semibold text-ink">
+                District<span className="text-brand">*</span>
+              </label>
+              <div className="relative flex items-center">
+                <select
+                  id="district"
+                  value={formData.district}
+                  onChange={(e) => setField("district", e.target.value)}
+                  className={`h-14 w-full appearance-none rounded-lg border bg-white px-4 pr-10 text-base font-medium text-[#303445] transition-colors focus:outline-none cursor-pointer ${
+                    errors.district
+                      ? "border-danger ring-1 ring-danger/30"
+                      : "border-[#A6ACC4] focus:border-brand"
+                  }`}
+                >
+                  {districts.map((district) => (
+                    <option key={district.id} value={district.name}>
+                      {district.name}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDownIcon className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-ink" />
+              </div>
+              {errors.district && (
+                <span className="text-xs font-medium text-danger">{errors.district}</span>
+              )}
+            </div>
+          </div>
+
+          {/* Row 4: Mobile & Email */}
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6">
+            {/* Mobile */}
+            <div className="flex flex-col gap-2">
+              <label htmlFor="mobile" className="text-sm sm:text-base font-semibold text-ink">
+                Mobile<span className="text-brand">*</span>
+              </label>
+              <input
+                id="mobile"
+                type="tel"
+                value={formData.mobile}
+                onChange={(e) => setField("mobile", e.target.value)}
+                placeholder="Enter your mobile number"
+                className={`h-14 w-full rounded-lg border bg-white px-4 text-base text-ink placeholder:text-[#727891] transition-colors focus:outline-none ${
+                  errors.mobile
+                    ? "border-danger ring-1 ring-danger/30"
+                    : "border-[#A6ACC4] focus:border-brand"
+                }`}
+              />
+              {errors.mobile && (
+                <span className="text-xs font-medium text-danger">{errors.mobile}</span>
+              )}
+            </div>
+
+            {/* Email */}
+            <div className="flex flex-col gap-2">
+              <label htmlFor="email" className="text-sm sm:text-base font-semibold text-ink">
+                Email
+              </label>
+              <input
+                id="email"
+                type="email"
+                value={formData.email || ""}
+                onChange={(e) => setField("email", e.target.value)}
+                placeholder="Enter your email Address"
+                className={`h-14 w-full rounded-lg border bg-white px-4 text-base text-ink placeholder:text-[#727891] transition-colors focus:outline-none ${
+                  errors.email
+                    ? "border-danger ring-1 ring-danger/30"
+                    : "border-[#A6ACC4] focus:border-brand"
+                }`}
+              />
+              {errors.email && (
+                <span className="text-xs font-medium text-danger">{errors.email}</span>
+              )}
+            </div>
+          </div>
+
+          {/* Row 5: Comment */}
+          <div className="flex flex-col gap-2">
+            <label htmlFor="comment" className="text-sm sm:text-base font-semibold text-ink">
+              Comment
+            </label>
+            <textarea
+              id="comment"
+              rows={4}
+              value={formData.comment || ""}
+              onChange={(e) => setField("comment", e.target.value)}
+              placeholder="Any special requirement/instruction for us?"
+              className="w-full rounded-lg border border-[#A6ACC4] bg-white p-4 text-base text-ink placeholder:text-[#727891] transition-colors focus:border-brand focus:outline-none resize-none"
+            />
+          </div>
+        </form>
+      </div>
+
+      {/* Return to Cart Button */}
+      <div>
+        <Link
+          href={returnHref}
+          className="inline-flex h-12 items-center gap-2.5 rounded-lg border border-[#FF6900] bg-white px-6 text-sm font-semibold text-[#FF6900] transition-all hover:bg-[#FFF7ED] active:scale-95 shadow-2xs"
+        >
+          <ReturnArrowIcon className="h-4 w-4" />
+          <span>Return to cart</span>
+        </Link>
+      </div>
+    </div>
+  );
+}

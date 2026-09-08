@@ -1,0 +1,26 @@
+export interface FooterLink {
+  label: string;
+  href: string;
+}
+
+export interface FooterLinkColumn {
+  heading: string;
+  links: FooterLink[];
+}
+
+export type SocialPlatform = "facebook" | "x" | "youtube" | "whatsapp";
+
+export interface FooterSocialLink {
+  platform: SocialPlatform;
+  href: string;
+}
+
+export interface FooterData {
+  description: string;
+  newsletterHeading: string;
+  newsletterPlaceholder: string;
+  linkColumns: FooterLinkColumn[];
+  socialLinks: FooterSocialLink[];
+  copyright: string;
+  legalLinks: FooterLink[];
+}

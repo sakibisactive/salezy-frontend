@@ -1,0 +1,50 @@
+import type { NewArrivalData } from "@/templates/second/types/newArrival";
+
+export const NEW_ARRIVAL_DATA: NewArrivalData = {
+  eyebrow: "Featured",
+  heading: "New Arrival",
+  actionLabel: "View All",
+  actionHref: "/category/new-arrivals",
+  products: [
+    {
+      id: "tecno-camon-50",
+      title: "TECNO CAMON 50",
+      description: "Advanced AI photography with ultra-clear portrait system.",
+      ctaLabel: "Shop Now",
+      href: "/product/tecno-camon-50",
+      imageSrc: "/second/images/featured/tecno-camon-50.png",
+      imageAlt: "TECNO CAMON 50 smartphone",
+      size: "large",
+    },
+    {
+      id: "vivo-x300",
+      title: "vivo X300",
+      description: "Next-gen flagship with ZEISS optics and pro imaging chip.",
+      ctaLabel: "Shop Now",
+      href: "/product/vivo-x300",
+      imageSrc: "/second/images/featured/vivo-x300.png",
+      imageAlt: "vivo X300 smartphone",
+      size: "wide",
+    },
+    {
+      id: "honor-earbuds-4",
+      title: "HONOR Earbuds 4",
+      description: "Active noise cancellation with 35-hour battery life.",
+      ctaLabel: "Shop Now",
+      href: "/product/honor-earbuds-4",
+      imageSrc: "/second/images/featured/honor-earbuds-4.png",
+      imageAlt: "HONOR Earbuds 4 wireless earbuds",
+      size: "small",
+    },
+    {
+      id: "playstation-5",
+      title: "PlayStation 5",
+      description: "Experience lightning-fast loading and ultra-high speed SSD.",
+      ctaLabel: "Shop Now",
+      href: "/product/playstation-5",
+      imageSrc: "/second/images/featured/playstation-5.png",
+      imageAlt: "PlayStation 5 gaming console",
+      size: "small",
+    },
+  ],
+};
