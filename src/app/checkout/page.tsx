@@ -2,16 +2,12 @@ import type { Metadata } from "next";
 import SecondCheckoutPage, {
   generateMetadata as secondGenerateMetadata,
 } from "@/templates/second/pages/CheckoutPage";
-import SecondLayout from "@/templates/second/layout";
+import { withLayout } from "@/templates/registry";
 
 export async function generateMetadata(): Promise<Metadata> {
   return secondGenerateMetadata();
 }
 
 export default async function CheckoutRoute() {
-  return (
-    <SecondLayout>
-      <SecondCheckoutPage />
-    </SecondLayout>
-  );
+  return withLayout(<SecondCheckoutPage />, "checkout");
 }

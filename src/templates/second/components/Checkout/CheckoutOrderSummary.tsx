@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useCartStore } from "@/templates/second/store/useCartStore";
 import { useCheckoutStore } from "@/templates/second/store/useCheckoutStore";
 import { validatePromoCode } from "@/templates/second/lib/api/cart";
+import { formatMoney } from "@/lib/format";
 
 interface CheckoutOrderSummaryProps {
   paymentHref?: string;
@@ -23,7 +24,6 @@ export default function CheckoutOrderSummary({
   const getSubtotal = useCartStore((state) => state.getSubtotal);
   const getShipping = useCartStore((state) => state.getShipping);
   const getTotalDiscount = useCartStore((state) => state.getTotalDiscount);
-  const getTotal = useCartStore((state) => state.getTotal);
   const promoCode = useCartStore((state) => state.promoCode);
   const applyPromo = useCartStore((state) => state.applyPromo);
   const removePromo = useCartStore((state) => state.removePromo);
@@ -78,7 +78,7 @@ export default function CheckoutOrderSummary({
   return (
     <aside
       aria-label="Your Order Summary"
-      className={`flex flex-col gap-6 rounded-xl border border-[#A6ACC4] bg-white p-6 sm:p-8 shadow-[0_2px_12px_rgba(0,0,0,0.03)] ${className}`}
+      className={`flex flex-col gap-6 rounded-xl border border-border bg-white p-6 sm:p-8 shadow-[0_2px_12px_rgba(0,0,0,0.03)] ${className}`}
     >
       <h2 className="text-xl sm:text-2xl font-bold text-ink">
         Your Order
@@ -88,7 +88,7 @@ export default function CheckoutOrderSummary({
       <div className="flex flex-col gap-3.5 max-h-[340px] overflow-y-auto pr-1">
         {items.map((item) => {
           const formattedLastPrice = item.originalPrice
-            ? `$ ${item.originalPrice.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+            ? formatMoney(item.originalPrice)
             : null;
           const formattedNewPrice = `$ ${item.price.toLocaleString("en-US", {
             minimumFractionDigits: 2,
@@ -98,7 +98,7 @@ export default function CheckoutOrderSummary({
           return (
             <div
               key={item.id}
-              className="flex items-center gap-3.5 rounded-xl border border-[#A6ACC4] bg-white p-3.5 transition-shadow hover:shadow-xs"
+              className="flex items-center gap-3.5 rounded-xl border border-border bg-white p-3.5 transition-shadow hover:shadow-xs"
             >
               {/* Product Thumbnail */}
               <div className="relative flex h-20 w-20 sm:h-24 sm:w-24 shrink-0 items-center justify-center rounded-lg bg-surface-pale p-1.5 overflow-hidden">
@@ -113,16 +113,16 @@ export default function CheckoutOrderSummary({
 
               {/* Product Details */}
               <div className="flex flex-1 flex-col gap-1 overflow-hidden">
-                <h3 className="line-clamp-2 text-xs sm:text-sm font-semibold text-[#1E202C]">
+                <h3 className="line-clamp-2 text-xs sm:text-sm font-semibold text-ink">
                   {item.name}
                 </h3>
-                <div className="flex items-center justify-between text-xs text-[#5B6178]">
+                <div className="flex items-center justify-between text-xs text-body">
                   <span>{item.color || "Standard"}</span>
                   <span className="font-medium">×{item.quantity}</span>
                 </div>
                 <div className="flex items-baseline gap-2 pt-0.5">
                   {formattedLastPrice && (
-                    <span className="text-[11px] text-[#727891] line-through">
+                    <span className="text-[11px] text-ink-muted line-through">
                       {formattedLastPrice}
                     </span>
                   )}
@@ -137,7 +137,7 @@ export default function CheckoutOrderSummary({
       </div>
 
       {/* Discount Code Input Row */}
-      <div className="flex flex-col gap-2 border-t border-[#E2E8F0] pt-4">
+      <div className="flex flex-col gap-2 border-t border-line-faint pt-4">
         {promoCode ? (
           <div className="flex items-center justify-between rounded-lg border border-green-200 bg-green-50/60 px-4 py-2.5 text-sm">
             <span className="font-medium text-green-800">
@@ -158,12 +158,12 @@ export default function CheckoutOrderSummary({
               value={promoInput}
               onChange={(e) => setPromoInput(e.target.value)}
               placeholder="Discount code"
-              className="h-12 flex-1 rounded-lg border border-[#A6ACC4] bg-white px-4 text-sm text-ink placeholder:text-[#5B6178] focus:border-brand focus:outline-none transition-colors"
+              className="h-12 flex-1 rounded-lg border border-border bg-white px-4 text-sm text-ink placeholder:text-body focus:border-brand focus:outline-none transition-colors"
             />
             <button
               type="submit"
               disabled={isApplying || !promoInput.trim()}
-              className="flex h-12 items-center justify-center rounded-lg border border-[#FF6900] bg-white px-6 text-xs sm:text-sm font-semibold text-[#FF6900] transition-all hover:bg-[#FFF7ED] active:scale-95 disabled:opacity-50"
+              className="flex h-12 items-center justify-center rounded-lg border border-brand bg-white px-6 text-xs sm:text-sm font-semibold text-brand transition-all hover:bg-brand-wash active:scale-95 disabled:opacity-50"
             >
               {isApplying ? "..." : "Apply"}
             </button>
@@ -181,38 +181,38 @@ export default function CheckoutOrderSummary({
       </div>
 
       {/* Bill Breakdown */}
-      <div className="flex flex-col gap-3 border-t border-[#E2E8F0] pt-4 text-sm sm:text-base">
+      <div className="flex flex-col gap-3 border-t border-line-faint pt-4 text-sm sm:text-base">
         {/* Subtotal */}
-        <div className="flex items-center justify-between text-[#454A5F]">
+        <div className="flex items-center justify-between text-subtle">
           <span>Subtotal</span>
-          <span className="font-medium text-[#303445]">
-            ${subtotal.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+          <span className="font-medium text-ink-deep-slate">
+            {formatMoney(subtotal)}
           </span>
         </div>
 
         {/* Discount */}
-        <div className="flex items-center justify-between text-[#454A5F]">
+        <div className="flex items-center justify-between text-subtle">
           <span>Discount</span>
-          <span className="font-medium text-[#303445]">
-            -${discount.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+          <span className="font-medium text-ink-deep-slate">
+            -{formatMoney(discount)}
           </span>
         </div>
 
         {/* Shipment Cost */}
-        <div className="flex items-center justify-between text-[#454A5F]">
+        <div className="flex items-center justify-between text-subtle">
           <span>Shipment cost</span>
-          <span className={`font-medium ${shipping === 0 ? "text-green-600 font-semibold" : "text-[#303445]"}`}>
+          <span className={`font-medium ${shipping === 0 ? "text-green-600 font-semibold" : "text-ink-deep-slate"}`}>
             {shipping === 0
               ? "Free"
-              : `$${shipping.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}
+              : formatMoney(shipping)}
           </span>
         </div>
 
         {/* Divider Line (Line 18 in Figma) */}
-        <div className="border-t border-[#A6ACC4] pt-3 mt-1 flex items-center justify-between">
-          <span className="text-base font-bold text-[#2D2D2D]">Grand Total</span>
-          <span className="text-lg font-bold text-[#2D2D2D]">
-            ${grandTotal.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+        <div className="border-t border-border pt-3 mt-1 flex items-center justify-between">
+          <span className="text-base font-bold text-ink-graphite">Grand Total</span>
+          <span className="text-lg font-bold text-ink-graphite">
+            {formatMoney(grandTotal)}
           </span>
         </div>
       </div>
@@ -221,7 +221,7 @@ export default function CheckoutOrderSummary({
       <button
         type="button"
         onClick={handleContinueToPay}
-        className="flex h-14 w-full items-center justify-center rounded-lg bg-[#FF6900] text-base font-semibold text-white shadow-sm transition-all hover:bg-[#F54900] hover:shadow active:scale-[0.99]"
+        className="flex h-14 w-full items-center justify-center rounded-lg bg-brand text-base font-semibold text-white shadow-sm transition-all hover:bg-brand-strong hover:shadow active:scale-[0.99]"
       >
         Continue to pay
       </button>

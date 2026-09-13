@@ -1,50 +1,31 @@
-import type { NewArrivalData } from "@/templates/second/types/newArrival";
+import type { FeaturedProduct, NewArrivalData } from "@/templates/second/types/newArrival";
+import { ALL_PRODUCTS } from "@/templates/second/lib/mock/categoryListing";
+import { routes } from "@/config/routes";
+
+/**
+ * Bento rail of new arrivals, drawn from products actually flagged
+ * `new-arrival` in the catalog and ordered newest-first.
+ */
+const NEW_ARRIVALS = ALL_PRODUCTS.filter((product) => product.badges.includes("new-arrival"))
+  .sort((a, b) => (b.createdAt ?? "").localeCompare(a.createdAt ?? ""))
+  .slice(0, 4);
+
+/** First tile is the hero, second spans wide, the rest are small. */
+const SIZES: FeaturedProduct["size"][] = ["large", "wide", "small", "small"];
 
 export const NEW_ARRIVAL_DATA: NewArrivalData = {
   eyebrow: "Featured",
   heading: "New Arrival",
   actionLabel: "View All",
-  actionHref: "/category/new-arrivals",
-  products: [
-    {
-      id: "tecno-camon-50",
-      title: "TECNO CAMON 50",
-      description: "Advanced AI photography with ultra-clear portrait system.",
-      ctaLabel: "Shop Now",
-      href: "/product/tecno-camon-50",
-      imageSrc: "/second/images/featured/tecno-camon-50.png",
-      imageAlt: "TECNO CAMON 50 smartphone",
-      size: "large",
-    },
-    {
-      id: "vivo-x300",
-      title: "vivo X300",
-      description: "Next-gen flagship with ZEISS optics and pro imaging chip.",
-      ctaLabel: "Shop Now",
-      href: "/product/vivo-x300",
-      imageSrc: "/second/images/featured/vivo-x300.png",
-      imageAlt: "vivo X300 smartphone",
-      size: "wide",
-    },
-    {
-      id: "honor-earbuds-4",
-      title: "HONOR Earbuds 4",
-      description: "Active noise cancellation with 35-hour battery life.",
-      ctaLabel: "Shop Now",
-      href: "/product/honor-earbuds-4",
-      imageSrc: "/second/images/featured/honor-earbuds-4.png",
-      imageAlt: "HONOR Earbuds 4 wireless earbuds",
-      size: "small",
-    },
-    {
-      id: "playstation-5",
-      title: "PlayStation 5",
-      description: "Experience lightning-fast loading and ultra-high speed SSD.",
-      ctaLabel: "Shop Now",
-      href: "/product/playstation-5",
-      imageSrc: "/second/images/featured/playstation-5.png",
-      imageAlt: "PlayStation 5 gaming console",
-      size: "small",
-    },
-  ],
+  actionHref: routes.newArrivals,
+  products: NEW_ARRIVALS.map((product, index) => ({
+    id: product.id,
+    title: product.name,
+    description: product.shortDescription ?? "",
+    ctaLabel: "Shop Now",
+    href: product.href,
+    imageSrc: product.imageSrc,
+    imageAlt: product.imageAlt,
+    size: SIZES[index] ?? "small",
+  })),
 };

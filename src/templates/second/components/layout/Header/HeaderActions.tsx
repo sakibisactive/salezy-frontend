@@ -4,29 +4,42 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useCartStore } from "@/templates/second/store/useCartStore";
 import { useWishlistStore } from "@/templates/second/store/useWishlistStore";
+import { useAuthStore } from "@/templates/second/store/useAuthStore";
 import IconButton from "./IconButton";
 import { SearchIcon, UserIcon, HeartIcon, BagIcon, CloseIcon } from "./icons";
-import { AVAILABLE_CATEGORIES } from "@/templates/second/lib/mock/categories";
+import type { NavLink } from "@/templates/second/types/nav";
+import { routes } from "@/config/routes";
 
-export default function HeaderActions() {
+interface HeaderActionsProps {
+  /** Quick-pick categories shown in the search overlay. */
+  quickCategories?: NavLink[];
+  searchPlaceholder?: string;
+  accountHref?: string;
+  cartHref?: string;
+  wishlistHref?: string;
+}
+
+export default function HeaderActions({
+  quickCategories = [],
+  searchPlaceholder = "Search products, brands, or categories...",
+  accountHref = routes.account,
+  cartHref = routes.cart,
+  wishlistHref = routes.accountTab("wishlist"),
+}: HeaderActionsProps) {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const router = useRouter();
 
   const cartCount = useCartStore((state) => state.count);
   const wishlistCount = useWishlistStore((state) => state.ids.length);
+  const sessionUser = useAuthStore((state) => state.user);
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!searchQuery.trim()) return;
     setIsSearchOpen(false);
-    router.push(`/category/all?search=${encodeURIComponent(searchQuery.trim())}`);
+    router.push(routes.search(searchQuery.trim()));
   };
-
-  const quickCategories = AVAILABLE_CATEGORIES.map((cat) => ({
-    label: cat.title,
-    href: cat.href,
-  }));
 
   return (
     <>
@@ -39,10 +52,17 @@ export default function HeaderActions() {
         />
 
         {/* 2. User / Profile Icon Button -> Navigates to /my-account */}
+        {/* Signed-in shoppers get their initials; visitors get the generic icon. */}
         <IconButton
-          icon={<UserIcon className="h-5 w-5" />}
-          label="My Account"
-          href="/my-account"
+          icon={
+            sessionUser ? (
+              <span className="text-xs font-bold">{sessionUser.avatarInitials}</span>
+            ) : (
+              <UserIcon className="h-5 w-5" />
+            )
+          }
+          label={sessionUser ? `Account — ${sessionUser.fullName}` : "Sign in"}
+          href={sessionUser ? accountHref : routes.signIn}
           className="hidden sm:flex"
         />
 
@@ -51,7 +71,8 @@ export default function HeaderActions() {
           icon={<HeartIcon className="h-5 w-5" />}
           label="Wishlist"
           count={wishlistCount}
-          className="hidden sm:flex cursor-default"
+          href={wishlistHref}
+          className="hidden sm:flex"
         />
 
         {/* 4. Cart / Bag Icon Button -> Navigates to /cart */}
@@ -59,7 +80,7 @@ export default function HeaderActions() {
           icon={<BagIcon className="h-5 w-5" />}
           label="Cart"
           count={cartCount}
-          href="/cart"
+          href={cartHref}
         />
       </div>
 
@@ -76,7 +97,7 @@ export default function HeaderActions() {
                   autoFocus
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search products, brands, or categories..."
+                  placeholder={searchPlaceholder}
                   className="w-full bg-transparent text-base sm:text-lg text-ink placeholder:text-muted focus:outline-none"
                 />
                 <button
@@ -97,6 +118,7 @@ export default function HeaderActions() {
             </div>
 
             {/* Quick Suggestions & Categories */}
+            {quickCategories.length > 0 && (
             <div className="flex flex-col gap-2.5">
               <span className="text-xs font-bold text-muted uppercase tracking-wider">
                 Popular Categories
@@ -104,7 +126,7 @@ export default function HeaderActions() {
               <div className="flex flex-wrap gap-2">
                 {quickCategories.map((cat) => (
                   <button
-                    key={cat.label}
+                    key={cat.href}
                     type="button"
                     onClick={() => {
                       setIsSearchOpen(false);
@@ -117,6 +139,7 @@ export default function HeaderActions() {
                 ))}
               </div>
             </div>
+            )}
           </div>
         </div>
       )}

@@ -1,6 +1,11 @@
 import { apiClient } from "@/templates/second/lib/api/client";
-import { initialCartPageData, relatedCartProducts } from "@/templates/second/lib/mock/cart";
-import type { CartPageData, CartItem } from "@/templates/second/types/cart";
+import { resourceList } from "@/lib/api/resource";
+import {
+  checkoutSteps,
+  initialCartPageData,
+  relatedCartProducts,
+} from "@/templates/second/lib/mock/cart";
+import type { CartPageData, CartItem, CheckoutStep } from "@/templates/second/types/cart";
 import type { Product } from "@/templates/second/types/product";
 
 /**
@@ -9,7 +14,7 @@ import type { Product } from "@/templates/second/types/product";
 export async function getCartPageData(): Promise<CartPageData> {
   const res = await apiClient<CartPageData>("/cart/config", {
     next: { revalidate: 60 },
-  } as any);
+  });
 
   if (res.ok && res.data) {
     return res.data;
@@ -40,7 +45,7 @@ export async function fetchServerCart(): Promise<CartItem[]> {
 export async function getRelatedCartProducts(): Promise<Product[]> {
   const res = await apiClient<Product[]>("/products/related?category=cart", {
     next: { revalidate: 300 },
-  } as any);
+  });
 
   if (res.ok && res.data) {
     return res.data;
@@ -116,4 +121,12 @@ export async function validateBonusCard(
     return { valid: false, message: "Card number must be at least 8 digits" };
   }
   return { valid: false, message: "Please enter your bonus card number" };
+}
+
+/**
+ * The checkout funnel steps, shared by the cart, checkout, payment and
+ * payment-result pages so the progress bar is defined in exactly one place.
+ */
+export async function getCheckoutSteps(): Promise<CheckoutStep[]> {
+  return resourceList<CheckoutStep>("/checkout/steps", checkoutSteps);
 }

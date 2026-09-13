@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getPaymentFailedData } from "@/templates/second/lib/api/payment-failed";
 import StepProgress from "@/templates/second/components/Cart/StepProgress";
+import { getCheckoutSteps } from "@/templates/second/lib/api/cart";
 import PaymentOrderReview from "@/templates/second/components/Payment/PaymentOrderReview";
 import PaymentForm from "@/templates/second/components/Payment/PaymentForm";
 import FailedPaymentCard from "@/templates/second/components/PaymentResult/FailedPaymentCard";
@@ -9,18 +10,18 @@ import Footer from "@/templates/second/components/Footer/Footer";
 export async function generateMetadata(): Promise<Metadata> {
   const data = await getPaymentFailedData();
   return {
-    title: `${data.title} | Salezy`,
+    title: data.title,
     description: data.subtitle || "We were unable to process your payment transaction.",
   };
 }
 
 export default async function PaymentFailedPage() {
-  const pageData = await getPaymentFailedData();
+  const [pageData, steps] = await Promise.all([getPaymentFailedData(), getCheckoutSteps()]);
 
   return (
     <div className="relative flex w-full min-h-screen flex-col bg-surface">
       {/* 1. Step Progress (Payment Step) */}
-      <StepProgress currentStepId="step-payment" />
+      <StepProgress currentStepId="step-payment" steps={steps} />
 
       {/* 2. Main Payment Page Layout in the background */}
       <main className="w-full bg-surface px-4 py-6 sm:px-8 md:px-12 lg:px-16 xl:px-[120px] sm:py-10">

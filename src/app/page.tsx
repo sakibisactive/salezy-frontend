@@ -1,22 +1,20 @@
-import FirstHomePage from "@/templates/first/pages/HomePage";
-import FirstLayout from "@/templates/first/layout";
-import SecondHomePage from "@/templates/second/pages/HomePage";
-import SecondLayout from "@/templates/second/layout";
+import type { Metadata } from "next";
+import { getLayout, resolvePage, templateFor } from "@/templates/registry";
+import { getSiteConfig } from "@/lib/api/siteConfig";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const config = await getSiteConfig();
+  return {
+    title: {
+      absolute: config.name,
+    },
+  };
+}
+
+const template = templateFor("home");
+const Layout = getLayout(template);
+const HomePage = resolvePage("home");
 
 export default function RootPage() {
-  const activeTemplate = process.env.ACTIVE_TEMPLATE || "second";
-
-  if (activeTemplate === "first") {
-    return (
-      <FirstLayout>
-        <FirstHomePage />
-      </FirstLayout>
-    );
-  }
-
-  return (
-    <SecondLayout>
-      <SecondHomePage />
-    </SecondLayout>
-  );
+  return <Layout>{HomePage ? <HomePage /> : null}</Layout>;
 }

@@ -1,59 +1,47 @@
 import type { CartItem, CheckoutStep, CartPageData } from "@/templates/second/types/cart";
 import type { Product } from "@/templates/second/types/product";
+import { ALL_PRODUCTS } from "@/templates/second/lib/mock/categoryListing";
+import { routes } from "@/config/routes";
 
-export const initialCartItems: CartItem[] = [
-  {
-    id: "cart-item-1",
-    productId: "prod-iphone-14-pro-max",
-    name: "Apple iPhone 14 Pro Max 128Gb Deep Purple",
-    slug: "apple-iphone-14-pro-max-128gb-deep-purple",
-    image: "/second/images/cart/iphone-14-pro-max.png",
-    color: "Deep Purple",
-    colorHex: "#594F63",
-    originalPrice: 1293.0,
-    price: 433.0,
-    quantity: 1,
-    stock: 12,
-    freeDelivery: true,
+/**
+ * Cart fixtures, built from the real catalog so every line item links to a
+ * working product page and its pricing matches the catalogue listing.
+ */
+
+const COLORS = [
+  { name: "Deep Purple", hex: "#594F63" },
+  { name: "Graphite", hex: "#2E2C2F" },
+  { name: "Silver", hex: "#D9D9D9" },
+] as const;
+
+/** Deterministic picks so the seeded cart is identical on every build. */
+const seeded = (offset: number, count: number): Product[] =>
+  Array.from({ length: count }, (_, i) => ALL_PRODUCTS[(offset + i * 11) % ALL_PRODUCTS.length]);
+
+export const initialCartItems: CartItem[] = seeded(2, 3).map((product, index) => {
+  const color = COLORS[index % COLORS.length];
+  return {
+    id: `cart-item-${index + 1}`,
+    productId: product.id,
+    name: product.name,
+    slug: product.slug ?? product.id,
+    image: product.imageSrc,
+    color: color.name,
+    colorHex: color.hex,
+    originalPrice: product.originalPrice,
+    price: product.price,
+    quantity: index === 1 ? 2 : 1,
+    stock: product.stock ?? 12,
+    freeDelivery: product.freeDelivery ?? false,
     guaranteed: true,
-  },
-  {
-    id: "cart-item-2",
-    productId: "prod-weofly-conquer-2",
-    name: "WEOFLY Conquer 2 Black",
-    slug: "weofly-conquer-2-black",
-    image: "/second/images/cart/weofly-conquer-2.png",
-    color: "Deep Purple",
-    colorHex: "#594F63",
-    originalPrice: 1293.0,
-    price: 954.0,
-    quantity: 1,
-    stock: 8,
-    freeDelivery: true,
-    guaranteed: true,
-  },
-  {
-    id: "cart-item-3",
-    productId: "prod-wifi-dome-camera",
-    name: "Wi-Fi Dome IP Camera",
-    slug: "wifi-dome-ip-camera",
-    image: "/second/images/cart/wifi-dome-camera.png",
-    color: "Deep Purple",
-    colorHex: "#594F63",
-    originalPrice: 1293.0,
-    price: 960.0,
-    quantity: 1,
-    stock: 15,
-    freeDelivery: true,
-    guaranteed: true,
-  },
-];
+  };
+});
 
 export const checkoutSteps: CheckoutStep[] = [
   {
     id: "step-cart",
-    label: "cart",
-    href: "/cart",
+    label: "Cart",
+    href: routes.cart,
     iconName: "cart",
     status: "active",
     stepNumber: 1,
@@ -61,7 +49,7 @@ export const checkoutSteps: CheckoutStep[] = [
   {
     id: "step-checkout",
     label: "Checkout",
-    href: "/checkout",
+    href: routes.checkout,
     iconName: "checkout",
     status: "upcoming",
     stepNumber: 2,
@@ -69,70 +57,14 @@ export const checkoutSteps: CheckoutStep[] = [
   {
     id: "step-payment",
     label: "Payment",
-    href: "/payment",
+    href: routes.payment,
     iconName: "payment",
     status: "upcoming",
     stepNumber: 3,
   },
 ];
 
-export const relatedCartProducts: Product[] = [
-  {
-    id: "rel-1",
-    name: "JBL GO 4 Black Portable Bluetooth Speake",
-    imageSrc: "/second/images/products/jbl-go-4-black.png",
-    imageAlt: "JBL GO 4 Black Portable Bluetooth Speaker",
-    price: 960,
-    originalPrice: 1160,
-    rating: 4.5,
-    reviewCount: 65,
-    href: "/product/jbl-go-4-black-portable-bluetooth-speaker",
-  },
-  {
-    id: "rel-2",
-    name: "Wi-Fi Dome IP Camera",
-    imageSrc: "/second/images/products/wifi-dome-camera.png",
-    imageAlt: "Wi-Fi Dome IP Camera",
-    price: 960,
-    originalPrice: 1160,
-    rating: 4.5,
-    reviewCount: 65,
-    href: "/product/wifi-dome-ip-camera",
-  },
-  {
-    id: "rel-3",
-    name: "TP-Link Archer AX53 V1",
-    imageSrc: "/second/images/products/tplink-archer-ax53.png",
-    imageAlt: "TP-Link Archer AX53 V1",
-    price: 960,
-    originalPrice: 1160,
-    rating: 4.5,
-    reviewCount: 65,
-    href: "/product/tp-link-archer-ax53-v1",
-  },
-  {
-    id: "rel-4",
-    name: "WEOFLY Conquer 2 Black",
-    imageSrc: "/second/images/products/weofly-conquer-2.png",
-    imageAlt: "WEOFLY Conquer 2 Black",
-    price: 960,
-    originalPrice: 1160,
-    rating: 4.5,
-    reviewCount: 65,
-    href: "/product/weofly-conquer-2-black",
-  },
-  {
-    id: "rel-5",
-    name: "Apple iPhone 14 Pro Max 128GB Deep Purple",
-    imageSrc: "/second/images/cart/iphone-14-pro-max.png",
-    imageAlt: "Apple iPhone 14 Pro Max 128GB Deep Purple",
-    price: 960,
-    originalPrice: 1160,
-    rating: 4.5,
-    reviewCount: 65,
-    href: "/product/apple-iphone-14-pro-max-128gb-deep-purple",
-  },
-];
+export const relatedCartProducts: Product[] = seeded(40, 5);
 
 export const initialCartPageData: CartPageData = {
   title: "Shopping Cart",
@@ -140,7 +72,8 @@ export const initialCartPageData: CartPageData = {
   initialItems: initialCartItems,
   steps: checkoutSteps,
   relatedProducts: relatedCartProducts,
-  estimatedTaxRate: 0.0213, // ~$50 on $2347
+  // Pricing rules the backend owns; the cart store reads them from here.
+  estimatedTaxRate: 0.0825,
   estimatedShippingFee: 29.0,
-  freeShippingThreshold: 5000.0,
+  freeShippingThreshold: 500.0,
 };

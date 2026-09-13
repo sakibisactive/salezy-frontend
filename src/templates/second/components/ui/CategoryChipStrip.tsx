@@ -48,7 +48,7 @@ export default function CategoryChipStrip({
           type="button"
           onClick={() => handleScroll("left")}
           aria-label="Previous categories"
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F0F2F6] text-ink transition-colors hover:bg-brand-soft hover:text-brand cursor-pointer focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-surface-pale text-ink transition-colors hover:bg-brand-soft hover:text-brand cursor-pointer focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
         >
           <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <path d="M15 18l-6-6 6-6" strokeLinecap="round" strokeLinejoin="round" />
@@ -113,7 +113,7 @@ export default function CategoryChipStrip({
           type="button"
           onClick={() => handleScroll("right")}
           aria-label="Next categories"
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F0F2F6] text-ink transition-colors hover:bg-brand-soft hover:text-brand cursor-pointer focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-surface-pale text-ink transition-colors hover:bg-brand-soft hover:text-brand cursor-pointer focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
         >
           <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <path d="M9 18l6-6-6-6" strokeLinecap="round" strokeLinejoin="round" />

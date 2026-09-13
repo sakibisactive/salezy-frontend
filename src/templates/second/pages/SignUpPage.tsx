@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import AuthCollage from "@/templates/second/components/Auth/AuthCollage";
 import SignUpForm from "@/templates/second/components/Auth/SignUpForm";
 import Footer from "@/templates/second/components/Footer/Footer";
+import { siteConfig } from "@/config/site";
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
-    title: "Sign Up | Salezy",
-    description: "Create your Salezy account to start shopping genuine tech, laptops, and gadgets.",
+    title: "Sign Up",
+    description: `Create your ${siteConfig.name} account to start shopping genuine tech, laptops, and gadgets.`,
   };
 }
 

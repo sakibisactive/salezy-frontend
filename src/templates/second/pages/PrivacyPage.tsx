@@ -4,14 +4,15 @@ import PrivacyBreadcrumbs from "@/templates/second/components/Privacy/PrivacyBre
 import PrivacyContainer from "@/templates/second/components/Privacy/PrivacyContainer";
 import Reviews from "@/templates/second/components/Reviews/Reviews";
 import Footer from "@/templates/second/components/Footer/Footer";
+import { siteConfig } from "@/config/site";
 
 export async function generateMetadata(): Promise<Metadata> {
   const data = await getPrivacyPageData();
   return {
-    title: `${data.title} | Salezy`,
+    title: data.title,
     description:
       data.header.summary ||
-      "Read Salezy Privacy Policy regarding data collection, cookies, security, and your user rights.",
+      `Read ${siteConfig.name} Privacy Policy regarding data collection, cookies, security, and your user rights.`,
   };
 }
 

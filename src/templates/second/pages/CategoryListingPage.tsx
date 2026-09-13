@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { getCategoryListingData } from "@/templates/second/lib/api/categoryListing";
 import { parseCategoryFilters } from "@/templates/second/lib/categoryFilters";
 import CategoryBreadcrumb from "@/templates/second/components/CategoryListing/CategoryBreadcrumb";
@@ -9,6 +10,26 @@ import Pagination from "@/templates/second/components/CategoryListing/Pagination
 import TrustBadges from "@/templates/second/components/TrustBadges/TrustBadges";
 import Reviews from "@/templates/second/components/Reviews/Reviews";
 import Footer from "@/templates/second/components/Footer/Footer";
+import { pageTitle, siteConfig } from "@/config/site";
+
+export async function generateMetadata({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ slug: string }>;
+  searchParams?: Promise<{ [key: string]: string | string[] | undefined }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const rawSearchParams = (await searchParams) ?? {};
+  const filters = parseCategoryFilters(rawSearchParams);
+  const data = await getCategoryListingData(slug, filters);
+  const currentLabel = data.breadcrumb[data.breadcrumb.length - 1]?.label ?? slug;
+
+  return {
+    title: currentLabel,
+    description: `Shop ${currentLabel} at ${siteConfig.name}. Explore top brands, features, and great deals.`,
+  };
+}
 
 export default async function CategoryListingPage({
   params,
@@ -27,7 +48,7 @@ export default async function CategoryListingPage({
 
   return (
     <div>
-      <h1 className="sr-only">{currentLabel} — Salezy</h1>
+      <h1 className="sr-only">{pageTitle(currentLabel)}</h1>
 
       <CategoryBreadcrumb items={data.breadcrumb} />
       <CategoryChipStrip chips={data.categoryChips} activeChipId={data.activeCategoryChipId} />

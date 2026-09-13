@@ -1,18 +1,20 @@
-import type { CategoriesData, Category, CategoryMenuItem } from "@/templates/second/types/categories";
+import { resource, resourceList } from "@/lib/api/resource";
+import type {
+  CategoriesData,
+  Category,
+  CategoryMenuItem,
+} from "@/templates/second/types/categories";
 import { AVAILABLE_CATEGORIES, CATEGORIES_DATA } from "@/templates/second/lib/mock/categories";
 
-/**
- * Fetch all available categories in the system.
- */
+/** Every category in the system. */
 export async function getAvailableCategories(): Promise<Category[]> {
-  return AVAILABLE_CATEGORIES;
+  return resourceList<Category>("/categories", AVAILABLE_CATEGORIES);
 }
 
-/**
- * Fetch categories formatted for sidebar navigation menus and quick links.
- */
+/** Categories flattened for nav menus and quick links. */
 export async function getCategoriesMenuLinks(): Promise<CategoryMenuItem[]> {
-  return AVAILABLE_CATEGORIES.map((cat) => ({
+  const categories = await getAvailableCategories();
+  return categories.map((cat) => ({
     id: cat.id,
     slug: cat.slug,
     label: cat.title,
@@ -22,16 +24,14 @@ export async function getCategoriesMenuLinks(): Promise<CategoryMenuItem[]> {
   }));
 }
 
-/**
- * Fetch category information for the homepage "Browse By Category" section.
- */
+/** Content for the home page "Browse By Category" section. */
 export async function getCategoriesData(): Promise<CategoriesData> {
-  return CATEGORIES_DATA;
+  return resource<CategoriesData>("/sections/categories", CATEGORIES_DATA, {
+    validate: (data) => Array.isArray(data.categories) && data.categories.length > 0,
+  });
 }
 
-/**
- * Find a specific category by its URL slug.
- */
 export async function getCategoryBySlug(slug: string): Promise<Category | undefined> {
-  return AVAILABLE_CATEGORIES.find((cat) => cat.slug === slug || cat.id === slug);
+  const categories = await getAvailableCategories();
+  return categories.find((cat) => cat.slug === slug || cat.id === slug);
 }

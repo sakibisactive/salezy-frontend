@@ -1,126 +1,19 @@
 import type { BestSellingData } from "@/templates/second/types/bestSelling";
 import type { Product } from "@/templates/second/types/product";
+import { ALL_PRODUCTS } from "@/templates/second/lib/mock/categoryListing";
+import { routes } from "@/config/routes";
 
-export const BEST_SELLING_PRODUCTS: Product[] = [
-  {
-    id: "jbl-go-4-black",
-    name: "JBL GO 4 Black Portable Bluetooth Speaker",
-    imageSrc: "/second/images/products/jbl-go-4-black.png",
-    imageAlt: "JBL GO 4 Black Portable Bluetooth Speaker",
-    price: 260,
-    originalPrice: 360,
-    rating: 5,
-    reviewCount: 65,
-    href: "/product/jbl-go-4-black",
-  },
-  {
-    id: "wifi-dome-camera",
-    name: "Smart Wi-Fi Dome Security Camera 2K",
-    imageSrc: "/second/images/products/wifi-dome-camera.png",
-    imageAlt: "Smart Wi-Fi Dome Security Camera 2K",
-    price: 960,
-    originalPrice: 1160,
-    rating: 4.5,
-    reviewCount: 75,
-    href: "/product/wifi-dome-camera",
-  },
-  {
-    id: "tplink-archer-ax53",
-    name: "TP-Link Archer AX53 Dual-Band Wi-Fi 6 Router",
-    imageSrc: "/second/images/products/tplink-archer-ax53.png",
-    imageAlt: "TP-Link Archer AX53 Dual-Band Wi-Fi 6 Router",
-    price: 160,
-    originalPrice: 170,
-    rating: 5,
-    reviewCount: 99,
-    href: "/product/tplink-archer-ax53",
-  },
-  {
-    id: "weofly-conquer-2",
-    name: "WEOFLY Conquer 2 Smartwatch with AMOLED Display",
-    imageSrc: "/second/images/products/weofly-conquer-2.png",
-    imageAlt: "WEOFLY Conquer 2 Smartwatch with AMOLED Display",
-    price: 360,
-    originalPrice: 400,
-    rating: 4.5,
-    reviewCount: 88,
-    href: "/product/weofly-conquer-2",
-  },
-  {
-    id: "iphone-14-pro-max-purple",
-    name: "Apple iPhone 14 Pro Max 256GB Deep Purple",
-    imageSrc: "/second/images/product-detail/iphone-14-pro-max-purple-main.png",
-    imageAlt: "Apple iPhone 14 Pro Max 256GB Deep Purple",
-    price: 1399,
-    originalPrice: 1499,
-    rating: 4.8,
-    reviewCount: 125,
-    href: "/product/iphone-14-pro-max-purple",
-  },
-  {
-    id: "macbook-pro-16-m3-max",
-    name: "Apple MacBook Pro 16\" M3 Max 36GB 1TB Space Black",
-    imageSrc: "/second/images/categories/laptops.png",
-    imageAlt: "MacBook Pro 16 M3 Max",
-    price: 1899,
-    originalPrice: 2099,
-    rating: 4.9,
-    reviewCount: 128,
-    href: "/product/macbook-pro-16-m3-max",
-  },
-  {
-    id: "vivo-x300-phone",
-    name: "Vivo X300 5G Flagship with ZEISS Optics",
-    imageSrc: "/second/images/featured/vivo-x300.png",
-    imageAlt: "Vivo X300 5G Flagship",
-    price: 899,
-    originalPrice: 999,
-    rating: 4.8,
-    reviewCount: 94,
-    href: "/product/vivo-x300-phone",
-  },
-  {
-    id: "tecno-camon-phone",
-    name: "TECNO CAMON 50 Ultra AI Portrait Camera",
-    imageSrc: "/second/images/featured/tecno-camon-50.png",
-    imageAlt: "TECNO CAMON 50 Ultra",
-    price: 649,
-    originalPrice: 749,
-    rating: 4.6,
-    reviewCount: 52,
-    href: "/product/tecno-camon-phone",
-  },
-  {
-    id: "playstation-5-console",
-    name: "Sony PlayStation 5 Console Digital Edition",
-    imageSrc: "/second/images/featured/playstation-5.png",
-    imageAlt: "Sony PlayStation 5 Console",
-    price: 499,
-    originalPrice: 549,
-    rating: 4.9,
-    reviewCount: 210,
-    href: "/product/playstation-5-console",
-  },
-  {
-    id: "honor-earbuds-4-pro",
-    name: "HONOR Earbuds 4 Active Noise Cancelling",
-    imageSrc: "/second/images/featured/honor-earbuds-4.png",
-    imageAlt: "HONOR Earbuds 4 ANC",
-    price: 129,
-    originalPrice: 159,
-    rating: 4.7,
-    reviewCount: 114,
-    href: "/product/honor-earbuds-4-pro",
-  },
-];
-
-export const BEST_SELLING_PRODUCT_IDS = new Set(BEST_SELLING_PRODUCTS.map((p) => p.id));
+/** Top sellers, ranked from the catalog rather than a second hand-kept list. */
+export const BEST_SELLING_PRODUCTS: Product[] = ALL_PRODUCTS.filter(
+  (product) => product.badges.includes("best-selling")
+)
+  .sort((a, b) => b.reviewCount - a.reviewCount || b.rating - a.rating)
+  .slice(0, 10);
 
 export const BEST_SELLING_DATA: BestSellingData = {
-  eyebrow: "This Month",
+  eyebrow: "Best Selling",
   heading: "Best Selling Products",
   ctaLabel: "View All",
-  ctaHref: "/category/best-selling",
-  products: BEST_SELLING_PRODUCTS.slice(0, 5),
+  ctaHref: routes.bestSelling,
+  products: BEST_SELLING_PRODUCTS,
 };
-

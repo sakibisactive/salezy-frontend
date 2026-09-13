@@ -9,9 +9,14 @@ export interface UserProfile {
   mobile: string;
   dateOfBirth: string;
   gender: GenderOption;
+  /** Fallback shown when there is no avatar image. */
   avatarInitials: string;
+  /** Profile photo. Falls back to initials when absent. */
+  avatarUrl?: string;
   memberSince: string;
   totalOrders: number;
+  /** Drives the "Verified Member" indicator instead of assuming it. */
+  isVerified?: boolean;
 }
 
 export type OrderStatus =
@@ -89,6 +94,8 @@ export interface AccountTabItem {
 export interface AccountPageData {
   title: string;
   breadcrumbCurrent: string;
+  /** Sidebar tabs. Server-driven so sections can be added or hidden per account. */
+  tabs: AccountTabItem[];
   profile: UserProfile;
   orders: UserOrder[];
   addresses: UserAddress[];

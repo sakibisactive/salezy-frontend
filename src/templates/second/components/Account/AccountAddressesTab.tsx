@@ -111,7 +111,7 @@ export default function AccountAddressesTab({
               <label className="text-xs font-semibold text-muted">Address Type</label>
               <select
                 value={newAddr.type}
-                onChange={(e) => setNewAddr({ ...newAddr, type: e.target.value as any })}
+                onChange={(e) => setNewAddr({ ...newAddr, type: e.target.value as UserAddress["type"] })}
                 className="rounded-lg border border-border/70 bg-surface px-3 py-2 text-sm text-ink outline-none"
               >
                 <option value="Home">Home</option>

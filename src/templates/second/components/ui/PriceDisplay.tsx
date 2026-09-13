@@ -1,8 +1,10 @@
 import React from "react";
+import { formatMoney, discountPercent } from "@/lib/format";
 
 export interface PriceDisplayProps {
   price: number;
   originalPrice?: number;
+  /** ISO-4217 override; defaults to the site currency. */
   currency?: string;
   discountPercentage?: number;
   showDiscountBadge?: boolean;
@@ -17,17 +19,17 @@ function DiscountBadgeIcon({ className = "h-7 w-7" }: { className?: string }) {
     <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path
         d="M12 2L14.39 4.39L17.76 4.04L18.89 7.22L21.95 8.65L21.41 12L21.95 15.35L18.89 16.78L17.76 19.96L14.39 19.61L12 22L9.61 19.61L6.24 19.96L5.11 16.78L2.05 15.35L2.59 12L2.05 8.65L5.11 7.22L6.24 4.04L9.61 4.39L12 2Z"
-        fill="#FF6900"
+        fill="currentColor"
       />
       <path
         d="M9 15L15 9"
-        stroke="#FFFFFF"
+        stroke="var(--color-surface)"
         strokeWidth="1.8"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <circle cx="10" cy="10" r="1.3" fill="#FFFFFF" />
-      <circle cx="14" cy="14" r="1.3" fill="#FFFFFF" />
+      <circle cx="10" cy="10" r="1.3" fill="var(--color-surface)" />
+      <circle cx="14" cy="14" r="1.3" fill="var(--color-surface)" />
     </svg>
   );
 }
@@ -35,7 +37,7 @@ function DiscountBadgeIcon({ className = "h-7 w-7" }: { className?: string }) {
 export default function PriceDisplay({
   price,
   originalPrice,
-  currency = "$",
+  currency,
   discountPercentage,
   showDiscountBadge = false,
   size = "sm",
@@ -43,23 +45,10 @@ export default function PriceDisplay({
   formatDecimals = false,
   className = "",
 }: PriceDisplayProps) {
-  const formatAmount = (val: number) => {
-    if (formatDecimals) {
-      return `${currency} ${val.toLocaleString("en-US", {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2,
-      })}`;
-    }
-    return `${currency}${val.toLocaleString("en-US")}`;
-  };
+  const formatAmount = (val: number) => formatMoney(val, { currency, decimals: formatDecimals });
 
   const hasDiscount = originalPrice !== undefined && originalPrice > price;
-  const calculatedDiscount =
-    discountPercentage !== undefined
-      ? discountPercentage
-      : hasDiscount && originalPrice
-      ? Math.round(((originalPrice - price) / originalPrice) * 100)
-      : 0;
+  const calculatedDiscount = discountPercentage ?? discountPercent(price, originalPrice);
 
   // Resolve color variants
   const getPriceColor = () => {
@@ -91,7 +80,7 @@ export default function PriceDisplay({
 
         {showDiscountBadge && calculatedDiscount > 0 && (
           <div className="flex items-center gap-1.5">
-            <DiscountBadgeIcon className="h-7 w-7" />
+            <DiscountBadgeIcon className="h-7 w-7 text-brand" />
             <span className="text-xl font-bold text-brand-strong sm:text-2xl">
               -{calculatedDiscount}%
             </span>

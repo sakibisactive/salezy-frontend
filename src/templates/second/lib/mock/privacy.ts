@@ -1,3 +1,4 @@
+import { siteConfig } from "@/config/site";
 import { PrivacyPageData } from "@/templates/second/types/privacy";
 
 export const mockPrivacyData: PrivacyPageData = {
@@ -6,7 +7,7 @@ export const mockPrivacyData: PrivacyPageData = {
   header: {
     lastUpdated: "12 August 2026",
     summary:
-      "This policy sets out what personal information Salezy collects, why we collect it, and the control you have over it. We keep it deliberately short and specific.",
+      `This policy sets out what personal information ${siteConfig.name} collects, why we collect it, and the control you have over it. We keep it deliberately short and specific.`,
   },
   toc: [
     { id: "information-we-collect", label: "Information We Collect" },
@@ -38,7 +39,7 @@ export const mockPrivacyData: PrivacyPageData = {
         },
         {
           id: "bullet-3",
-          text: "Usage data about the pages and products you view on Salezy.",
+          text: `Usage data about the pages and products you view on ${siteConfig.name}.`,
         },
       ],
     },
@@ -70,7 +71,7 @@ export const mockPrivacyData: PrivacyPageData = {
       id: "data-security",
       title: "Data Security",
       paragraphs: [
-        "All traffic to Salezy is encrypted in transit with TLS, and payment details are tokenised by our payment provider — we never store full card numbers on our systems. Access to customer records is restricted to staff who need it and is logged.",
+        `All traffic to ${siteConfig.name} is encrypted in transit with TLS, and payment details are tokenised by our payment provider — we never store full card numbers on our systems. Access to customer records is restricted to staff who need it and is logged.`,
       ],
     },
     {

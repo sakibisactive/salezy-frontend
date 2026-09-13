@@ -1,26 +1,27 @@
 import type { FooterData } from "@/templates/second/types/footer";
 import { AVAILABLE_CATEGORIES } from "./categories";
+import { siteConfig } from "@/config/site";
+import { routes } from "@/config/routes";
 
 export const FOOTER_DATA: FooterData = {
-  description:
-    "Salezy is your trusted destination for laptops, gaming gear, smart devices, accessories, and everyday tech essentials. We bring genuine products, competitive prices, secure shopping.",
+  description: `${siteConfig.name} is your trusted destination for laptops, gaming gear, smart devices, accessories, and everyday tech essentials. We bring genuine products, competitive prices, secure shopping.`,
   newsletterHeading: "Subscribe to Newsletter",
   newsletterPlaceholder: "Your Email",
   linkColumns: [
     {
       heading: "Home",
       links: [
-        { label: "Why Us", href: "/#why-us" },
-        { label: "About Us", href: "/about" },
-        { label: "Testimonials", href: "/#reviews" },
-        { label: "FAQ's", href: "/faq" },
+        { label: "Why Us", href: `${routes.home}#why-us` },
+        { label: "About Us", href: routes.about },
+        { label: "Testimonials", href: `${routes.home}#reviews` },
+        { label: "FAQ's", href: `${routes.home}#faq` },
       ],
     },
     {
       heading: "Products",
-      links: AVAILABLE_CATEGORIES.slice(0, 5).map((cat) => ({
-        label: cat.title,
-        href: cat.href,
+      links: AVAILABLE_CATEGORIES.slice(0, 5).map((category) => ({
+        label: category.title,
+        href: category.href,
       })),
     },
   ],
@@ -30,9 +31,9 @@ export const FOOTER_DATA: FooterData = {
     { platform: "youtube", href: "https://youtube.com" },
     { platform: "whatsapp", href: "https://whatsapp.com" },
   ],
-  copyright: "© 2026 salezy All rights reserved.",
+  copyright: `© ${new Date().getFullYear()} ${siteConfig.name}. All rights reserved.`,
   legalLinks: [
-    { label: "Terms & Conditions", href: "/terms" },
-    { label: "Privacy Policy", href: "/privacy" },
+    { label: "Terms & Conditions", href: routes.terms },
+    { label: "Privacy Policy", href: routes.privacy },
   ],
 };

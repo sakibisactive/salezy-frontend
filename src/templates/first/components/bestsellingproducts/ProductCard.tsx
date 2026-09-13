@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { formatMoney } from "@/lib/format";
 import { BUY_LABEL } from "@/templates/first/lib/constants";
 import type { Product } from '@/templates/first/types';
 
@@ -31,7 +32,8 @@ export function ProductCard({ product }: ProductCardProps) {
 
       <div className="flex w-full items-center justify-between gap-2 pt-2">
         <p className="text-base font-bold whitespace-nowrap text-ink-title">
-          {product.price}
+          {product.pricePrefix ? `${product.pricePrefix} ` : ""}
+          {formatMoney(product.price, { currency: product.currency, decimals: false })}
         </p>
         <Link
           href={product.buyHref}

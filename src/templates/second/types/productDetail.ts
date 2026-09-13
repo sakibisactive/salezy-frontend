@@ -102,6 +102,10 @@ export interface ProductDetailData {
   rating: number;
   reviewCount: number;
   inStock: boolean;
+  /** Units available. Drives the quantity stepper's ceiling. */
+  stock?: number;
+  /** Per-order cap, when the seller limits quantity below available stock. */
+  maxOrderQuantity?: number;
   shortDescription: string;
   fullDescription: ProductDescriptionSection[];
   

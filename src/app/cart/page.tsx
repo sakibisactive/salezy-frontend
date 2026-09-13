@@ -1,15 +1,11 @@
 import type { Metadata } from "next";
 import SecondCartPage, { generateMetadata as secondGenerateMetadata } from "@/templates/second/pages/CartPage";
-import SecondLayout from "@/templates/second/layout";
+import { withLayout } from "@/templates/registry";
 
 export async function generateMetadata(): Promise<Metadata> {
   return secondGenerateMetadata();
 }
 
 export default async function CartRoute() {
-  return (
-    <SecondLayout>
-      <SecondCartPage />
-    </SecondLayout>
-  );
+  return withLayout(<SecondCartPage />, "cart");
 }

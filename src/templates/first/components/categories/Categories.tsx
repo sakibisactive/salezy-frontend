@@ -1,10 +1,16 @@
 import { CategoryCarousel } from "@/templates/first/components/categories/CategoryCarousel";
 import { getCategories } from "@/templates/first/lib/api/categoriesApi";
+import type { Category } from "@/templates/first/types";
+
+interface CategoriesProps {
+  categories?: Category[];
+}
 
 const HEADING_ID = "browse-by-category";
 
-export async function Categories() {
-  const categories = await getCategories();
+export async function Categories({ categories: injected }: CategoriesProps = {}) {
+  const categories = injected ?? (await getCategories());
+  if (!categories.length) return null;
 
   return (
     <section aria-labelledby={HEADING_ID} className="w-full bg-surface">

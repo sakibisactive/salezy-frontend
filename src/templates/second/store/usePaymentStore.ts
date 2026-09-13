@@ -5,7 +5,15 @@ import type {
   CreditCardFormErrors,
   PaymentTransactionResult,
 } from "@/templates/second/types/payment";
-import { defaultCreditCardData } from "@/templates/second/lib/mock/payment";
+
+/** An empty card form — initial UI state, not fixture data. */
+const emptyCardForm: CreditCardFormData = {
+  cardholderName: "",
+  cardNumber: "",
+  expDate: "",
+  cvv: "",
+  sameAsBilling: true,
+};
 import { processPaymentTransaction } from "@/templates/second/lib/api/payment";
 
 interface PaymentStoreState {
@@ -27,7 +35,7 @@ interface PaymentStoreState {
 
 export const usePaymentStore = create<PaymentStoreState>((set, get) => ({
   selectedMethod: "credit_card",
-  cardData: defaultCreditCardData,
+  cardData: emptyCardForm,
   errors: {},
   isProcessing: false,
   isSuccess: false,
@@ -109,7 +117,7 @@ export const usePaymentStore = create<PaymentStoreState>((set, get) => ({
   reset: () =>
     set({
       selectedMethod: "credit_card",
-      cardData: defaultCreditCardData,
+      cardData: emptyCardForm,
       errors: {},
       isProcessing: false,
       isSuccess: false,

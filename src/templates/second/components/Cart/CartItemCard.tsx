@@ -5,6 +5,7 @@ import Link from "next/link";
 import type { CartItem } from "@/templates/second/types/cart";
 import PriceDisplay from "@/templates/second/components/ui/PriceDisplay";
 import QuantitySelector from "@/templates/second/components/ui/QuantitySelector";
+import { DEFAULT_MAX_ORDER_QUANTITY } from "@/config/commerce";
 import {
   DeliveryTruckIcon,
   GuaranteedBadgeIcon,
@@ -111,6 +112,7 @@ export default function CartItemCard({
           onMinReached={() => onRemove(item.id)}
           variant="horizontal"
           min={1}
+          max={item.stock ?? DEFAULT_MAX_ORDER_QUANTITY}
         />
       </div>
     </article>

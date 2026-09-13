@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { getProductDetail } from "@/templates/second/lib/api/productDetail";
 import CategoryBreadcrumb from "@/templates/second/components/CategoryListing/CategoryBreadcrumb";
 import CategoryChipStrip from "@/templates/second/components/ui/CategoryChipStrip";
@@ -9,6 +10,7 @@ import RelatedProducts from "@/templates/second/components/ProductDetail/Related
 import TrustBadges from "@/templates/second/components/TrustBadges/TrustBadges";
 import Reviews from "@/templates/second/components/Reviews/Reviews";
 import Footer from "@/templates/second/components/Footer/Footer";
+import { pageTitle } from "@/config/site";
 
 interface ProductPageProps {
   params: Promise<{ slug: string }>;
@@ -17,11 +19,13 @@ interface ProductPageProps {
 export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
   const { slug } = await params;
   const product = await getProductDetail(slug);
+  if (!product) return { title: "Product not found" };
+
   return {
-    title: `${product.name} — Salezy`,
+    title: product.name,
     description: product.shortDescription,
     openGraph: {
-      title: `${product.name} — Salezy`,
+      title: pageTitle(product.name),
       description: product.shortDescription,
       images: product.images[0]?.src ? [product.images[0].src] : [],
     },
@@ -31,10 +35,11 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
 export default async function SecondProductPage({ params }: ProductPageProps) {
   const { slug } = await params;
   const product = await getProductDetail(slug);
+  if (!product) notFound();
 
   return (
     <div className="w-full">
-      <h1 className="sr-only">{product.name} — Salezy</h1>
+      <h1 className="sr-only">{pageTitle(product.name)}</h1>
 
       {/* Breadcrumbs */}
       <CategoryBreadcrumb items={product.breadcrumb} />

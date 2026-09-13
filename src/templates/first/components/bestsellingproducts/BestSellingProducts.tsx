@@ -1,10 +1,16 @@
 import { ProductShowcase } from "@/templates/first/components/bestsellingproducts/ProductShowcase";
 import { getBestSellingProducts } from "@/templates/first/lib/api/productsApi";
+import type { BestSellingContent } from "@/templates/first/types";
+
+interface BestSellingProductsProps {
+  data?: BestSellingContent;
+}
 
 const HEADING_ID = "best-selling-products";
 
-export async function BestSellingProducts() {
-  const { filters, products } = await getBestSellingProducts();
+export async function BestSellingProducts({ data }: BestSellingProductsProps = {}) {
+  const { filters, products } = data ?? (await getBestSellingProducts());
+  if (!products.length) return null;
 
   return (
     <section aria-labelledby={HEADING_ID} className="w-full bg-surface">

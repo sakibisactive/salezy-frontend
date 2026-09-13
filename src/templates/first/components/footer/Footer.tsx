@@ -3,8 +3,13 @@ import { FooterBrandColumn } from "@/templates/first/components/footer/FooterBra
 import { FooterLinkColumn } from "@/templates/first/components/footer/FooterLinkColumn";
 import { InstagramFeed } from "@/templates/first/components/footer/InstagramFeed";
 import { getFooterContent } from "@/templates/first/lib/api/footerApi";
+import type { FooterContent } from "@/templates/first/types";
 
-export async function Footer() {
+interface FooterProps {
+  data?: FooterContent;
+}
+
+export async function Footer({ data }: FooterProps = {}) {
   const {
     brand,
     columns,
@@ -13,7 +18,7 @@ export async function Footer() {
     rightsNotice,
     legalLinks,
     socialLinks,
-  } = await getFooterContent();
+  } = data ?? (await getFooterContent());
 
   return (
     <footer className="w-full bg-brand-navy">

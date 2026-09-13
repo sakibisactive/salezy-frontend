@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import type { ContactLocationItem } from "@/templates/second/types/contact";
+import { mapLinkUrl } from "@/templates/second/lib/maps";
 
 interface ContactLocationsProps {
   locations: ContactLocationItem[];
@@ -23,12 +24,12 @@ export default function ContactLocations({
             className="flex flex-col items-start gap-4 p-2 transition-transform duration-200 hover:-translate-y-1"
           >
             {/* Branch Title in Orange */}
-            <h2 className="text-2xl sm:text-[26px] font-bold text-[#FF6900] tracking-tight">
+            <h2 className="text-2xl sm:text-[26px] font-bold text-brand tracking-tight">
               {loc.name}
             </h2>
 
             {/* Address & Contact Information */}
-            <div className="flex flex-col gap-1.5 text-sm sm:text-base text-[#303445] leading-relaxed">
+            <div className="flex flex-col gap-1.5 text-sm sm:text-base text-ink-deep-slate leading-relaxed">
               {loc.addressLines.map((line, idx) => (
                 <span key={idx}>{line}</span>
               ))}
@@ -42,10 +43,14 @@ export default function ContactLocations({
 
             {/* View Map Button (138x47px in Figma) */}
             <Link
-              href={loc.mapUrl}
+              href={mapLinkUrl({
+                mapUrl: loc.mapUrl,
+                coordinates: loc.coordinates,
+                address: loc.addressLines.join(", "),
+              })}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-2 flex h-12 items-center justify-center gap-2 rounded-lg bg-[#FF6900] px-5 text-sm font-semibold text-white shadow-xs transition-all hover:bg-[#E05300] hover:shadow active:scale-95"
+              className="mt-2 flex h-12 items-center justify-center gap-2 rounded-lg bg-brand px-5 text-sm font-semibold text-white shadow-xs transition-all hover:bg-[#E05300] hover:shadow active:scale-95"
             >
               <Image
                 src="/second/icons/contact/map-pin.svg"

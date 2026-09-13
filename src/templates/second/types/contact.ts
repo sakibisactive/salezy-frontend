@@ -12,19 +12,30 @@ export interface ContactHeroData {
   services: ContactServiceItem[];
 }
 
+export interface GeoPoint {
+  latitude: number;
+  longitude: number;
+}
+
 export interface ContactLocationItem {
   id: string;
   name: string;
   addressLines: string[];
   phone: string;
   email: string;
-  mapUrl: string;
+  /** Explicit link; derived from `coordinates`/address when omitted. */
+  mapUrl?: string;
+  coordinates?: GeoPoint;
 }
 
 export interface ContactMapData {
   title: string;
   address: string;
-  embedUrl: string;
+  /** Explicit embed URL wins; otherwise one is built from the pin below. */
+  embedUrl?: string;
+  /** The map pin. Move these and the embedded map follows. */
+  coordinates?: GeoPoint;
+  zoom?: number;
 }
 
 export interface ContactFormData {

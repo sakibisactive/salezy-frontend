@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { CtaButton } from "@/templates/first/components/ui/CtaButton";
 import type { HeroProduct } from '@/templates/first/types';
+import { formatMoney } from "@/lib/format";
 
 export interface ProductWidgetProps {
   product: HeroProduct;
@@ -25,7 +26,8 @@ export function ProductWidget({ product }: ProductWidgetProps) {
               {product.title}
             </p>
             <p className="text-base text-brand-sky sm:w-[156.364px]">
-              {product.price}
+              {product.pricePrefix ? `${product.pricePrefix} ` : ""}
+              {formatMoney(product.price, { currency: product.currency, decimals: false })}
             </p>
           </div>
           <CtaButton

@@ -1,38 +1,26 @@
 import SectionHeader from "@/templates/second/components/ui/SectionHeader";
 import { getCategoriesData } from "@/templates/second/lib/api/categories";
+import type { CategoriesData } from "@/templates/second/types/categories";
 import CategoryCard from "./CategoryCard";
-import { ChevronLeftIcon, ChevronRightIcon } from "./icons";
 
-export default async function Categories() {
-  const { eyebrow, heading, categories } = await getCategoriesData();
-  const largeCategories = categories.filter((c) => c.size === "large");
-  const smallCategories = categories.filter((c) => c.size === "small");
+interface CategoriesProps {
+  data?: CategoriesData;
+  className?: string;
+}
+
+export default async function Categories({ data, className = "" }: CategoriesProps) {
+  const { eyebrow, heading, categories } = data ?? (await getCategoriesData());
+  if (!categories.length) return null;
+
+  const largeCategories = categories.filter((category) => category.size === "large");
+  const smallCategories = categories.filter((category) => category.size !== "large");
 
   return (
-    <section className="w-full bg-surface px-4 py-8 sm:px-8 md:px-12 lg:px-16 xl:px-[120px] lg:py-16">
+    <section
+      className={`w-full bg-surface px-4 py-8 sm:px-8 md:px-12 lg:px-16 xl:px-[120px] lg:py-16 ${className}`.trim()}
+    >
       <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-8">
-        <SectionHeader
-          eyebrow={eyebrow}
-          heading={heading}
-          action={
-            <div className="flex items-center">
-              <button
-                type="button"
-                aria-label="Previous categories"
-                className="flex h-12 w-12 items-center justify-center text-ink hover:text-brand"
-              >
-                <ChevronLeftIcon />
-              </button>
-              <button
-                type="button"
-                aria-label="Next categories"
-                className="flex h-12 w-12 items-center justify-center text-ink hover:text-brand"
-              >
-                <ChevronRightIcon />
-              </button>
-            </div>
-          }
-        />
+        <SectionHeader eyebrow={eyebrow} heading={heading} />
 
         <div className="flex flex-col gap-[30px]">
           {largeCategories.length > 0 && (

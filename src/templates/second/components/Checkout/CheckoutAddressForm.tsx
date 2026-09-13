@@ -2,18 +2,20 @@
 
 import Link from "next/link";
 import { useCheckoutStore } from "@/templates/second/store/useCheckoutStore";
-import { mockDistricts } from "@/templates/second/lib/mock/checkout";
+import type { DistrictOption } from "@/templates/second/types/checkout";
 import { ReturnArrowIcon, ChevronDownIcon } from "./icons";
+import { routes } from "@/config/routes";
 
 interface CheckoutAddressFormProps {
   returnHref?: string;
-  districts?: typeof mockDistricts;
+  /** Selectable districts, supplied by the page from the API bridge. */
+  districts: DistrictOption[];
   className?: string;
 }
 
 export default function CheckoutAddressForm({
-  returnHref = "/cart",
-  districts = mockDistricts,
+  returnHref = routes.cart,
+  districts,
   className = "",
 }: CheckoutAddressFormProps) {
   const formData = useCheckoutStore((state) => state.formData);
@@ -23,7 +25,7 @@ export default function CheckoutAddressForm({
   return (
     <div className={`flex flex-col gap-6 w-full ${className}`}>
       {/* Form Container Card */}
-      <div className="flex flex-col gap-6 rounded-xl border border-[#A6ACC4] bg-white p-6 sm:p-8 shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
+      <div className="flex flex-col gap-6 rounded-xl border border-border bg-white p-6 sm:p-8 shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
         <form className="flex flex-col gap-5 sm:gap-6" noValidate onSubmit={(e) => e.preventDefault()}>
           {/* Row 1: First Name & Last Name */}
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6">
@@ -38,10 +40,10 @@ export default function CheckoutAddressForm({
                 value={formData.firstName}
                 onChange={(e) => setField("firstName", e.target.value)}
                 placeholder="Enter your first name"
-                className={`h-14 w-full rounded-lg border bg-white px-4 text-base text-ink placeholder:text-[#727891] transition-colors focus:outline-none ${
+                className={`h-14 w-full rounded-lg border bg-white px-4 text-base text-ink placeholder:text-ink-muted transition-colors focus:outline-none ${
                   errors.firstName
                     ? "border-danger ring-1 ring-danger/30"
-                    : "border-[#A6ACC4] focus:border-brand"
+                    : "border-border focus:border-brand"
                 }`}
               />
               {errors.firstName && (
@@ -60,10 +62,10 @@ export default function CheckoutAddressForm({
                 value={formData.lastName}
                 onChange={(e) => setField("lastName", e.target.value)}
                 placeholder="Enter your last name"
-                className={`h-14 w-full rounded-lg border bg-white px-4 text-base text-ink placeholder:text-[#727891] transition-colors focus:outline-none ${
+                className={`h-14 w-full rounded-lg border bg-white px-4 text-base text-ink placeholder:text-ink-muted transition-colors focus:outline-none ${
                   errors.lastName
                     ? "border-danger ring-1 ring-danger/30"
-                    : "border-[#A6ACC4] focus:border-brand"
+                    : "border-border focus:border-brand"
                 }`}
               />
               {errors.lastName && (
@@ -83,10 +85,10 @@ export default function CheckoutAddressForm({
               value={formData.address}
               onChange={(e) => setField("address", e.target.value)}
               placeholder="Enter your Address"
-              className={`h-14 w-full rounded-lg border bg-white px-4 text-base text-ink placeholder:text-[#727891] transition-colors focus:outline-none ${
+              className={`h-14 w-full rounded-lg border bg-white px-4 text-base text-ink placeholder:text-ink-muted transition-colors focus:outline-none ${
                 errors.address
                   ? "border-danger ring-1 ring-danger/30"
-                  : "border-[#A6ACC4] focus:border-brand"
+                  : "border-border focus:border-brand"
               }`}
             />
             {errors.address && (
@@ -107,10 +109,10 @@ export default function CheckoutAddressForm({
                 value={formData.upazilaThana}
                 onChange={(e) => setField("upazilaThana", e.target.value)}
                 placeholder="Upazila/Thana"
-                className={`h-14 w-full rounded-lg border bg-white px-4 text-base text-ink placeholder:text-[#727891] transition-colors focus:outline-none ${
+                className={`h-14 w-full rounded-lg border bg-white px-4 text-base text-ink placeholder:text-ink-muted transition-colors focus:outline-none ${
                   errors.upazilaThana
                     ? "border-danger ring-1 ring-danger/30"
-                    : "border-[#A6ACC4] focus:border-brand"
+                    : "border-border focus:border-brand"
                 }`}
               />
               {errors.upazilaThana && (
@@ -128,10 +130,10 @@ export default function CheckoutAddressForm({
                   id="district"
                   value={formData.district}
                   onChange={(e) => setField("district", e.target.value)}
-                  className={`h-14 w-full appearance-none rounded-lg border bg-white px-4 pr-10 text-base font-medium text-[#303445] transition-colors focus:outline-none cursor-pointer ${
+                  className={`h-14 w-full appearance-none rounded-lg border bg-white px-4 pr-10 text-base font-medium text-ink-deep-slate transition-colors focus:outline-none cursor-pointer ${
                     errors.district
                       ? "border-danger ring-1 ring-danger/30"
-                      : "border-[#A6ACC4] focus:border-brand"
+                      : "border-border focus:border-brand"
                   }`}
                 >
                   {districts.map((district) => (
@@ -161,10 +163,10 @@ export default function CheckoutAddressForm({
                 value={formData.mobile}
                 onChange={(e) => setField("mobile", e.target.value)}
                 placeholder="Enter your mobile number"
-                className={`h-14 w-full rounded-lg border bg-white px-4 text-base text-ink placeholder:text-[#727891] transition-colors focus:outline-none ${
+                className={`h-14 w-full rounded-lg border bg-white px-4 text-base text-ink placeholder:text-ink-muted transition-colors focus:outline-none ${
                   errors.mobile
                     ? "border-danger ring-1 ring-danger/30"
-                    : "border-[#A6ACC4] focus:border-brand"
+                    : "border-border focus:border-brand"
                 }`}
               />
               {errors.mobile && (
@@ -183,10 +185,10 @@ export default function CheckoutAddressForm({
                 value={formData.email || ""}
                 onChange={(e) => setField("email", e.target.value)}
                 placeholder="Enter your email Address"
-                className={`h-14 w-full rounded-lg border bg-white px-4 text-base text-ink placeholder:text-[#727891] transition-colors focus:outline-none ${
+                className={`h-14 w-full rounded-lg border bg-white px-4 text-base text-ink placeholder:text-ink-muted transition-colors focus:outline-none ${
                   errors.email
                     ? "border-danger ring-1 ring-danger/30"
-                    : "border-[#A6ACC4] focus:border-brand"
+                    : "border-border focus:border-brand"
                 }`}
               />
               {errors.email && (
@@ -206,7 +208,7 @@ export default function CheckoutAddressForm({
               value={formData.comment || ""}
               onChange={(e) => setField("comment", e.target.value)}
               placeholder="Any special requirement/instruction for us?"
-              className="w-full rounded-lg border border-[#A6ACC4] bg-white p-4 text-base text-ink placeholder:text-[#727891] transition-colors focus:border-brand focus:outline-none resize-none"
+              className="w-full rounded-lg border border-border bg-white p-4 text-base text-ink placeholder:text-ink-muted transition-colors focus:border-brand focus:outline-none resize-none"
             />
           </div>
         </form>
@@ -216,7 +218,7 @@ export default function CheckoutAddressForm({
       <div>
         <Link
           href={returnHref}
-          className="inline-flex h-12 items-center gap-2.5 rounded-lg border border-[#FF6900] bg-white px-6 text-sm font-semibold text-[#FF6900] transition-all hover:bg-[#FFF7ED] active:scale-95 shadow-2xs"
+          className="inline-flex h-12 items-center gap-2.5 rounded-lg border border-brand bg-white px-6 text-sm font-semibold text-brand transition-all hover:bg-brand-wash active:scale-95 shadow-2xs"
         >
           <ReturnArrowIcon className="h-4 w-4" />
           <span>Return to cart</span>

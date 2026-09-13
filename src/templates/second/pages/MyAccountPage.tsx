@@ -6,12 +6,13 @@ import AccountDashboard from "@/templates/second/components/Account/AccountDashb
 import AccountWishlistSection from "@/templates/second/components/Account/AccountWishlistSection";
 import Reviews from "@/templates/second/components/Reviews/Reviews";
 import Footer from "@/templates/second/components/Footer/Footer";
+import { siteConfig } from "@/config/site";
 
 export async function generateMetadata(): Promise<Metadata> {
   const data = await getAccountPageData();
   return {
-    title: `${data.title} | Salezy`,
-    description: "Manage your personal profile, order history, addresses, and wishlist on Salezy.",
+    title: data.title,
+    description: `Manage your personal profile, order history, addresses, and wishlist on ${siteConfig.name}.`,
   };
 }
 

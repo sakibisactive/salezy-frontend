@@ -9,14 +9,15 @@ import AboutTeam from "@/templates/second/components/About/AboutTeam";
 import TrustBadges from "@/templates/second/components/TrustBadges/TrustBadges";
 import Reviews from "@/templates/second/components/Reviews/Reviews";
 import Footer from "@/templates/second/components/Footer/Footer";
+import { siteConfig } from "@/config/site";
 
 export async function generateMetadata(): Promise<Metadata> {
   const data = await getAboutPageData();
   return {
-    title: `${data.hero.title} | Salezy`,
+    title: "About Us",
     description:
       data.hero.paragraphs[0] ||
-      "Learn more about Salezy, our mission, performance, and expert team.",
+      `Learn more about ${siteConfig.name}, our mission, performance, and expert team.`,
   };
 }
 
@@ -28,17 +29,17 @@ export default async function AboutPage() {
       {/* 1. Sub Navbar Breadcrumbs */}
       <AboutBreadcrumbs currentPage="About" />
 
-      {/* 2. Hero Section (Welcome to Salezy) */}
+      {/* 2. Hero Section */}
       <AboutHero data={pageData.hero} />
 
       {/* 3. What We Provide? (6 Features Grid) */}
-      <AboutProvides items={pageData.provides} title="What We Provide?" />
+      <AboutProvides data={pageData.provides} />
 
       {/* 4. Our Performance & 3 Pillars */}
       <AboutPerformance data={pageData.performance} />
 
       {/* 5. Key Statistics Banner */}
-      <AboutStats stats={pageData.stats} />
+      <AboutStats data={pageData.stats} />
 
       {/* 6. Meet Our Expert Team */}
       <AboutTeam data={pageData.team} />

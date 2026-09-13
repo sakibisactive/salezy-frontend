@@ -14,7 +14,7 @@ import type {
 export async function getCheckoutPageData(): Promise<CheckoutPageData> {
   const res = await apiClient<CheckoutPageData>("/checkout/config", {
     next: { revalidate: 60 },
-  } as any);
+  });
 
   if (res.ok && res.data) {
     return res.data;
@@ -29,7 +29,7 @@ export async function getCheckoutPageData(): Promise<CheckoutPageData> {
 export async function getDistricts(): Promise<DistrictOption[]> {
   const res = await apiClient<DistrictOption[]>("/locations/districts", {
     next: { revalidate: 3600 },
-  } as any);
+  });
 
   if (res.ok && res.data) {
     return res.data;
@@ -44,10 +44,13 @@ export async function getDistricts(): Promise<DistrictOption[]> {
 export async function getUpazilasByDistrict(districtName: string): Promise<string[]> {
   const res = await apiClient<string[]>(`/locations/upazilas?district=${encodeURIComponent(districtName)}`, {
     next: { revalidate: 3600 },
-  } as any);
+  });
 
   if (res.ok && res.data) {
-    return Array.isArray(res.data) ? res.data : (res.data as any).upazilas || [];
+    // Accept either a bare array or an `{ upazilas: [...] }` envelope.
+    if (Array.isArray(res.data)) return res.data;
+    const envelope = res.data as { upazilas?: string[] } | null;
+    return envelope?.upazilas ?? [];
   }
 
   const found = mockDistricts.find(

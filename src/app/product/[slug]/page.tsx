@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import SecondProductPage, { generateMetadata as secondGenerateMetadata } from "@/templates/second/pages/ProductDetailPage";
-import SecondLayout from "@/templates/second/layout";
+import { withLayout } from "@/templates/registry";
 
 interface ProductPageProps {
   params: Promise<{ slug: string }>;
@@ -11,9 +11,5 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
 }
 
 export default async function ProductPage({ params }: ProductPageProps) {
-  return (
-    <SecondLayout>
-      <SecondProductPage params={params} />
-    </SecondLayout>
-  );
+  return withLayout(<SecondProductPage params={params} />, "product");
 }

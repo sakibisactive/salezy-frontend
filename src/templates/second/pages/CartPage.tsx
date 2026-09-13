@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getCartPageData } from "@/templates/second/lib/api/cart";
 import StepProgress from "@/templates/second/components/Cart/StepProgress";
+import CartHydrator from "@/templates/second/components/Cart/CartHydrator";
 import CartItemList from "@/templates/second/components/Cart/CartItemList";
 import OrderSummary from "@/templates/second/components/Cart/OrderSummary";
 import CartRelatedProducts from "@/templates/second/components/Cart/CartRelatedProducts";
@@ -11,7 +12,7 @@ import Footer from "@/templates/second/components/Footer/Footer";
 export async function generateMetadata(): Promise<Metadata> {
   const data = await getCartPageData();
   return {
-    title: `${data.title} | Salezy`,
+    title: data.title,
     description: data.subtitle || "Review your shopping cart and proceed to checkout with fast, secure delivery.",
   };
 }
@@ -21,6 +22,16 @@ export default async function CartPage() {
 
   return (
     <div className="flex w-full min-h-screen flex-col bg-surface">
+      {/* Seed the client cart store from the server payload. */}
+      <CartHydrator
+        initialItems={cartData.initialItems}
+        pricing={{
+          taxRate: cartData.estimatedTaxRate,
+          flatShipping: cartData.estimatedShippingFee,
+          freeShippingThreshold: cartData.freeShippingThreshold,
+        }}
+      />
+
       {/* 1. Checkout Step Progress Bar */}
       <StepProgress currentStepId="step-cart" steps={cartData.steps} />
 

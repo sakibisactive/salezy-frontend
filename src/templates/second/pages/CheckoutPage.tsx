@@ -1,24 +1,37 @@
 import type { Metadata } from "next";
+import { getCartPageData } from "@/templates/second/lib/api/cart";
 import { getCheckoutPageData } from "@/templates/second/lib/api/checkout";
 import StepProgress from "@/templates/second/components/Cart/StepProgress";
+import CartHydrator from "@/templates/second/components/Cart/CartHydrator";
 import CheckoutAddressForm from "@/templates/second/components/Checkout/CheckoutAddressForm";
 import CheckoutOrderSummary from "@/templates/second/components/Checkout/CheckoutOrderSummary";
 import Footer from "@/templates/second/components/Footer/Footer";
+import { siteConfig } from "@/config/site";
 
 export async function generateMetadata(): Promise<Metadata> {
   const data = await getCheckoutPageData();
   return {
-    title: `${data.title} | Salezy`,
-    description: data.subtitle || "Enter your delivery address and checkout securely with Salezy.",
+    title: data.title,
+    description: data.subtitle || `Enter your delivery address and checkout securely with ${siteConfig.name}.`,
   };
 }
 
 export default async function CheckoutPage() {
-  const checkoutData = await getCheckoutPageData();
+  const [checkoutData, cartData] = await Promise.all([getCheckoutPageData(), getCartPageData()]);
 
   return (
     <div className="flex w-full min-h-screen flex-col bg-surface">
       {/* 1. Checkout Step Progress Bar (Step 2: Checkout Active) */}
+      {/* Seed the client cart store from the server payload. */}
+      <CartHydrator
+        initialItems={cartData.initialItems}
+        pricing={{
+          taxRate: cartData.estimatedTaxRate,
+          flatShipping: cartData.estimatedShippingFee,
+          freeShippingThreshold: cartData.freeShippingThreshold,
+        }}
+      />
+
       <StepProgress currentStepId="step-checkout" steps={checkoutData.steps} />
 
       {/* 2. Main Checkout Section */}

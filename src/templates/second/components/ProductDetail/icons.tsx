@@ -13,7 +13,7 @@ export function DiscountBadgeIcon({ className = "h-6 w-6" }: IconProps) {
     <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path
         d="M12 2L14.39 4.39L17.76 4.04L18.89 7.22L21.95 8.65L21.41 12L21.95 15.35L18.89 16.78L17.76 19.96L14.39 19.61L12 22L9.61 19.61L6.24 19.96L5.11 16.78L2.05 15.35L2.59 12L2.05 8.65L5.11 7.22L6.24 4.04L9.61 4.39L12 2Z"
-        fill="#FF6900"
+        fill="currentColor"
       />
       <path
         d="M9 15L15 9"
@@ -99,7 +99,7 @@ export function BatteryIcon({ className = "h-6 w-6" }: IconProps) {
 
 export function DeliveryIcon({ className = "h-6 w-6" }: IconProps) {
   return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="#FF6900" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <rect x="1" y="3" width="15" height="13" rx="1" />
       <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
       <circle cx="5.5" cy="18.5" r="2.5" />

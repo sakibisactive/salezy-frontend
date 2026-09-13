@@ -1,14 +1,10 @@
-const rawUrl = process.env.NEXT_PUBLIC_API_BASE_URL?.trim() ?? "";
-const isPlaceholderDomain =
-  !rawUrl ||
-  rawUrl.includes("api.salezy.com") ||
-  rawUrl.includes("example.com") ||
-  rawUrl === "https://" ||
-  rawUrl === "http://";
-export const API_BASE_URL = isPlaceholderDomain ? "" : rawUrl;
+import { siteConfig } from "@/config/site";
 
-export const SITE_NAME = "Salezy";
-export const SITE_DESCRIPTION = "Salezy website";
+// Re-exported from the shared bridge so there is one base-URL rule in the app.
+export { API_BASE_URL } from "@/lib/api/http";
+
+export const SITE_NAME = siteConfig.name;
+export const SITE_DESCRIPTION = siteConfig.description;
 
 export const SEARCH_PLACEHOLDER = "Search";
 

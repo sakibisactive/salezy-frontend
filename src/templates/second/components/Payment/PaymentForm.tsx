@@ -27,7 +27,6 @@ export default function PaymentForm({
   const cardData = usePaymentStore((state) => state.cardData);
   const errors = usePaymentStore((state) => state.errors);
   const isProcessing = usePaymentStore((state) => state.isProcessing);
-  const isSuccess = usePaymentStore((state) => state.isSuccess);
   const orderResult = usePaymentStore((state) => state.orderResult);
 
   const setMethod = usePaymentStore((state) => state.setMethod);
@@ -93,7 +92,7 @@ export default function PaymentForm({
     <>
       <aside
         aria-label="Payment Form"
-        className={`flex flex-col gap-6 rounded-xl border border-[#A6ACC4] bg-white p-6 sm:p-8 shadow-[0_2px_12px_rgba(0,0,0,0.03)] ${className}`}
+        className={`flex flex-col gap-6 rounded-xl border border-border bg-white p-6 sm:p-8 shadow-[0_2px_12px_rgba(0,0,0,0.03)] ${className}`}
       >
         <h2 className="text-xl sm:text-2xl font-bold text-ink">
           Payment
@@ -116,8 +115,8 @@ export default function PaymentForm({
                 onClick={() => setMethod(method.id)}
                 className={`h-10 rounded-lg px-4 text-xs sm:text-sm font-semibold transition-all ${
                   isActive
-                    ? "border border-[#FF6900] bg-[#FFF7ED] text-[#FF6900] shadow-xs"
-                    : "border border-[#A6ACC4] bg-[#F0F2F6] text-[#454A5F] hover:bg-[#E2E8F0]"
+                    ? "border border-brand bg-brand-wash text-brand shadow-xs"
+                    : "border border-border bg-surface-pale text-subtle hover:bg-line-faint"
                 }`}
               >
                 {method.label}
@@ -141,10 +140,10 @@ export default function PaymentForm({
                   value={cardData.cardholderName}
                   onChange={(e) => setCardField("cardholderName", e.target.value)}
                   placeholder="Cardholder Name"
-                  className={`h-14 w-full rounded-lg border bg-white px-4 text-base text-ink placeholder:text-[#727891] transition-colors focus:outline-none ${
+                  className={`h-14 w-full rounded-lg border bg-white px-4 text-base text-ink placeholder:text-ink-muted transition-colors focus:outline-none ${
                     errors.cardholderName
                       ? "border-danger ring-1 ring-danger/30"
-                      : "border-[#A6ACC4] focus:border-brand"
+                      : "border-border focus:border-brand"
                   }`}
                 />
                 {errors.cardholderName && (
@@ -162,10 +161,10 @@ export default function PaymentForm({
                   value={cardData.cardNumber}
                   onChange={(e) => handleCardNumberChange(e.target.value)}
                   placeholder="Card Number"
-                  className={`h-14 w-full rounded-lg border bg-white px-4 font-mono text-base text-ink placeholder:text-[#727891] transition-colors focus:outline-none ${
+                  className={`h-14 w-full rounded-lg border bg-white px-4 font-mono text-base text-ink placeholder:text-ink-muted transition-colors focus:outline-none ${
                     errors.cardNumber
                       ? "border-danger ring-1 ring-danger/30"
-                      : "border-[#A6ACC4] focus:border-brand"
+                      : "border-border focus:border-brand"
                   }`}
                 />
                 {errors.cardNumber && (
@@ -185,10 +184,10 @@ export default function PaymentForm({
                     value={cardData.expDate}
                     onChange={(e) => handleExpDateChange(e.target.value)}
                     placeholder="Exp.Date (MM/YY)"
-                    className={`h-14 w-full rounded-lg border bg-white px-4 text-base text-ink placeholder:text-[#727891] transition-colors focus:outline-none ${
+                    className={`h-14 w-full rounded-lg border bg-white px-4 text-base text-ink placeholder:text-ink-muted transition-colors focus:outline-none ${
                       errors.expDate
                         ? "border-danger ring-1 ring-danger/30"
-                        : "border-[#A6ACC4] focus:border-brand"
+                        : "border-border focus:border-brand"
                     }`}
                   />
                   {errors.expDate && (
@@ -207,10 +206,10 @@ export default function PaymentForm({
                     value={cardData.cvv}
                     onChange={(e) => handleCvvChange(e.target.value)}
                     placeholder="CVV"
-                    className={`h-14 w-full rounded-lg border bg-white px-4 text-base text-ink placeholder:text-[#727891] transition-colors focus:outline-none ${
+                    className={`h-14 w-full rounded-lg border bg-white px-4 text-base text-ink placeholder:text-ink-muted transition-colors focus:outline-none ${
                       errors.cvv
                         ? "border-danger ring-1 ring-danger/30"
-                        : "border-[#A6ACC4] focus:border-brand"
+                        : "border-border focus:border-brand"
                     }`}
                   />
                   {errors.cvv && (
@@ -232,12 +231,12 @@ export default function PaymentForm({
               />
               <span
                 className={`flex h-6 w-6 shrink-0 items-center justify-center rounded transition-colors ${
-                  cardData.sameAsBilling ? "bg-[#FF6900]" : "border border-[#A6ACC4] bg-white"
+                  cardData.sameAsBilling ? "bg-brand" : "border border-border bg-white"
                 }`}
               >
                 {cardData.sameAsBilling && <CheckIcon className="h-4 w-4 text-white" />}
               </span>
-              <span className="text-sm font-medium text-[#2D2D2D]">
+              <span className="text-sm font-medium text-ink-graphite">
                 Same as billing address
               </span>
             </label>
@@ -260,7 +259,7 @@ export default function PaymentForm({
           {/* Back Button */}
           <Link
             href={backHref}
-            className="flex h-14 items-center justify-center rounded-lg border border-[#FF6900] bg-white text-base font-semibold text-[#FF6900] transition-all hover:bg-[#FFF7ED] active:scale-[0.99]"
+            className="flex h-14 items-center justify-center rounded-lg border border-brand bg-white text-base font-semibold text-brand transition-all hover:bg-brand-wash active:scale-[0.99]"
           >
             Back
           </Link>
@@ -270,7 +269,7 @@ export default function PaymentForm({
             type="button"
             disabled={isProcessing}
             onClick={handlePayNow}
-            className="flex h-14 items-center justify-center rounded-lg bg-[#FF6900] text-base font-semibold text-white shadow-sm transition-all hover:bg-[#F54900] hover:shadow active:scale-[0.99] disabled:opacity-60"
+            className="flex h-14 items-center justify-center rounded-lg bg-brand text-base font-semibold text-white shadow-sm transition-all hover:bg-brand-strong hover:shadow active:scale-[0.99] disabled:opacity-60"
           >
             {isProcessing ? (
               <span className="flex items-center gap-2">

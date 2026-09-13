@@ -29,15 +29,15 @@ export default function ContactHero({ data, className = "" }: ContactHeroProps) 
       <div className="mx-auto flex w-full max-w-[1440px] flex-col lg:flex-row items-start gap-8 lg:gap-12 xl:gap-16">
         {/* Left Column: Headline & Overview (Expanded to 460-480px width) */}
         <div className="flex w-full lg:w-[440px] xl:w-[480px] flex-col items-start gap-4 shrink-0">
-          <span className="text-sm sm:text-base font-bold uppercase tracking-wider text-[#FF6900]">
+          <span className="text-sm sm:text-base font-bold uppercase tracking-wider text-brand">
             {data.badge}
           </span>
 
-          <h1 className="text-3xl sm:text-4xl lg:text-[40px] font-bold text-[#1E202C] leading-[1.22] tracking-tight">
+          <h1 className="text-3xl sm:text-4xl lg:text-[40px] font-bold text-ink leading-[1.22] tracking-tight">
             {renderHeadline(data.headline)}
           </h1>
 
-          <div className="flex flex-col gap-3.5 text-sm sm:text-base text-[#454A5F] leading-relaxed pt-1 w-full">
+          <div className="flex flex-col gap-3.5 text-sm sm:text-base text-subtle leading-relaxed pt-1 w-full">
             {data.paragraphs.map((p, idx) => (
               <p key={idx} className="w-full">
                 {p}
@@ -53,10 +53,10 @@ export default function ContactHero({ data, className = "" }: ContactHeroProps) 
               key={srv.id}
               className="flex flex-col items-start gap-2.5 p-1 transition-transform duration-200 hover:translate-x-1 w-full"
             >
-              <h3 className="text-lg sm:text-xl font-bold text-[#1E202C] tracking-tight">
+              <h3 className="text-lg sm:text-xl font-bold text-ink tracking-tight">
                 {srv.title}
               </h3>
-              <p className="text-sm sm:text-base text-[#454A5F] leading-relaxed w-full">
+              <p className="text-sm sm:text-base text-subtle leading-relaxed w-full">
                 {srv.description}
               </p>
             </div>

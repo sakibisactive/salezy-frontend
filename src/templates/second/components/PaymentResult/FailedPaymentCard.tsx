@@ -28,7 +28,7 @@ export default function FailedPaymentCard({
   return (
     <div
       aria-label="Payment Failed Modal"
-      className={`relative w-full max-w-[442px] rounded-3xl border border-[#ECECEC] bg-white p-7 sm:p-9 shadow-2xl flex flex-col items-center gap-6 text-center animate-scale-up ${className}`}
+      className={`relative w-full max-w-[442px] rounded-3xl border border-line-soft bg-white p-7 sm:p-9 shadow-2xl flex flex-col items-center gap-6 text-center animate-scale-up ${className}`}
     >
       {/* Top Right Red Close Circle Button */}
       {onClose ? (
@@ -79,14 +79,14 @@ export default function FailedPaymentCard({
       </h2>
 
       {/* Description / Reason text */}
-      <p className="max-w-[394px] text-sm sm:text-base text-[#505050] leading-relaxed">
+      <p className="max-w-[394px] text-sm sm:text-base text-ink-stone leading-relaxed">
         {message}
       </p>
 
       {/* Try Again CTA Button (187x48px, bg #FF6900 in Figma) */}
       <Link
         href={finalRetryHref}
-        className="flex h-12 w-full max-w-[187px] items-center justify-center gap-2 rounded-lg bg-[#FF6900] px-5 text-sm sm:text-base font-semibold text-white shadow-sm transition-all hover:bg-[#F54900] hover:shadow active:scale-95"
+        className="flex h-12 w-full max-w-[187px] items-center justify-center gap-2 rounded-lg bg-brand px-5 text-sm sm:text-base font-semibold text-white shadow-sm transition-all hover:bg-brand-strong hover:shadow active:scale-95"
       >
         <svg className="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.75" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />

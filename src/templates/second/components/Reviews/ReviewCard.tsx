@@ -9,8 +9,8 @@ interface ReviewCardProps {
 
 export default function ReviewCard({ review }: ReviewCardProps) {
   return (
-    <div className="flex w-full flex-col justify-between gap-6 rounded-xl bg-[#222629] p-6 shadow-sm">
-      <p className="line-clamp-4 text-sm leading-6 text-[#A6ACC4] sm:text-[15px]">
+    <div className="flex w-full flex-col justify-between gap-6 rounded-xl bg-ink-panel p-6 shadow-sm">
+      <p className="line-clamp-4 text-sm leading-6 text-border sm:text-[15px]">
         {review.quote}
       </p>
 

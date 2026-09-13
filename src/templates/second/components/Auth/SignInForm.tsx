@@ -4,15 +4,27 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import Logo from "@/templates/second/components/layout/Header/Logo";
-import { loginWithCredentials, loginWithGoogle } from "@/templates/second/lib/api/auth";
+import { useAuthStore } from "@/templates/second/store/useAuthStore";
+import { requestPasswordReset } from "@/templates/second/lib/api/auth";
 import type { SignInFormData } from "@/templates/second/types/auth";
+import { routes } from "@/config/routes";
 
 interface SignInFormProps {
   redirectPath?: string;
+  heading?: string;
+  subheading?: string;
+  signUpHref?: string;
 }
 
-export default function SignInForm({ redirectPath = "/my-account" }: SignInFormProps) {
+export default function SignInForm({
+  redirectPath = routes.account,
+  heading = "Welcome back",
+  subheading = "Sign in to continue shopping",
+  signUpHref = routes.signUp,
+}: SignInFormProps) {
   const router = useRouter();
+  const signIn = useAuthStore((state) => state.signIn);
+  const signInWithGoogle = useAuthStore((state) => state.signInWithGoogle);
   const [formData, setFormData] = useState<SignInFormData>({
     email: "",
     password: "",
@@ -41,14 +53,14 @@ export default function SignInForm({ redirectPath = "/my-account" }: SignInFormP
 
     setIsLoading(true);
     try {
-      const res = await loginWithCredentials(formData);
-      if (res.success) {
+      const ok = await signIn(formData);
+      if (ok) {
         setSuccessMessage("Welcome back! Redirecting to your account...");
-        setTimeout(() => {
-          router.push(redirectPath);
-        }, 800);
+        router.push(redirectPath);
       } else {
-        setErrorMessage(res.message || "Failed to sign in. Please try again.");
+        setErrorMessage(
+          useAuthStore.getState().error || "Failed to sign in. Please try again."
+        );
       }
     } catch {
       setErrorMessage("An unexpected error occurred. Please try again.");
@@ -61,12 +73,12 @@ export default function SignInForm({ redirectPath = "/my-account" }: SignInFormP
     setErrorMessage("");
     setIsGoogleLoading(true);
     try {
-      const res = await loginWithGoogle();
-      if (res.success) {
+      const ok = await signInWithGoogle();
+      if (ok) {
         setSuccessMessage("Google login successful! Redirecting...");
-        setTimeout(() => {
-          router.push(redirectPath);
-        }, 800);
+        router.push(redirectPath);
+      } else {
+        setErrorMessage(useAuthStore.getState().error || "Failed to login with Google.");
       }
     } catch {
       setErrorMessage("Failed to login with Google.");
@@ -75,12 +87,18 @@ export default function SignInForm({ redirectPath = "/my-account" }: SignInFormP
     }
   };
 
-  const handleFillDemo = () => {
-    setFormData({
-      email: "aisha.rahman@example.com",
-      password: "password123",
-      rememberMe: true,
-    });
+  const handleForgotPassword = async () => {
+    setErrorMessage("");
+    if (!formData.email.trim()) {
+      setErrorMessage("Enter your email address first, then choose Forgot Password.");
+      return;
+    }
+    const res = await requestPasswordReset(formData.email.trim());
+    if (res.success) {
+      setSuccessMessage(res.message ?? "Password reset instructions are on their way.");
+    } else {
+      setErrorMessage(res.message ?? "Could not start a password reset. Please try again.");
+    }
   };
 
   return (
@@ -94,11 +112,9 @@ export default function SignInForm({ redirectPath = "/my-account" }: SignInFormP
         {/* Heading & Subtitle */}
         <div className="flex flex-col items-center text-center gap-1.5">
           <h1 className="text-2xl sm:text-3xl font-bold text-ink tracking-tight">
-            Welcome back
+            {heading}
           </h1>
-          <p className="text-sm text-muted">
-            Sign in to continue shopping
-          </p>
+          <p className="text-sm text-muted">{subheading}</p>
         </div>
 
         {/* Feedback Alerts */}
@@ -233,7 +249,7 @@ export default function SignInForm({ redirectPath = "/my-account" }: SignInFormP
 
             <button
               type="button"
-              onClick={() => alert("Password reset instructions have been sent to your email.")}
+              onClick={handleForgotPassword}
               className="text-sm font-semibold text-brand hover:underline cursor-pointer"
             >
               Forgot Password
@@ -257,22 +273,11 @@ export default function SignInForm({ redirectPath = "/my-account" }: SignInFormP
           </button>
         </form>
 
-        {/* Demo Helper Button */}
-        <div className="flex justify-center -mt-2">
-          <button
-            type="button"
-            onClick={handleFillDemo}
-            className="text-xs text-subtle hover:text-brand transition-colors cursor-pointer"
-          >
-            Fill Demo Credentials (Aisha Rahman)
-          </button>
-        </div>
-
         {/* Footer Link */}
         <div className="text-center pt-2 border-t border-border/40 text-sm text-muted">
           Don&apos;t have an account?{" "}
           <Link
-            href="/sign-up"
+            href={signUpHref}
             className="font-bold text-brand hover:underline transition-colors ml-1"
           >
             Sign Up

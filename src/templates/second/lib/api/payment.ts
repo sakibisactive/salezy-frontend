@@ -12,7 +12,7 @@ import type {
 export async function getPaymentPageData(): Promise<PaymentPageData> {
   const res = await apiClient<PaymentPageData>("/payment/config", {
     next: { revalidate: 60 },
-  } as any);
+  });
 
   if (res.ok && res.data) {
     return res.data;

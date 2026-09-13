@@ -3,10 +3,11 @@
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import type { UserOrder, OrderStatus } from "@/templates/second/types/account";
+import type { UserOrder } from "@/templates/second/types/account";
 import Badge from "@/templates/second/components/ui/Badge";
 import EmptyState from "@/templates/second/components/ui/EmptyState";
 import Modal from "@/templates/second/components/ui/Modal";
+import { formatMoney } from "@/lib/format";
 
 interface RecentOrdersCardProps {
   orders: UserOrder[];
@@ -201,7 +202,7 @@ export default function RecentOrdersCard({
                 <div className="flex items-center justify-between sm:justify-end gap-5 shrink-0 pl-18 sm:pl-0">
                   <Badge status={order.status} />
                   <div className="text-base font-bold text-ink">
-                    ${order.totalAmount.toFixed(2)}
+                    {formatMoney(order.totalAmount)}
                   </div>
                   <button
                     type="button"
@@ -302,7 +303,7 @@ export default function RecentOrdersCard({
 
               <div className="flex justify-between items-center border-t border-border/40 pt-3 text-base font-bold text-ink">
                 <span>Total Amount</span>
-                <span>${selectedOrder.totalAmount.toFixed(2)}</span>
+                <span>{formatMoney(selectedOrder.totalAmount)}</span>
               </div>
             </div>
           )}

@@ -1,41 +1,41 @@
 import Image from "next/image";
-import type { AboutStatItem } from "@/templates/second/types/about";
+import type { AboutStatsData } from "@/templates/second/types/about";
+import { formatCompact } from "@/lib/format";
 
 interface AboutStatsProps {
-  stats: AboutStatItem[];
+  data: AboutStatsData;
   className?: string;
 }
 
-export default function AboutStats({ stats, className = "" }: AboutStatsProps) {
+export default function AboutStats({ data, className = "" }: AboutStatsProps) {
+  if (!data.items.length) return null;
+
   return (
     <section
-      aria-label="Key Milestones and Statistics"
+      aria-label="Key milestones and statistics"
       className={`w-full bg-surface px-4 py-8 sm:px-8 md:px-12 lg:px-16 xl:px-[120px] sm:py-12 ${className}`}
     >
-      <div className="relative mx-auto flex w-full max-w-[1440px] overflow-hidden rounded-2xl sm:rounded-3xl shadow-lg">
-        {/* Background Image */}
+      <div className="relative mx-auto flex w-full max-w-[1440px] overflow-hidden rounded-2xl shadow-lg sm:rounded-3xl">
         <Image
-          src="/second/images/about/stats-bg.png"
-          alt="Salezy Achievements"
+          src={data.backgroundImage}
+          alt={data.backgroundAlt ?? ""}
           fill
           sizes="100vw"
           className="object-cover"
         />
 
-        {/* Deep Brand Color Overlay (#280900 / 85% opacity) */}
         <div className="absolute inset-0 bg-[#280900]/85 backdrop-blur-[1px]" />
 
-        {/* 5-Column Stats Grid */}
-        <div className="relative z-10 grid w-full grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 sm:gap-8 px-6 py-12 sm:px-10 sm:py-16 text-center text-white">
-          {stats.map((stat, idx) => (
-            <div
-              key={stat.id || idx}
-              className="flex flex-col items-center justify-center gap-1.5"
-            >
-              <span className="text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-tight text-white drop-shadow-xs">
-                {stat.number}
+        {/* The grid tracks the number of stats, so adding or removing one
+            re-flows instead of leaving a gap. */}
+        <div className="relative z-10 grid w-full grid-cols-2 gap-6 px-6 py-12 text-center text-white sm:gap-8 sm:px-10 sm:py-16 md:grid-cols-3 lg:grid-cols-5">
+          {data.items.map((stat) => (
+            <div key={stat.id} className="flex flex-col items-center justify-center gap-1.5">
+              <span className="text-3xl font-extrabold tracking-tight text-white drop-shadow-xs sm:text-4xl lg:text-[44px]">
+                {formatCompact(stat.value)}
+                {stat.suffix}
               </span>
-              <span className="text-xs sm:text-sm lg:text-base font-medium text-white/90">
+              <span className="text-xs font-medium text-white/90 sm:text-sm lg:text-base">
                 {stat.label}
               </span>
             </div>

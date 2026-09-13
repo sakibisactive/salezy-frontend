@@ -69,6 +69,20 @@ body:has([data-template="second"]) {
 
   --color-danger: #db4444;
   --color-logo: #052f4a;
+
+  /* Neutrals extracted from components so no utility hardcodes a hex value. */
+  --color-ink-muted: #727891;
+  --color-ink-deep-slate: #303445;
+  --color-ink-graphite: #2d2d2d;
+  --color-ink-stone: #505050;
+  --color-ink-ash: #717171;
+  --color-placeholder: #8b93a7;
+  --color-line-soft: #ececec;
+  --color-line-faint: #e2e8f0;
+  --color-line-pale: #e5e7eb;
+  --color-surface-tint: #f5f6f8;
+  --color-brand-wash: #fff7ed;
+  --color-surface-inverse: #1a1a1a;
 }
 
 @theme inline {
@@ -125,6 +139,21 @@ body:has([data-template="second"]) {
   --color-heat: var(--color-heat);
   --color-slate-muted: var(--color-slate-muted);
   --color-logo: var(--color-logo);
+
+  /* Neutrals extracted from components. Must be registered here or the
+     matching Tailwind utilities emit no CSS at all. */
+  --color-ink-muted: var(--color-ink-muted);
+  --color-ink-deep-slate: var(--color-ink-deep-slate);
+  --color-ink-graphite: var(--color-ink-graphite);
+  --color-ink-stone: var(--color-ink-stone);
+  --color-ink-ash: var(--color-ink-ash);
+  --color-placeholder: var(--color-placeholder);
+  --color-line-soft: var(--color-line-soft);
+  --color-line-faint: var(--color-line-faint);
+  --color-line-pale: var(--color-line-pale);
+  --color-surface-tint: var(--color-surface-tint);
+  --color-surface-inverse: var(--color-surface-inverse);
+  --color-brand-wash: var(--color-brand-wash);
 
   --font-sans: var(--font-public-sans);
   --font-display: var(--font-inter);

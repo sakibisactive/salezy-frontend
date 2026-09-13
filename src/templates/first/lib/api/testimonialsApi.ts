@@ -1,8 +1,9 @@
-import { resolveMock } from "@/templates/first/lib/api/client";
+import { resource } from "@/lib/api/resource";
 import { mockTestimonials } from "@/templates/first/lib/mock/testimonials";
-import type { TestimonialsContent } from '@/templates/first/types';
+import type { TestimonialsContent } from "@/templates/first/types";
 
 export async function getTestimonials(): Promise<TestimonialsContent> {
-
-  return resolveMock(mockTestimonials);
+  return resource<TestimonialsContent>("/sections/testimonials", mockTestimonials, {
+    validate: (data) => Array.isArray(data.testimonials),
+  });
 }

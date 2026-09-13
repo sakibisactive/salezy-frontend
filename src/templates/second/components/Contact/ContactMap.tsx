@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import type { ContactMapData } from "@/templates/second/types/contact";
+import { siteConfig } from "@/config/site";
+import { mapEmbedUrl } from "@/templates/second/lib/maps";
 
 interface ContactMapProps {
   data: ContactMapData;
@@ -10,6 +12,14 @@ interface ContactMapProps {
 
 export default function ContactMap({ data, className = "" }: ContactMapProps) {
   const [isLoaded, setIsLoaded] = useState(false);
+
+  // The pin follows the location data rather than a hardcoded query string.
+  const embedSrc = mapEmbedUrl({
+    embedUrl: data.embedUrl,
+    coordinates: data.coordinates,
+    address: data.address,
+    zoom: data.zoom,
+  });
 
   return (
     <section
@@ -51,8 +61,8 @@ export default function ContactMap({ data, className = "" }: ContactMapProps) {
 
         {/* Embedded Map iframe */}
         <iframe
-          src={data.embedUrl}
-          title={data.title || "Salezy Location Map"}
+          src={embedSrc}
+          title={data.title || `${siteConfig.name} Location Map`}
           width="100%"
           height="100%"
           style={{ border: 0 }}

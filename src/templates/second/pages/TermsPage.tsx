@@ -4,14 +4,15 @@ import TermsBreadcrumbs from "@/templates/second/components/Terms/TermsBreadcrum
 import TermsContainer from "@/templates/second/components/Terms/TermsContainer";
 import Reviews from "@/templates/second/components/Reviews/Reviews";
 import Footer from "@/templates/second/components/Footer/Footer";
+import { siteConfig } from "@/config/site";
 
 export async function generateMetadata(): Promise<Metadata> {
   const data = await getTermsPageData();
   return {
-    title: `${data.title} | Salezy`,
+    title: data.title,
     description:
       data.header.summary ||
-      "Read Salezy Terms & Conditions regarding orders, site usage, shipping, and liability.",
+      `Read ${siteConfig.name} Terms & Conditions regarding orders, site usage, shipping, and liability.`,
   };
 }
 

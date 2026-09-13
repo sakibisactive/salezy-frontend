@@ -42,14 +42,14 @@ export default function FilterAccordionGroup({
         )}
 
         {group.kind === "search-checkbox" && (
-          <div className="relative mb-3 flex items-center rounded-lg bg-[#F5F6F8] px-3 py-2 border border-transparent focus-within:border-brand/40">
-            <SearchIcon className="h-4 w-4 text-[#8B93A7] shrink-0" />
+          <div className="relative mb-3 flex items-center rounded-lg bg-surface-tint px-3 py-2 border border-transparent focus-within:border-brand/40">
+            <SearchIcon className="h-4 w-4 text-placeholder shrink-0" />
             <input
               type="text"
-              placeholder="Search"
+              placeholder={`Search ${group.label.toLowerCase()}`}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-transparent pl-2 text-xs text-ink placeholder:text-[#8B93A7] focus:outline-none"
+              className="w-full bg-transparent pl-2 text-xs text-ink placeholder:text-placeholder focus:outline-none"
             />
           </div>
         )}
@@ -58,7 +58,8 @@ export default function FilterAccordionGroup({
           <div className="flex flex-col gap-1.5 max-h-56 overflow-y-auto [scrollbar-width:thin] pr-1">
             {filteredOptions.length > 0 ? (
               filteredOptions.map((option) => {
-                const isSelected = (filters[groupId] ?? []).includes(option.id);
+                const selectedList = Array.isArray(filters[groupId]) ? (filters[groupId] as string[]) : [];
+                const isSelected = selectedList.includes(option.id);
                 const href = toggleArrayFilterHref(basePath, filters, groupId, option.id);
                 return (
                   <Link
@@ -75,9 +76,11 @@ export default function FilterAccordionGroup({
                       {isSelected && <CheckIcon className="h-3 w-3 text-white" />}
                     </span>
                     <span className="truncate">{option.label}</span>
-                    <span className="ml-auto shrink-0 rounded border border-[#E5E7EB] bg-[#F5F6F8] px-2 py-0.5 text-[11px] font-medium text-[#8B93A7]">
-                      {option.count !== undefined ? `${option.count}+` : "110+"}
-                    </span>
+                    {option.count !== undefined && (
+                      <span className="ml-auto shrink-0 rounded border border-line-pale bg-surface-tint px-2 py-0.5 text-[11px] font-medium text-placeholder">
+                        {option.count}
+                      </span>
+                    )}
                   </Link>
                 );
               })

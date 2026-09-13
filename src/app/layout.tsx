@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Public_Sans, Audiowide, Bai_Jamjuree, Roboto, Inter } from "next/font/google";
 import "./globals.css";
+import { siteConfig } from "@/config/site";
+import { getSiteConfig } from "@/lib/api/siteConfig";
 
 const publicSans = Public_Sans({
   variable: "--font-public-sans",
@@ -30,12 +32,27 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
-  title: "Salezy — Electronics & Tech Essentials",
-  description:
-    "Your one-stop destination for cutting-edge electronics, smart devices, and high-performance tech essentials.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const config = await getSiteConfig();
+  const iconUrl = config.logoIcon || "/icons/logo-white.svg";
+
+  return {
+    metadataBase: new URL(config.url),
+    title: {
+      default: config.name,
+      template: `%s | ${config.name}`,
+    },
+    description: config.description,
+    icons: {
+      icon: [
+        { url: iconUrl, type: "image/svg+xml" },
+        { url: "/favicon.ico", sizes: "any" },
+      ],
+      shortcut: iconUrl,
+      apple: iconUrl,
+    },
+  };
+}
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

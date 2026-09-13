@@ -6,6 +6,7 @@ import type { SuccessfulPaymentData } from "@/templates/second/types/payment-res
 import { usePaymentStore } from "@/templates/second/store/usePaymentStore";
 import { useCheckoutStore } from "@/templates/second/store/useCheckoutStore";
 import { useCartStore } from "@/templates/second/store/useCartStore";
+import { formatMoney } from "@/lib/format";
 
 interface SuccessfulPaymentCardProps {
   initialReceipt?: SuccessfulPaymentData;
@@ -55,17 +56,14 @@ export default function SuccessfulPaymentCard({
       ? paymentOrderResult.amountPaid
       : calculatedTotal > 0
       ? calculatedTotal
-      : initialReceipt?.amountPaid || 543.02;
+      : (initialReceipt?.amountPaid ?? 0);
 
-  const formattedAmount = `$${amountPaid.toLocaleString("en-US", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  })}`;
+  const formattedAmount = formatMoney(amountPaid);
 
   return (
     <div
       aria-label="Payment Receipt Modal"
-      className={`relative w-full max-w-[442px] rounded-3xl border border-[#ECECEC] bg-white p-6 sm:p-8 shadow-2xl flex flex-col items-center gap-6 text-center animate-scale-up ${className}`}
+      className={`relative w-full max-w-[442px] rounded-3xl border border-line-soft bg-white p-6 sm:p-8 shadow-2xl flex flex-col items-center gap-6 text-center animate-scale-up ${className}`}
     >
       {/* Top Right Red Close Circle Button */}
       {onClose ? (
@@ -119,39 +117,39 @@ export default function SuccessfulPaymentCard({
       <div className="flex w-full max-w-[394px] flex-col gap-3 text-left text-sm sm:text-base">
         {/* Row 1: Payment type */}
         <div className="flex items-center justify-between">
-          <span className="text-[#717171]">Payment type</span>
-          <span className="font-medium text-[#505050]">{paymentType}</span>
+          <span className="text-ink-ash">Payment type</span>
+          <span className="font-medium text-ink-stone">{paymentType}</span>
         </div>
 
         {/* Row 2: Phone number */}
         <div className="flex items-center justify-between">
-          <span className="text-[#717171]">Phone number</span>
-          <span className="font-medium text-[#505050]">{phoneNumber}</span>
+          <span className="text-ink-ash">Phone number</span>
+          <span className="font-medium text-ink-stone">{phoneNumber}</span>
         </div>
 
         {/* Row 3: Email */}
         <div className="flex items-center justify-between gap-2 overflow-hidden">
-          <span className="text-[#717171] shrink-0">Email</span>
-          <span className="font-medium text-[#505050] truncate">{email}</span>
+          <span className="text-ink-ash shrink-0">Email</span>
+          <span className="font-medium text-ink-stone truncate">{email}</span>
         </div>
 
         {/* Row 4: Transaction id */}
         <div className="flex items-center justify-between">
-          <span className="text-[#717171]">Transaction id</span>
-          <span className="font-mono font-medium text-[#505050]">{transactionId}</span>
+          <span className="text-ink-ash">Transaction id</span>
+          <span className="font-mono font-medium text-ink-stone">{transactionId}</span>
         </div>
 
         {/* Row 5: Amount Paid */}
-        <div className="flex items-center justify-between border-t border-[#ECECEC] pt-3 mt-1">
-          <span className="text-[#717171]">Amount Paid</span>
-          <span className="font-semibold text-[#717171]">{formattedAmount}</span>
+        <div className="flex items-center justify-between border-t border-line-soft pt-3 mt-1">
+          <span className="text-ink-ash">Amount Paid</span>
+          <span className="font-semibold text-ink-ash">{formattedAmount}</span>
         </div>
       </div>
 
       {/* Order Status CTA Button (Button in Figma: 187x48, bg #FF6900) */}
       <Link
         href={orderStatusHref}
-        className="flex h-12 w-full max-w-[187px] items-center justify-center gap-2 rounded-lg bg-[#FF6900] px-5 text-sm sm:text-base font-semibold text-white shadow-sm transition-all hover:bg-[#F54900] hover:shadow active:scale-95"
+        className="flex h-12 w-full max-w-[187px] items-center justify-center gap-2 rounded-lg bg-brand px-5 text-sm sm:text-base font-semibold text-white shadow-sm transition-all hover:bg-brand-strong hover:shadow active:scale-95"
       >
         <svg className="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.75" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />

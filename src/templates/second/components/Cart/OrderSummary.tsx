@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useCartStore } from "@/templates/second/store/useCartStore";
 import { validatePromoCode, validateBonusCard } from "@/templates/second/lib/api/cart";
+import { formatMoney } from "@/lib/format";
 
 interface OrderSummaryProps {
   checkoutHref?: string;
@@ -84,7 +85,7 @@ export default function OrderSummary({
   return (
     <aside
       aria-label="Order Summary"
-      className={`flex flex-col gap-6 rounded-xl border border-[#F0F2F6] bg-white p-6 sm:p-8 shadow-[0_2px_12px_rgba(0,0,0,0.04)] ${className}`}
+      className={`flex flex-col gap-6 rounded-xl border border-surface-pale bg-white p-6 sm:p-8 shadow-[0_2px_12px_rgba(0,0,0,0.04)] ${className}`}
     >
       <h2 className="text-xl sm:text-2xl font-bold text-ink">
         Order Summary
@@ -126,7 +127,7 @@ export default function OrderSummary({
                 onBlur={handlePromoBlurOrSubmit}
                 placeholder="code"
                 disabled={isCartEmpty}
-                className="h-14 w-full rounded-lg border border-[#A6ACC4] bg-white px-4 text-base text-ink placeholder:text-[#979797] focus:border-brand focus:outline-none disabled:bg-surface-muted transition-colors"
+                className="h-14 w-full rounded-lg border border-border bg-white px-4 text-base text-ink placeholder:text-[#979797] focus:border-brand focus:outline-none disabled:bg-surface-muted transition-colors"
               />
             </form>
           )}
@@ -168,12 +169,12 @@ export default function OrderSummary({
                 onChange={(e) => setBonusInput(e.target.value)}
                 placeholder="Enter Card Number"
                 disabled={isCartEmpty || isApplyingBonus}
-                className="h-14 w-full rounded-lg border border-[#A6ACC4] bg-white px-4 pr-24 text-base text-ink placeholder:text-[#979797] focus:border-brand focus:outline-none disabled:bg-surface-muted transition-colors"
+                className="h-14 w-full rounded-lg border border-border bg-white px-4 pr-24 text-base text-ink placeholder:text-[#979797] focus:border-brand focus:outline-none disabled:bg-surface-muted transition-colors"
               />
               <button
                 type="submit"
                 disabled={isCartEmpty || isApplyingBonus || !bonusInput.trim()}
-                className="absolute right-3 top-1/2 -translate-y-1/2 flex h-8 items-center justify-center rounded-md border border-[#1E202C] bg-white px-3 text-xs font-medium text-ink transition-all hover:bg-surface-pale active:scale-95 disabled:opacity-40"
+                className="absolute right-3 top-1/2 -translate-y-1/2 flex h-8 items-center justify-center rounded-md border border-ink bg-white px-3 text-xs font-medium text-ink transition-all hover:bg-surface-pale active:scale-95 disabled:opacity-40"
               >
                 {isApplyingBonus ? "..." : "Apply"}
               </button>
@@ -196,21 +197,21 @@ export default function OrderSummary({
         {/* Subtotal */}
         <div className="flex items-center justify-between text-ink">
           <span>Subtotal</span>
-          <span className="font-medium text-[#1E202C]">
-            ${subtotal.toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 0 })}
+          <span className="font-medium text-ink">
+            {formatMoney(subtotal)}
           </span>
         </div>
 
         {/* Estimated Tax */}
         <div className="flex items-center justify-between text-[#545454]">
           <span>Estimated Tax</span>
-          <span className="text-[#1E202C]">${tax}</span>
+          <span className="text-ink">{formatMoney(tax)}</span>
         </div>
 
         {/* Estimated Shipping */}
         <div className="flex items-center justify-between text-[#545454]">
           <span>Estimated shipping &amp; Handling</span>
-          <span className={shipping === 0 ? "font-semibold text-green-600" : "text-[#1E202C]"}>
+          <span className={shipping === 0 ? "font-semibold text-green-600" : "text-ink"}>
             {shipping === 0 ? "Free" : `$${shipping}`}
           </span>
         </div>
@@ -227,7 +228,7 @@ export default function OrderSummary({
         <div className="mt-2 flex items-center justify-between border-t border-border/60 pt-3">
           <span className="text-base font-bold text-ink">Total</span>
           <span className="text-lg font-bold text-ink">
-            ${total.toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 0 })}
+            {formatMoney(total)}
           </span>
         </div>
       </div>

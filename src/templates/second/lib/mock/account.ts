@@ -1,4 +1,22 @@
-import type { AccountPageData, UserProfile } from "@/templates/second/types/account";
+import type {
+  AccountPageData,
+  AccountTabItem,
+  OrderStatus,
+  UserAddress,
+  UserOrder,
+  UserPaymentMethod,
+  UserProfile,
+} from "@/templates/second/types/account";
+import type { Product } from "@/templates/second/types/product";
+import { ALL_PRODUCTS } from "@/templates/second/lib/mock/categoryListing";
+
+/**
+ * Account fixtures.
+ *
+ * Orders and the wishlist are built from the real catalog, so every product a
+ * shopper sees in their history also exists in the store and links to a
+ * working product page.
+ */
 
 export const initialUserProfile: UserProfile = {
   id: "user-aisha-rahman",
@@ -8,240 +26,167 @@ export const initialUserProfile: UserProfile = {
   dateOfBirth: "1994-08-15",
   gender: "Female",
   avatarInitials: "AR",
-  memberSince: "January 2024",
-  totalOrders: 14,
+  // No photo on file — the Avatar component falls back to the initials.
+  // Set this (or have the backend return it) and every avatar surface updates.
+  avatarUrl: undefined,
+  memberSince: "March 2023",
+  totalOrders: 12,
+  isVerified: true,
 };
+
+export const ACCOUNT_TABS: AccountTabItem[] = [
+  { id: "profile", label: "Personal Details", iconName: "profile" },
+  { id: "orders", label: "Orders History", iconName: "orders" },
+  { id: "wishlist", label: "Wishlist", iconName: "wishlist" },
+  { id: "addresses", label: "Saved Addresses", iconName: "addresses" },
+  { id: "payment-methods", label: "Payment Methods", iconName: "payment-methods" },
+  { id: "settings", label: "Security & Settings", iconName: "settings" },
+];
+
+const STATUSES: OrderStatus[] = [
+  "Delivered", "Delivered", "Shipped", "Processing",
+  "Delivered", "Cancelled", "Delivered", "Refunded",
+  "Shipped", "Delivered", "Processing", "Delivered",
+];
+
+const ORDER_DATES = [
+  "12 Aug 2026", "05 Aug 2026", "28 Jul 2026", "19 Jul 2026",
+  "02 Jul 2026", "21 Jun 2026", "09 Jun 2026", "27 May 2026",
+  "14 May 2026", "30 Apr 2026", "16 Apr 2026", "03 Apr 2026",
+];
+
+const DEFAULT_ADDRESS = "742 Evergreen Terrace, Apt 4B, Springfield, OR 97477";
+
+/** Pick a deterministic slice of the catalog so fixtures are stable build to build. */
+function catalogSlice(start: number, count: number): Product[] {
+  const out: Product[] = [];
+  for (let i = 0; i < count; i += 1) {
+    out.push(ALL_PRODUCTS[(start + i * 7) % ALL_PRODUCTS.length]);
+  }
+  return out;
+}
+
+const orders: UserOrder[] = STATUSES.map((status, index) => {
+  const itemCount = (index % 3) + 1;
+  const products = catalogSlice(index * 5, itemCount);
+
+  const items = products.map((product, itemIndex) => ({
+    productId: product.id,
+    name: product.name,
+    image: product.imageSrc,
+    price: product.price,
+    quantity: itemIndex === 0 ? 1 : (itemIndex % 2) + 1,
+    variant: product.brand,
+  }));
+
+  const totalAmount = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  const primary = products[0];
+
+  return {
+    id: `ord-${10428 - index * 17}`,
+    orderNumber: `#SLZ-${10428 - index * 17}`,
+    date: ORDER_DATES[index],
+    totalAmount,
+    status,
+    primaryProductName: primary.name,
+    primaryProductImage: primary.imageSrc,
+    itemsCount: items.reduce((sum, item) => sum + item.quantity, 0),
+    items,
+    trackingNumber:
+      status === "Shipped" || status === "Delivered"
+        ? `TRK-${98347291 - index * 1013}-US`
+        : undefined,
+    deliveryAddress: DEFAULT_ADDRESS,
+    paymentMethod: index % 3 === 0 ? "Visa ending in 4242" : "Mastercard ending in 8829",
+  };
+});
+
+const addresses: UserAddress[] = [
+  {
+    id: "addr-home",
+    type: "Home",
+    recipientName: "Aisha Rahman",
+    phone: "+1 (555) 234-5678",
+    streetAddress: "742 Evergreen Terrace, Apt 4B",
+    city: "Springfield",
+    state: "OR",
+    zipCode: "97477",
+    country: "United States",
+    isDefaultShipping: true,
+    isDefaultBilling: true,
+  },
+  {
+    id: "addr-office",
+    type: "Office",
+    recipientName: "Aisha Rahman",
+    phone: "+1 (555) 901-2244",
+    streetAddress: "218 Market Street, Suite 400",
+    city: "San Francisco",
+    state: "CA",
+    zipCode: "94105",
+    country: "United States",
+    isDefaultShipping: false,
+    isDefaultBilling: false,
+  },
+  {
+    id: "addr-parents",
+    type: "Other",
+    recipientName: "Nadia Rahman",
+    phone: "+1 (555) 778-0142",
+    streetAddress: "17 Birchwood Lane",
+    city: "Portland",
+    state: "OR",
+    zipCode: "97205",
+    country: "United States",
+    isDefaultShipping: false,
+    isDefaultBilling: false,
+  },
+];
+
+const paymentMethods: UserPaymentMethod[] = [
+  {
+    id: "pm-visa",
+    type: "credit-card",
+    cardBrand: "visa",
+    cardLast4: "4242",
+    cardExpiry: "04/29",
+    holderName: "Aisha Rahman",
+    isDefault: true,
+  },
+  {
+    id: "pm-mastercard",
+    type: "credit-card",
+    cardBrand: "mastercard",
+    cardLast4: "8829",
+    cardExpiry: "11/27",
+    holderName: "Aisha Rahman",
+    isDefault: false,
+  },
+  {
+    id: "pm-amex",
+    type: "credit-card",
+    cardBrand: "amex",
+    cardLast4: "1007",
+    cardExpiry: "02/28",
+    holderName: "Aisha Rahman",
+    isDefault: false,
+  },
+  {
+    id: "pm-bkash",
+    type: "mfs",
+    mfsProvider: "bKash",
+    mfsNumber: "+880 1712-004455",
+    isDefault: false,
+  },
+];
 
 export const mockAccountData: AccountPageData = {
   title: "My Account",
   breadcrumbCurrent: "My Account",
+  tabs: ACCOUNT_TABS,
   profile: initialUserProfile,
-  orders: [
-    {
-      id: "ord-10428",
-      orderNumber: "#SLZ-10428",
-      date: "12 Aug 2026",
-      totalAmount: 149,
-      status: "Delivered",
-      primaryProductName: "Aurora ANC Wireless Headphones",
-      primaryProductImage: "/second/images/products/weofly-conquer-2.png",
-      itemsCount: 1,
-      items: [
-        {
-          productId: "aurora-anc-headphones",
-          name: "Aurora ANC Wireless Headphones",
-          image: "/second/images/products/weofly-conquer-2.png",
-          price: 149,
-          quantity: 1,
-          variant: "Matte Black",
-        },
-      ],
-      trackingNumber: "TRK-98347291-US",
-      deliveryAddress: "742 Evergreen Terrace, Apt 4B, Springfield, OR 97477",
-      paymentMethod: "Visa ending in 4242",
-    },
-    {
-      id: "ord-10394",
-      orderNumber: "#SLZ-10394",
-      date: "05 Aug 2026",
-      totalAmount: 189,
-      status: "Processing",
-      primaryProductName: "Salezy Pulse Smart Watch",
-      primaryProductImage: "/second/images/categories/watch.png",
-      itemsCount: 1,
-      items: [
-        {
-          productId: "pulse-smart-watch",
-          name: "Salezy Pulse Smart Watch",
-          image: "/second/images/categories/watch.png",
-          price: 189,
-          quantity: 1,
-          variant: "Space Gray / 44mm",
-        },
-      ],
-      trackingNumber: "TRK-98341102-US",
-      deliveryAddress: "742 Evergreen Terrace, Apt 4B, Springfield, OR 97477",
-      paymentMethod: "Mastercard ending in 8890",
-    },
-    {
-      id: "ord-10311",
-      orderNumber: "#SLZ-10311",
-      date: "21 Jul 2026",
-      totalAmount: 79,
-      status: "Cancelled",
-      primaryProductName: "BoomCore Portable Speaker",
-      primaryProductImage: "/second/images/categories/accessories.png",
-      itemsCount: 1,
-      items: [
-        {
-          productId: "boomcore-speaker",
-          name: "BoomCore Portable Speaker",
-          image: "/second/images/categories/accessories.png",
-          price: 79,
-          quantity: 1,
-          variant: "Navy Blue",
-        },
-      ],
-      deliveryAddress: "218 Market Street, Suite 400, San Francisco, CA 94105",
-      paymentMethod: "bKash Mobile Wallet",
-    },
-    {
-      id: "ord-10255",
-      orderNumber: "#SLZ-10255",
-      date: "10 Jul 2026",
-      totalAmount: 449,
-      status: "Delivered",
-      primaryProductName: "Ultra Retina 4K Monitor 27\"",
-      primaryProductImage: "/second/images/categories/laptops.png",
-      itemsCount: 1,
-      items: [
-        {
-          productId: "ultra-retina-monitor",
-          name: "Ultra Retina 4K Monitor 27\"",
-          image: "/second/images/categories/laptops.png",
-          price: 449,
-          quantity: 1,
-          variant: "Silver Stand",
-        },
-      ],
-      trackingNumber: "TRK-98219401-US",
-      deliveryAddress: "742 Evergreen Terrace, Apt 4B, Springfield, OR 97477",
-      paymentMethod: "Visa ending in 4242",
-    },
-    {
-      id: "ord-10189",
-      orderNumber: "#SLZ-10189",
-      date: "28 Jun 2026",
-      totalAmount: 129,
-      status: "Shipped",
-      primaryProductName: "Ergonomic Mechanical Keyboard",
-      primaryProductImage: "/second/images/categories/gaming-equipment.png",
-      itemsCount: 1,
-      items: [
-        {
-          productId: "ergo-mechanical-keyboard",
-          name: "Ergonomic Mechanical Keyboard",
-          image: "/second/images/categories/gaming-equipment.png",
-          price: 129,
-          quantity: 1,
-          variant: "RGB / Brown Switches",
-        },
-      ],
-      trackingNumber: "TRK-98104820-US",
-      deliveryAddress: "742 Evergreen Terrace, Apt 4B, Springfield, OR 97477",
-      paymentMethod: "Visa ending in 4242",
-    },
-  ],
-  addresses: [
-    {
-      id: "addr-home",
-      type: "Home",
-      recipientName: "Aisha Rahman",
-      phone: "+1 (555) 234-5678",
-      streetAddress: "742 Evergreen Terrace, Apt 4B",
-      city: "Springfield",
-      state: "OR",
-      zipCode: "97477",
-      country: "United States",
-      isDefaultShipping: true,
-      isDefaultBilling: false,
-    },
-    {
-      id: "addr-office",
-      type: "Office",
-      recipientName: "Aisha Rahman",
-      phone: "+1 (555) 987-6543",
-      streetAddress: "218 Market Street, Suite 400",
-      city: "San Francisco",
-      state: "CA",
-      zipCode: "94105",
-      country: "United States",
-      isDefaultShipping: false,
-      isDefaultBilling: true,
-    },
-  ],
-  paymentMethods: [
-    {
-      id: "pm-visa-4242",
-      type: "credit-card",
-      cardBrand: "visa",
-      cardLast4: "4242",
-      cardExpiry: "12/28",
-      holderName: "Aisha Rahman",
-      isDefault: true,
-    },
-    {
-      id: "pm-master-8890",
-      type: "credit-card",
-      cardBrand: "mastercard",
-      cardLast4: "8890",
-      cardExpiry: "09/27",
-      holderName: "Aisha Rahman",
-      isDefault: false,
-    },
-    {
-      id: "pm-bkash",
-      type: "mfs",
-      mfsProvider: "bKash",
-      mfsNumber: "+880 1712 345678",
-      isDefault: false,
-    },
-  ],
-  wishlist: [
-    {
-      id: "jbl-go-4-black",
-      name: "JBL GO 4 Black Portable Bluetooth Speaker",
-      imageSrc: "/second/images/products/jbl-go-4-black.png",
-      imageAlt: "JBL GO 4 Black Portable Bluetooth Speaker",
-      price: 960,
-      originalPrice: 1160,
-      rating: 4.5,
-      reviewCount: 65,
-      href: "/product/jbl-go-4-speaker",
-    },
-    {
-      id: "wifi-dome-ip-camera",
-      name: "Wi-Fi Dome IP Camera 4K HD",
-      imageSrc: "/second/images/products/wifi-dome-camera.png",
-      imageAlt: "Wi-Fi Dome IP Camera 4K HD",
-      price: 960,
-      originalPrice: 1160,
-      rating: 4.5,
-      reviewCount: 65,
-      href: "/product/wifi-dome-ip-camera",
-    },
-    {
-      id: "tp-link-archer-ax53",
-      name: "TP-Link Archer AX53 V1 Dual-Band Wi-Fi 6",
-      imageSrc: "/second/images/products/tplink-archer-ax53.png",
-      imageAlt: "TP-Link Archer AX53 V1 Dual-Band Wi-Fi 6",
-      price: 960,
-      originalPrice: 1160,
-      rating: 4.5,
-      reviewCount: 65,
-      href: "/product/tp-link-archer-ax53",
-    },
-    {
-      id: "weofly-conquer-2-black",
-      name: "WEOFLY Conquer 2 Black Active Noise Cancelling",
-      imageSrc: "/second/images/products/weofly-conquer-2.png",
-      imageAlt: "WEOFLY Conquer 2 Black Active Noise Cancelling",
-      price: 960,
-      originalPrice: 1160,
-      rating: 4.5,
-      reviewCount: 65,
-      href: "/product/weofly-conquer-2-black",
-    },
-    {
-      id: "salezy-smart-band-pro",
-      name: "Salezy Pulse Smart Band Pro Fitness Tracker",
-      imageSrc: "/second/images/categories/watch.png",
-      imageAlt: "Salezy Pulse Smart Band Pro Fitness Tracker",
-      price: 850,
-      originalPrice: 1050,
-      rating: 4.7,
-      reviewCount: 48,
-      href: "/product/salezy-smart-band-pro",
-    },
-  ],
+  orders,
+  addresses,
+  paymentMethods,
+  wishlist: catalogSlice(3, 9),
 };

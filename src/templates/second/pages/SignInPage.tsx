@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import AuthCollage from "@/templates/second/components/Auth/AuthCollage";
 import SignInForm from "@/templates/second/components/Auth/SignInForm";
 import Footer from "@/templates/second/components/Footer/Footer";
+import { siteConfig } from "@/config/site";
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
-    title: "Sign In | Salezy",
-    description: "Sign in to your Salezy account to manage orders, addresses, and wishlist.",
+    title: "Sign In",
+    description: `Sign in to your ${siteConfig.name} account to manage orders, addresses, and wishlist.`,
   };
 }
 

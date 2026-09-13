@@ -1,18 +1,29 @@
 import Image from "next/image";
 import Link from "next/link";
 import { getPromoBannerData } from "@/templates/second/lib/api/promoBanner";
+import type { PromoBannerData } from "@/templates/second/types/promoBanner";
 
-export default async function PromoBanner() {
-  const { eyebrow, heading, ctaLabel, ctaHref, imageSrc, imageAlt } = await getPromoBannerData();
+interface PromoBannerProps {
+  data?: PromoBannerData;
+  className?: string;
+}
+
+export default async function PromoBanner({ data, className = "" }: PromoBannerProps) {
+  const { eyebrow, heading, ctaLabel, ctaHref, imageSrc, imageAlt } =
+    data ?? (await getPromoBannerData());
 
   return (
-    <section className="w-full bg-surface px-4 py-8 sm:px-8 md:px-12 lg:px-16 xl:px-[120px]">
+    <section
+      className={`w-full bg-surface px-4 py-8 sm:px-8 md:px-12 lg:px-16 xl:px-[120px] ${className}`.trim()}
+    >
       <div className="mx-auto flex w-full max-w-[1440px]">
         <div className="relative flex h-auto w-full flex-col items-center justify-between gap-8 overflow-hidden rounded-xl bg-ink-deep px-6 py-10 lg:h-[513px] lg:flex-row lg:gap-0 lg:pr-[46px] lg:pl-[57px] lg:py-0">
           <div className="relative flex w-full flex-col gap-4 lg:w-[454px] lg:gap-8">
             <div className="flex flex-col gap-2 lg:gap-[18px]">
               <span className="text-lg font-medium text-brand lg:text-2xl">{eyebrow}</span>
-              <h2 className="text-3xl font-bold text-surface-soft lg:text-[48px] lg:leading-[57.6px]">{heading}</h2>
+              <h2 className="text-3xl font-bold text-surface-soft lg:text-[48px] lg:leading-[57.6px]">
+                {heading}
+              </h2>
             </div>
             <Link
               href={ctaHref}

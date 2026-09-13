@@ -1,8 +1,9 @@
-import { resolveMock } from "@/templates/first/lib/api/client";
+import { resource } from "@/lib/api/resource";
 import { mockLatestBlogs } from "@/templates/first/lib/mock/blogs";
-import type { LatestBlogsContent } from '@/templates/first/types';
+import type { LatestBlogsContent } from "@/templates/first/types";
 
 export async function getLatestBlogs(): Promise<LatestBlogsContent> {
-
-  return resolveMock(mockLatestBlogs);
+  return resource<LatestBlogsContent>("/sections/blogs", mockLatestBlogs, {
+    validate: (data) => Array.isArray(data.posts),
+  });
 }

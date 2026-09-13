@@ -1,4 +1,5 @@
 import type { HeroWidgetsContent } from '@/templates/first/types';
+import { formatMoney } from "@/lib/format";
 
 export const mockHeroWidgets: HeroWidgetsContent = {
   promo: {
@@ -6,7 +7,7 @@ export const mockHeroWidgets: HeroWidgetsContent = {
     caption: "THE BEST PLACE TO PLAY",
     title: "Xbox Consoles",
     description:
-      "Save up to 50% on select Xbox games. Get 3 months of PC Game Pass for ৳200 BDT",
+      `Save up to 50% on select Xbox games. Get 3 months of PC Game Pass for ${formatMoney(200, { currency: "BDT", decimals: false })}`,
     cta: { label: "Shop Now", href: "/category/gaming" },
     image: {
       src: "/first/images/hero/xbox-console.png",
@@ -14,7 +15,8 @@ export const mockHeroWidgets: HeroWidgetsContent = {
       width: 1000,
       height: 1000,
     },
-    price: "৳400",
+    price: 400,
+    currency: "BDT",
 
     slides: [
       { id: "slide-1", active: true },
@@ -38,7 +40,8 @@ export const mockHeroWidgets: HeroWidgetsContent = {
   product: {
     id: "flipbuds-pro",
     title: "Xiaomi FlipBuds Pro",
-    price: "৳ 700 BDT",
+    price: 700,
+    currency: "BDT",
     cta: { label: "Shop Now", href: "/product/xiaomi-flipbuds-pro" },
     image: {
       src: "/first/images/hero/flipbuds-pro.png",

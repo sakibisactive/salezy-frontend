@@ -2,9 +2,15 @@ import { DealWidget } from "@/templates/first/components/herowidgets/DealWidget"
 import { ProductWidget } from "@/templates/first/components/herowidgets/ProductWidget";
 import { PromoWidget } from "@/templates/first/components/herowidgets/PromoWidget";
 import { getHeroWidgets } from "@/templates/first/lib/api/widgetsApi";
+import type { HeroWidgetsContent } from "@/templates/first/types";
 
-export async function HeroWidgets() {
-  const { promo, deal, product } = await getHeroWidgets();
+interface HeroWidgetsProps {
+  /** Inject data to reuse this section anywhere; omit to self-fetch. */
+  data?: HeroWidgetsContent;
+}
+
+export async function HeroWidgets({ data }: HeroWidgetsProps = {}) {
+  const { promo, deal, product } = data ?? (await getHeroWidgets());
 
   return (
     <section aria-label="Featured offers" className="w-full bg-surface">

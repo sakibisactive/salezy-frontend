@@ -25,5 +25,7 @@ export interface BlogPost {
 }
 
 export interface LatestBlogsContent {
+  heading?: string;
+  readMoreLabel?: string;
   posts: BlogPost[];
 }

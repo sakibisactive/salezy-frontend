@@ -1,16 +1,33 @@
 import Link from "next/link";
 import SectionHeader from "@/templates/second/components/ui/SectionHeader";
 import { getBlogsData } from "@/templates/second/lib/api/blogs";
+import type { BlogsData } from "@/templates/second/types/blogs";
 import BlogCard from "./BlogCard";
 import { ArrowCircleIcon } from "./icons";
 
-export default async function Blogs() {
-  const { eyebrow, heading, ctaLabel, ctaHref, posts } = await getBlogsData();
-  const featuredPost = posts.find((p) => p.featured) ?? posts[0];
-  const compactPosts = posts.filter((p) => p.id !== featuredPost?.id);
+interface BlogsProps {
+  /** Inject data to reuse this section anywhere; omit to self-fetch. */
+  data?: BlogsData;
+  /** How many compact posts sit beside the featured one. */
+  compactLimit?: number;
+  className?: string;
+}
+
+export default async function Blogs({ data, compactLimit = 3, className = "" }: BlogsProps) {
+  const { eyebrow, heading, ctaLabel, ctaHref, posts } = data ?? (await getBlogsData());
+  if (!posts.length) return null;
+
+  const featuredPost = posts.find((post) => post.featured) ?? posts[0];
+  // The rail sits next to the featured card, so it is capped rather than
+  // growing with however many posts the API returns.
+  const compactPosts = posts
+    .filter((post) => post.id !== featuredPost?.id)
+    .slice(0, compactLimit);
 
   return (
-    <section className="w-full bg-surface px-4 py-8 sm:px-8 md:px-12 lg:px-16 xl:px-[120px] lg:py-16">
+    <section
+      className={`w-full bg-surface px-4 py-8 sm:px-8 md:px-12 lg:px-16 xl:px-[120px] lg:py-16 ${className}`.trim()}
+    >
       <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-8">
         <SectionHeader
           eyebrow={eyebrow}

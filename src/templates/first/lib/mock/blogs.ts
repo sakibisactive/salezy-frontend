@@ -1,3 +1,4 @@
+import { formatMoney } from "@/lib/format";
 import type { BlogImage, BlogPost, LatestBlogsContent } from '@/templates/first/types';
 
 const BLOG_COVER: BlogImage = {
@@ -22,7 +23,7 @@ const posts: BlogPost[] = [
     id: "budget-phones-worth-buying",
     title: "Six Budget Phones That Punch Well Above Their Price",
     excerpt:
-      "Flagship features keep trickling down. These six handsets deliver fast charging, clean software and a camera you will actually use, all under ৳25,000.",
+      `Flagship features keep trickling down. These six handsets deliver fast charging, clean software and a camera you will actually use, all under ${formatMoney(25000, { currency: "BDT", decimals: false })}.`,
     href: "/blog/budget-phones-worth-buying",
     category: { id: "phones", label: "Phones" },
     publishedAt: "2024-02-11",

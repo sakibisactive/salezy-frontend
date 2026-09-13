@@ -8,7 +8,8 @@ export interface FooterLinkColumn {
   links: FooterLink[];
 }
 
-export type SocialPlatform = "facebook" | "x" | "youtube" | "whatsapp";
+/** Known platforms; any string in the shared SocialIcon registry also works. */
+export type SocialPlatform = "facebook" | "x" | "youtube" | "whatsapp" | "instagram" | "linkedin" | (string & {});
 
 export interface FooterSocialLink {
   platform: SocialPlatform;

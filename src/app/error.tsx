@@ -1,8 +1,14 @@
 "use client";
 
 import SecondError from "@/templates/second/pages/ErrorPage";
-import SecondLayout from "@/templates/second/layout";
 
+/**
+ * Route error boundary.
+ *
+ * Intentionally does NOT use the template layout: this is a Client Component,
+ * and the template layouts render an async Server Component header, which
+ * cannot be rendered from inside a client boundary.
+ */
 export default function RootError({
   error,
   reset,
@@ -11,8 +17,8 @@ export default function RootError({
   reset: () => void;
 }) {
   return (
-    <SecondLayout>
+    <div className="min-h-screen bg-surface font-public-sans text-ink">
       <SecondError error={error} reset={reset} />
-    </SecondLayout>
+    </div>
   );
 }

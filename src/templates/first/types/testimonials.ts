@@ -25,5 +25,6 @@ export interface Testimonial {
 }
 
 export interface TestimonialsContent {
+  heading?: string;
   testimonials: Testimonial[];
 }

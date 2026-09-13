@@ -14,6 +14,8 @@ export interface Partner {
 }
 
 export interface BrandPartnersContent {
+  heading?: string;
+  viewAllLabel?: string;
   partners: Partner[];
 
   viewAllHref: string;

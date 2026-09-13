@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { AVAILABLE_CATEGORIES } from "@/templates/second/lib/mock/categories";
 
 export interface CategorySidebarItem {
   id?: string;
@@ -27,18 +26,14 @@ export function ChevronRightIcon({ className = "h-3.5 w-3.5 shrink-0" }: { class
 }
 
 export default function CategoriesSidebar({
-  categories,
+  categories = [],
   className = "",
   itemClassName = "",
 }: CategoriesSidebarProps) {
-  // Resolve categories from props or fallback to canonical AVAILABLE_CATEGORIES
-  const items =
-    categories && categories.length > 0
-      ? categories
-      : AVAILABLE_CATEGORIES.map((cat) => ({
-          label: cat.title,
-          href: cat.href,
-        }));
+  // Presentation only — the caller supplies categories from the API bridge, so
+  // this component never reaches into mock data.
+  if (categories.length === 0) return null;
+  const items = categories;
 
   return (
     <nav

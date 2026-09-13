@@ -29,9 +29,19 @@ export const mockPaymentOrderItems: PaymentOrderItem[] = [
   },
 ];
 
+/** An empty card form. Never pre-fill real-looking card details for a shopper. */
 export const defaultCreditCardData: CreditCardFormData = {
+  cardholderName: "",
+  cardNumber: "",
+  expDate: "",
+  cvv: "",
+  sameAsBilling: true,
+};
+
+/** Test-card values for manual QA; wire to a button only in non-production builds. */
+export const demoCreditCardData: CreditCardFormData = {
   cardholderName: "John Carter",
-  cardNumber: "3455 4562 7710 3507",
+  cardNumber: "4242 4242 4242 4242",
   expDate: "02/30",
   cvv: "350",
   sameAsBilling: true,

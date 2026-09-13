@@ -1,4 +1,4 @@
-import { apiClient } from "@/templates/second/lib/api/client";
+import { apiClient, apiUrl, API_BASE_URL } from "@/templates/second/lib/api/client";
 import { mockAccountData } from "@/templates/second/lib/mock/account";
 import type {
   AccountPageData,
@@ -13,7 +13,7 @@ import type {
 export async function getAccountPageData(): Promise<AccountPageData> {
   const res = await apiClient<AccountPageData>("/account/me", {
     next: { revalidate: 0 },
-  } as any);
+  });
 
   if (res.ok && res.data) {
     return res.data;
@@ -141,7 +141,7 @@ export async function cancelOrder(
 export async function getUserOrders(): Promise<UserOrder[]> {
   const res = await apiClient<UserOrder[]>("/account/orders", {
     next: { revalidate: 0 },
-  } as any);
+  });
 
   if (res.ok && res.data) {
     return res.data;
@@ -156,11 +156,42 @@ export async function getUserOrders(): Promise<UserOrder[]> {
 export async function getUserAddresses(): Promise<UserAddress[]> {
   const res = await apiClient<UserAddress[]>("/account/addresses", {
     next: { revalidate: 0 },
-  } as any);
+  });
 
   if (res.ok && res.data) {
     return res.data;
   }
 
   return [...mockAccountData.addresses];
+}
+
+/**
+ * Uploads a new profile photo.
+ *
+ * Posts multipart to the backend when one is configured; otherwise returns a
+ * local object URL so the new photo is visible immediately in mock mode.
+ */
+export async function updateUserAvatar(
+  file: File
+): Promise<{ success: boolean; avatarUrl?: string; message?: string }> {
+  if (!API_BASE_URL) {
+    return { success: true, avatarUrl: URL.createObjectURL(file) };
+  }
+
+  const body = new FormData();
+  body.append("avatar", file);
+
+  try {
+    const res = await fetch(apiUrl("/account/avatar"), { method: "POST", body });
+    if (!res.ok) {
+      return { success: false, message: `Upload failed with status ${res.status}` };
+    }
+    const payload = (await res.json()) as { avatarUrl?: string; data?: { avatarUrl?: string } };
+    return { success: true, avatarUrl: payload.avatarUrl ?? payload.data?.avatarUrl };
+  } catch (error) {
+    return {
+      success: false,
+      message: error instanceof Error ? error.message : "Upload failed",
+    };
+  }
 }

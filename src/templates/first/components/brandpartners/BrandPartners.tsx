@@ -7,10 +7,18 @@ import {
   VIEW_ALL_PARTNERS_LABEL,
 } from "@/templates/first/lib/constants";
 
+import type { BrandPartnersContent } from "@/templates/first/types";
+
 const HEADING_ID = "our-brand-partners";
 
-export async function BrandPartners() {
-  const { partners, viewAllHref } = await getBrandPartners();
+interface BrandPartnersProps {
+  data?: BrandPartnersContent;
+}
+
+export async function BrandPartners({ data }: BrandPartnersProps = {}) {
+  const content = data ?? (await getBrandPartners());
+  const { partners, viewAllHref } = content;
+  if (!partners.length) return null;
 
   return (
     <section aria-labelledby={HEADING_ID} className="w-full bg-surface">
@@ -18,9 +26,9 @@ export async function BrandPartners() {
         <div className="flex w-full flex-col items-start gap-8">
           <SectionHeading
             id={HEADING_ID}
-            title={BRAND_PARTNERS_HEADING}
+            title={content.heading ?? BRAND_PARTNERS_HEADING}
             action={
-              <ViewAllLink href={viewAllHref} label={VIEW_ALL_PARTNERS_LABEL} />
+              <ViewAllLink href={viewAllHref} label={content.viewAllLabel ?? VIEW_ALL_PARTNERS_LABEL} />
             }
           />
 

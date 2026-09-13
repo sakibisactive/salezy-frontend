@@ -1,5 +1,10 @@
-import { apiClient } from "@/templates/second/lib/api/client";
-import { demoAuthUser } from "@/templates/second/lib/mock/auth";
+import { mutation } from "@/lib/api/resource";
+import {
+  demoAuthUser,
+  findMockAccount,
+  initialsFor,
+  toAuthUser,
+} from "@/templates/second/lib/mock/auth";
 import type {
   AuthResponse,
   SignInFormData,
@@ -7,115 +12,93 @@ import type {
 } from "@/templates/second/types/auth";
 
 /**
- * Authenticates a user with email and password.
+ * Authentication.
+ *
+ * Each call posts to the backend when one is configured. Without a backend the
+ * mock branch validates against the local account directory, so the sign-in
+ * flow behaves like the real thing — wrong passwords are rejected, and the
+ * session that comes back identifies the account that actually signed in.
  */
-export async function loginWithCredentials(
-  data: SignInFormData
-): Promise<AuthResponse> {
-  const apiRes = await apiClient<AuthResponse>("/auth/login", {
-    method: "POST",
-    body: JSON.stringify(data),
+
+function mockToken(prefix: string): string {
+  return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+}
+
+export async function loginWithCredentials(data: SignInFormData): Promise<AuthResponse> {
+  const res = await mutation<AuthResponse, SignInFormData>("/auth/login", data, {
+    simulate: () => {
+      const account = findMockAccount(data.email);
+      if (!account || account.password !== data.password) {
+        return { success: false, message: "Invalid email or password." };
+      }
+      return {
+        success: true,
+        user: toAuthUser(account),
+        token: mockToken("mock-jwt"),
+        message: "Successfully logged in.",
+      };
+    },
   });
 
-  if (apiRes.error !== "MOCK_MODE_ACTIVE") {
-    if (apiRes.ok && apiRes.data) {
-      return apiRes.data;
-    }
-    return {
-      success: false,
-      message: apiRes.error || "Invalid email or password.",
-    };
-  }
-
-  // Simulated latency for mock mode
-  await new Promise((resolve) => setTimeout(resolve, 600));
-
-  if (data.email && data.password) {
-    return {
-      success: true,
-      user: {
-        ...demoAuthUser,
-        email: data.email,
-      },
-      token: `mock-jwt-${Date.now()}`,
-      message: "Successfully logged in!",
-    };
-  }
-
-  return {
-    success: false,
-    message: "Invalid email or password.",
-  };
+  return res.data ?? { success: false, message: res.message ?? "Unable to sign in." };
 }
 
 /**
- * Handles Google OAuth simulation.
+ * Google sign-in.
+ *
+ * Posts to `/auth/google`, which a real deployment backs with an OAuth
+ * provider. With no backend configured this resolves to the demo account —
+ * it cannot perform a genuine Google handshake from the browser alone.
  */
 export async function loginWithGoogle(): Promise<AuthResponse> {
-  const apiRes = await apiClient<AuthResponse>("/auth/google", {
-    method: "POST",
+  const res = await mutation<AuthResponse>("/auth/google", undefined, {
+    simulate: {
+      success: true,
+      user: demoAuthUser,
+      token: mockToken("mock-google-jwt"),
+      message: "Signed in with Google.",
+    },
   });
 
-  if (apiRes.error !== "MOCK_MODE_ACTIVE") {
-    if (apiRes.ok && apiRes.data) {
-      return apiRes.data;
-    }
-    return {
-      success: false,
-      message: apiRes.error || "Google authentication failed.",
-    };
-  }
-
-  await new Promise((resolve) => setTimeout(resolve, 500));
-
-  return {
-    success: true,
-    user: demoAuthUser,
-    token: `mock-google-jwt-${Date.now()}`,
-    message: "Google login successful!",
-  };
+  return res.data ?? { success: false, message: res.message ?? "Google sign-in failed." };
 }
 
-/**
- * Registers a new user account.
- */
-export async function registerAccount(
-  data: SignUpFormData
-): Promise<AuthResponse> {
-  const apiRes = await apiClient<AuthResponse>("/auth/register", {
-    method: "POST",
-    body: JSON.stringify(data),
+export async function registerAccount(data: SignUpFormData): Promise<AuthResponse> {
+  const res = await mutation<AuthResponse, SignUpFormData>("/auth/register", data, {
+    simulate: () => {
+      if (findMockAccount(data.email)) {
+        return { success: false, message: "An account with that email already exists." };
+      }
+      return {
+        success: true,
+        user: {
+          id: `user-${Date.now().toString(36)}`,
+          fullName: data.fullName,
+          email: data.email,
+          mobile: data.mobile,
+          avatarInitials: initialsFor(data.fullName),
+        },
+        token: mockToken("mock-jwt"),
+        message: "Account created successfully.",
+      };
+    },
   });
 
-  if (apiRes.error !== "MOCK_MODE_ACTIVE") {
-    if (apiRes.ok && apiRes.data) {
-      return apiRes.data;
+  return res.data ?? { success: false, message: res.message ?? "Unable to create account." };
+}
+
+/** Starts a password reset. Simulated while running on mock data. */
+export async function requestPasswordReset(
+  email: string
+): Promise<{ success: boolean; message?: string }> {
+  const res = await mutation<{ message?: string }, { email: string }>(
+    "/auth/forgot-password",
+    { email },
+    {
+      simulate: {
+        message: `If an account exists for ${email}, reset instructions are on their way.`,
+      },
     }
-    return {
-      success: false,
-      message: apiRes.error || "Account registration failed.",
-    };
-  }
-
-  await new Promise((resolve) => setTimeout(resolve, 600));
-
-  const initials = data.fullName
-    .split(" ")
-    .map((n) => n[0])
-    .join("")
-    .toUpperCase()
-    .slice(0, 2);
-
-  return {
-    success: true,
-    user: {
-      id: `user-${Date.now()}`,
-      fullName: data.fullName,
-      email: data.email,
-      mobile: data.mobile,
-      avatarInitials: initials || "U",
-    },
-    token: `mock-jwt-${Date.now()}`,
-    message: "Account created successfully!",
-  };
+  );
+  return { success: res.success, message: res.data?.message ?? res.message };
 }

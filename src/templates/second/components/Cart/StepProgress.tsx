@@ -1,19 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import { checkoutSteps as defaultSteps } from "@/templates/second/lib/mock/cart";
 import type { CheckoutStep } from "@/templates/second/types/cart";
 import { StepCartIcon, StepCheckoutIcon, StepPaymentIcon } from "./icons";
 
 interface StepProgressProps {
   currentStepId?: string;
-  steps?: CheckoutStep[];
+  /** Supplied by the page from the API bridge. */
+  steps: CheckoutStep[];
   className?: string;
 }
 
 export default function StepProgress({
   currentStepId = "step-cart",
-  steps = defaultSteps,
+  steps,
   className = "",
 }: StepProgressProps) {
   const activeIndex = steps.findIndex(
@@ -21,16 +21,14 @@ export default function StepProgress({
   );
   const currentIndex = activeIndex === -1 ? 0 : activeIndex;
 
-  // Exact progress percentages:
-  // Step 0 (Cart): 25% (half-step to checkout matching Figma Line 139)
-  // Step 1 (Checkout): 62.5% (full to checkout + half to payment)
-  // Step 2 (Payment): 100%
+  // Fill to the middle of the active step, so the bar scales to any step count
+  // instead of assuming exactly three.
   const progressPercent =
-    currentIndex === 0 ? 25 : currentIndex === 1 ? 62.5 : 100;
+    steps.length <= 1 ? 100 : ((currentIndex + 0.5) / steps.length) * 100;
 
   const getStepIcon = (iconName: CheckoutStep["iconName"], isCurrent: boolean, isCompleted: boolean) => {
     const isActive = isCurrent || isCompleted;
-    const iconClass = isActive ? "text-[#FF6900] w-8 h-8 sm:w-9 sm:h-9 transition-transform duration-300" : "text-[#1E202C] w-8 h-8 sm:w-9 sm:h-9 transition-transform duration-300";
+    const iconClass = isActive ? "text-brand w-8 h-8 sm:w-9 sm:h-9 transition-transform duration-300" : "text-ink w-8 h-8 sm:w-9 sm:h-9 transition-transform duration-300";
 
     switch (iconName) {
       case "cart":
@@ -57,11 +55,11 @@ export default function StepProgress({
         >
           {/* Animated Orange Progress Line */}
           <div
-            className="h-full bg-[#FF6900] transition-all duration-700 ease-in-out relative shadow-[0_0_6px_rgba(255,105,0,0.6)]"
+            className="h-full bg-brand transition-all duration-700 ease-in-out relative shadow-[0_0_6px_rgba(255,105,0,0.6)]"
             style={{ width: `${progressPercent}%` }}
           >
             {/* Animated Glow Pulse at the head of the progress line */}
-            <span className="absolute right-0 top-1/2 -translate-y-1/2 h-2 w-2 rounded-full bg-[#FF6900] animate-ping opacity-75" />
+            <span className="absolute right-0 top-1/2 -translate-y-1/2 h-2 w-2 rounded-full bg-brand animate-ping opacity-75" />
           </div>
         </div>
 
@@ -72,12 +70,12 @@ export default function StepProgress({
           const isActive = isCurrent || isCompleted;
 
           const circleClasses = isActive
-            ? "bg-[#FFF7ED] border-[1.5px] border-[#FF6900] shadow-[0_2px_8px_rgba(255,105,0,0.2)]"
-            : "bg-[#F0F2F6] border-[1.5px] border-[#1E202C]";
+            ? "bg-brand-wash border-[1.5px] border-brand shadow-[0_2px_8px_rgba(255,105,0,0.2)]"
+            : "bg-surface-pale border-[1.5px] border-ink";
 
           const labelClasses = isActive
-            ? "text-[#FF6900] font-semibold text-xs sm:text-sm"
-            : "text-[#1E202C] font-medium text-xs sm:text-sm";
+            ? "text-brand font-semibold text-xs sm:text-sm"
+            : "text-ink font-medium text-xs sm:text-sm";
 
           return (
             <div key={step.id} className="z-10 flex flex-col items-center gap-2">

@@ -7,6 +7,7 @@ import { useCartStore } from "@/templates/second/store/useCartStore";
 import { WishlistIcon } from "@/templates/second/components/ui/productIcons";
 import PriceDisplay from "@/templates/second/components/ui/PriceDisplay";
 import QuantitySelector from "@/templates/second/components/ui/QuantitySelector";
+import { DEFAULT_MAX_ORDER_QUANTITY } from "@/config/commerce";
 import {
   AppleIcon,
   ScreenIcon,
@@ -38,6 +39,17 @@ export default function ProductInfo({ product }: ProductInfoProps) {
   const [selectedRegion, setSelectedRegion] = useState(product.defaultRegionId || product.regions[0]?.id);
   const [selectedStorage, setSelectedStorage] = useState(product.defaultStorageId || product.storages[0]?.id);
   const [quantity, setQuantity] = useState(1);
+
+  // The stepper ceiling is whichever is lowest: units in stock, a per-order
+  // cap, or the store-wide default. Out-of-stock products allow no quantity.
+  const maxQuantity = Math.max(
+    1,
+    Math.min(
+      product.stock ?? DEFAULT_MAX_ORDER_QUANTITY,
+      product.maxOrderQuantity ?? DEFAULT_MAX_ORDER_QUANTITY
+    )
+  );
+  const canPurchase = product.inStock && maxQuantity > 0;
   const [isDescExpanded, setIsDescExpanded] = useState(false);
   const [addedToast, setAddedToast] = useState(false);
 
@@ -46,6 +58,8 @@ export default function ProductInfo({ product }: ProductInfoProps) {
   const addItem = useCartStore((state) => state.addItem);
 
   const handleAddToCart = () => {
+    if (!canPurchase) return;
+
     const isFreeDelivery = product.serviceBadges?.some((b) => 
       b.id === "badge-delivery" || (b.title && b.title.toLowerCase().includes("free delivery"))
     ) ?? true;
@@ -60,7 +74,8 @@ export default function ProductInfo({ product }: ProductInfoProps) {
       image: product.images[0]?.src || "/second/images/categories/laptops.png",
       price: product.price,
       originalPrice: product.originalPrice,
-      quantity,
+      quantity: Math.min(quantity, maxQuantity),
+      stock: product.stock,
       color: selectedColorObj?.name,
       colorHex: selectedColorObj?.hex,
       freeDelivery: isFreeDelivery,
@@ -223,11 +238,12 @@ export default function ProductInfo({ product }: ProductInfoProps) {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
         {/* Quantity Stepper */}
         <QuantitySelector
-          value={quantity}
+          value={Math.min(quantity, maxQuantity)}
           onChange={setQuantity}
           variant="vertical"
           min={1}
-          max={99}
+          max={maxQuantity}
+          disabled={!canPurchase}
         />
 
         {/* Add to Wishlist Button */}
@@ -249,9 +265,10 @@ export default function ProductInfo({ product }: ProductInfoProps) {
         <button
           type="button"
           onClick={handleAddToCart}
-          className="flex h-13 flex-1 items-center justify-center gap-2 rounded-xl bg-brand font-semibold text-white shadow-md transition-all active:scale-95 hover:bg-brand-strong"
+          disabled={!canPurchase}
+          className="flex h-13 flex-1 items-center justify-center gap-2 rounded-xl bg-brand font-semibold text-white shadow-md transition-all hover:bg-brand-strong active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
         >
-          <span>Add to Cart</span>
+          <span>{canPurchase ? "Add to Cart" : "Out of Stock"}</span>
         </button>
       </div>
 

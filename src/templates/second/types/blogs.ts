@@ -10,6 +10,10 @@ export interface BlogPost {
   date: string;
   href: string;
   featured: boolean;
+  /** Optional taxonomy and reading metadata, rendered when present. */
+  category?: string;
+  readMinutes?: number;
+  tags?: string[];
 }
 
 export interface BlogsData {

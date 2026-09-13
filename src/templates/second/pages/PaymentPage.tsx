@@ -1,24 +1,37 @@
 import type { Metadata } from "next";
+import { getCartPageData } from "@/templates/second/lib/api/cart";
 import { getPaymentPageData } from "@/templates/second/lib/api/payment";
 import StepProgress from "@/templates/second/components/Cart/StepProgress";
+import CartHydrator from "@/templates/second/components/Cart/CartHydrator";
 import PaymentOrderReview from "@/templates/second/components/Payment/PaymentOrderReview";
 import PaymentForm from "@/templates/second/components/Payment/PaymentForm";
 import Footer from "@/templates/second/components/Footer/Footer";
+import { siteConfig } from "@/config/site";
 
 export async function generateMetadata(): Promise<Metadata> {
   const data = await getPaymentPageData();
   return {
-    title: `${data.title} | Salezy`,
-    description: data.subtitle || "Complete your payment securely with Salezy.",
+    title: data.title,
+    description: data.subtitle || `Complete your payment securely with ${siteConfig.name}.`,
   };
 }
 
 export default async function PaymentPage() {
-  const paymentData = await getPaymentPageData();
+  const [paymentData, cartData] = await Promise.all([getPaymentPageData(), getCartPageData()]);
 
   return (
     <div className="flex w-full min-h-screen flex-col bg-surface">
       {/* 1. Checkout Step Progress Bar (Step 3: Payment Active) */}
+      {/* Seed the client cart store from the server payload. */}
+      <CartHydrator
+        initialItems={cartData.initialItems}
+        pricing={{
+          taxRate: cartData.estimatedTaxRate,
+          flatShipping: cartData.estimatedShippingFee,
+          freeShippingThreshold: cartData.freeShippingThreshold,
+        }}
+      />
+
       <StepProgress currentStepId="step-payment" steps={paymentData.steps} />
 
       {/* 2. Main Payment Section */}

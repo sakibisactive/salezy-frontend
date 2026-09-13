@@ -1,3 +1,4 @@
+import { siteConfig } from "@/config/site";
 import HeroBanner from "@/templates/second/components/HeroBanner/HeroBanner";
 import TrustBadges from "@/templates/second/components/TrustBadges/TrustBadges";
 import Categories from "@/templates/second/components/Categories/Categories";
@@ -14,7 +15,7 @@ export default function Home() {
   return (
     <div>
       <h1 className="sr-only">
-        Salezy — laptops, gaming gear, smart devices and everyday tech essentials
+        {siteConfig.name} — {siteConfig.tagline}
       </h1>
       <HeroBanner />
       <TrustBadges />

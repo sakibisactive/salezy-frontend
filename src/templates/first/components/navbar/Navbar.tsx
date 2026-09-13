@@ -5,11 +5,17 @@ import { NavActions } from "@/templates/first/components/navbar/NavActions";
 import { NavLinks } from "@/templates/first/components/navbar/NavLinks";
 import { SearchField } from "@/templates/first/components/navbar/SearchField";
 import { getNavActions, getPrimaryNavLinks } from "@/templates/first/lib/api/navigationApi";
+import type { NavAction, NavLink } from "@/templates/first/types";
 
-export async function Navbar() {
+interface NavbarProps {
+  links?: NavLink[];
+  actions?: NavAction[];
+}
+
+export async function Navbar({ links: injectedLinks, actions: injectedActions }: NavbarProps = {}) {
   const [links, actions] = await Promise.all([
-    getPrimaryNavLinks(),
-    getNavActions(),
+    injectedLinks ?? getPrimaryNavLinks(),
+    injectedActions ?? getNavActions(),
   ]);
 
   return (

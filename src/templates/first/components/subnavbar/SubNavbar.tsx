@@ -2,9 +2,15 @@ import { Fragment } from "react";
 import { SubNavCategoryLink } from "@/templates/first/components/subnavbar/SubNavCategoryLink";
 import { SubNavDivider } from "@/templates/first/components/subnavbar/SubNavDivider";
 import { getSubNavCategories } from "@/templates/first/lib/api/navigationApi";
+import type { SubNavCategory } from "@/templates/first/types";
 
-export async function SubNavbar() {
-  const categories = await getSubNavCategories();
+interface SubNavbarProps {
+  categories?: SubNavCategory[];
+}
+
+export async function SubNavbar({ categories: injected }: SubNavbarProps = {}) {
+  const categories = injected ?? (await getSubNavCategories());
+  if (!categories.length) return null;
 
   return (
     <div className="w-full bg-brand-navy">

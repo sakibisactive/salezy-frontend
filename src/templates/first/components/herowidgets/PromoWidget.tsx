@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { CtaButton } from "@/templates/first/components/ui/CtaButton";
 import type { HeroPromo } from '@/templates/first/types';
+import { formatMoney } from "@/lib/format";
 
 export interface PromoWidgetProps {
   promo: HeroPromo;
@@ -58,7 +59,8 @@ export function PromoWidget({ promo }: PromoWidgetProps) {
           </div>
 
           <p className="absolute top-0 right-0 rounded-full border-[3.636px] border-surface bg-brand-sky pr-[19.091px] pl-[20.909px] text-xl leading-[90.909px] font-semibold whitespace-nowrap text-white">
-            {promo.price}
+            {promo.pricePrefix ? `${promo.pricePrefix} ` : ""}
+              {formatMoney(promo.price, { currency: promo.currency, decimals: false })}
           </p>
         </div>
       </div>

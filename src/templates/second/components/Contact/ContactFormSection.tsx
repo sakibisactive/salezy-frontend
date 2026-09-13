@@ -91,13 +91,13 @@ export default function ContactFormSection({
         <div className="flex w-full flex-1 flex-col items-start gap-6">
           {/* Header Block */}
           <div className="flex flex-col items-start gap-2">
-            <span className="text-sm sm:text-base font-bold uppercase tracking-wider text-[#FF6900]">
+            <span className="text-sm sm:text-base font-bold uppercase tracking-wider text-brand">
               {badge}
             </span>
-            <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-bold text-[#1E202C] tracking-tight">
+            <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-bold text-ink tracking-tight">
               {headline}
             </h2>
-            <p className="text-xs sm:text-sm text-[#5B6178] pt-1">
+            <p className="text-xs sm:text-sm text-body pt-1">
               {subtitle}
             </p>
           </div>
@@ -125,7 +125,7 @@ export default function ContactFormSection({
                 value={formData.firstName}
                 onChange={(e) => handleChange("firstName", e.target.value)}
                 placeholder="First Name *"
-                className="h-14 sm:h-[62px] w-full rounded-xl border border-[#ECECEC] bg-white px-4 text-base text-ink placeholder:text-[#727891] transition-colors focus:border-[#FF6900] focus:outline-none"
+                className="h-14 sm:h-[62px] w-full rounded-xl border border-line-soft bg-white px-4 text-base text-ink placeholder:text-ink-muted transition-colors focus:border-brand focus:outline-none"
               />
               <input
                 type="email"
@@ -133,7 +133,7 @@ export default function ContactFormSection({
                 value={formData.email}
                 onChange={(e) => handleChange("email", e.target.value)}
                 placeholder="Your Email *"
-                className="h-14 sm:h-[62px] w-full rounded-xl border border-[#ECECEC] bg-white px-4 text-base text-ink placeholder:text-[#727891] transition-colors focus:border-[#FF6900] focus:outline-none"
+                className="h-14 sm:h-[62px] w-full rounded-xl border border-line-soft bg-white px-4 text-base text-ink placeholder:text-ink-muted transition-colors focus:border-brand focus:outline-none"
               />
             </div>
 
@@ -144,14 +144,14 @@ export default function ContactFormSection({
                 value={formData.phone}
                 onChange={(e) => handleChange("phone", e.target.value)}
                 placeholder="Your Phone"
-                className="h-14 sm:h-[62px] w-full rounded-xl border border-[#ECECEC] bg-white px-4 text-base text-ink placeholder:text-[#727891] transition-colors focus:border-[#FF6900] focus:outline-none"
+                className="h-14 sm:h-[62px] w-full rounded-xl border border-line-soft bg-white px-4 text-base text-ink placeholder:text-ink-muted transition-colors focus:border-brand focus:outline-none"
               />
               <input
                 type="text"
                 value={formData.subject}
                 onChange={(e) => handleChange("subject", e.target.value)}
                 placeholder="Subject"
-                className="h-14 sm:h-[62px] w-full rounded-xl border border-[#ECECEC] bg-white px-4 text-base text-ink placeholder:text-[#727891] transition-colors focus:border-[#FF6900] focus:outline-none"
+                className="h-14 sm:h-[62px] w-full rounded-xl border border-line-soft bg-white px-4 text-base text-ink placeholder:text-ink-muted transition-colors focus:border-brand focus:outline-none"
               />
             </div>
 
@@ -162,14 +162,14 @@ export default function ContactFormSection({
               value={formData.message}
               onChange={(e) => handleChange("message", e.target.value)}
               placeholder="Message *"
-              className="h-[180px] sm:h-[200px] w-full resize-none rounded-xl border border-[#ECECEC] bg-white p-4 text-base text-ink placeholder:text-[#727891] transition-colors focus:border-[#FF6900] focus:outline-none"
+              className="h-[180px] sm:h-[200px] w-full resize-none rounded-xl border border-line-soft bg-white p-4 text-base text-ink placeholder:text-ink-muted transition-colors focus:border-brand focus:outline-none"
             />
 
             {/* Submit Button (196x64px in Figma) */}
             <button
               type="submit"
               disabled={isSubmitting}
-              className="mt-2 flex h-14 sm:h-[64px] w-full sm:w-[196px] items-center justify-center rounded-xl bg-[#FF6900] px-6 text-base font-semibold text-white shadow-sm transition-all hover:bg-[#E05300] hover:shadow active:scale-[0.99] disabled:opacity-60 cursor-pointer"
+              className="mt-2 flex h-14 sm:h-[64px] w-full sm:w-[196px] items-center justify-center rounded-xl bg-brand px-6 text-base font-semibold text-white shadow-sm transition-all hover:bg-[#E05300] hover:shadow active:scale-[0.99] disabled:opacity-60 cursor-pointer"
             >
               {isSubmitting ? (
                 <span className="flex items-center gap-2">

@@ -1,29 +1,55 @@
 import Image from "next/image";
 import type { FooterSocialLink } from "@/templates/second/types/footer";
+import SocialIcon from "@/templates/second/components/ui/SocialIcon";
 
-const SOCIAL_ICONS: Record<string, { src: string; alt: string }> = {
-  facebook: { src: "/second/icons/footer/facebook.svg", alt: "Facebook" },
-  x: { src: "/second/icons/footer/x-twitter.svg", alt: "X (Twitter)" },
-  youtube: { src: "/second/icons/footer/youtube.svg", alt: "YouTube" },
-  whatsapp: { src: "/second/icons/footer/whatsapp.svg", alt: "WhatsApp" },
+/**
+ * Footer social links.
+ *
+ * Uses the designed SVG asset when one exists for the platform, and falls back
+ * to the shared glyph registry otherwise — so a platform added in the backend
+ * renders immediately instead of disappearing.
+ */
+const BRANDED_ASSETS: Record<string, string> = {
+  facebook: "/second/icons/footer/facebook.svg",
+  x: "/second/icons/footer/x-twitter.svg",
+  youtube: "/second/icons/footer/youtube.svg",
+  whatsapp: "/second/icons/footer/whatsapp.svg",
 };
 
-export default function SocialButtons({ socialLinks }: { socialLinks: FooterSocialLink[] }) {
+interface SocialButtonsProps {
+  socialLinks: FooterSocialLink[];
+  className?: string;
+}
+
+export default function SocialButtons({ socialLinks, className = "" }: SocialButtonsProps) {
+  if (!socialLinks.length) return null;
+
   return (
-    <div className="flex items-center gap-3">
+    <div className={`flex items-center gap-3 ${className}`.trim()}>
       {socialLinks.map((social) => {
-        const icon = SOCIAL_ICONS[social.platform];
-        if (!icon) return null;
+        const asset = BRANDED_ASSETS[social.platform];
+        const label = social.platform.charAt(0).toUpperCase() + social.platform.slice(1);
+
         return (
           <a
             key={social.platform}
             href={social.href}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={icon.alt}
-            className="flex h-12 w-12 shrink-0 items-center justify-center transition-transform hover:scale-105"
+            aria-label={label}
+            className="flex h-12 w-12 shrink-0 items-center justify-center text-white/80 transition-transform hover:scale-105 hover:text-white"
           >
-            <Image src={icon.src} alt={icon.alt} width={48} height={48} className="h-full w-full object-contain" />
+            {asset ? (
+              <Image
+                src={asset}
+                alt={label}
+                width={48}
+                height={48}
+                className="h-full w-full object-contain"
+              />
+            ) : (
+              <SocialIcon platform={social.platform} className="h-6 w-6" />
+            )}
           </a>
         );
       })}

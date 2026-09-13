@@ -9,14 +9,15 @@ import AboutTeam from "@/templates/second/components/About/AboutTeam";
 import TrustBadges from "@/templates/second/components/TrustBadges/TrustBadges";
 import Reviews from "@/templates/second/components/Reviews/Reviews";
 import Footer from "@/templates/second/components/Footer/Footer";
+import { siteConfig } from "@/config/site";
 
 export async function generateMetadata(): Promise<Metadata> {
   const data = await getContactPageData();
   return {
-    title: `${data.hero.headline} | Salezy`,
+    title: "Contact Us",
     description:
       data.hero.paragraphs[0] ||
-      "Contact Salezy support, visit our offices, or drop us a message.",
+      `Contact ${siteConfig.name} support, visit our offices, or drop us a message.`,
   };
 }
 

@@ -27,7 +27,7 @@ export default function CategoryCard({ category }: CategoryCardProps) {
         <div className="flex flex-col gap-4">
           <div className="flex flex-col gap-2">
             <span className="flex h-[48.93px] w-[48.93px] items-center justify-center rounded-xl border-[0.5px] border-brand-strong bg-[#eaf2fe]">
-              <Icon className="h-6 w-6" />
+              <Icon className="h-6 w-6 text-brand" />
             </span>
             <div className="flex flex-col gap-1">
               <h3 className="line-clamp-2 text-lg leading-[27px] font-bold text-white">{category.title}</h3>

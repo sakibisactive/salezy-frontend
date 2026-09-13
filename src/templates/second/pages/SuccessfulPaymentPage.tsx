@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getSuccessfulPaymentData } from "@/templates/second/lib/api/payment-result";
 import StepProgress from "@/templates/second/components/Cart/StepProgress";
+import { getCheckoutSteps } from "@/templates/second/lib/api/cart";
 import PaymentOrderReview from "@/templates/second/components/Payment/PaymentOrderReview";
 import PaymentForm from "@/templates/second/components/Payment/PaymentForm";
 import SuccessfulPaymentCard from "@/templates/second/components/PaymentResult/SuccessfulPaymentCard";
@@ -9,18 +10,18 @@ import Footer from "@/templates/second/components/Footer/Footer";
 export async function generateMetadata(): Promise<Metadata> {
   const data = await getSuccessfulPaymentData();
   return {
-    title: `${data.title} | Salezy`,
+    title: data.title,
     description: data.subtitle || "Your payment was successful and your order is confirmed.",
   };
 }
 
 export default async function SuccessfulPaymentPage() {
-  const pageData = await getSuccessfulPaymentData();
+  const [pageData, steps] = await Promise.all([getSuccessfulPaymentData(), getCheckoutSteps()]);
 
   return (
     <div className="relative flex w-full min-h-screen flex-col bg-surface">
       {/* 1. Step Progress (Completed Funnel) */}
-      <StepProgress currentStepId="step-payment" />
+      <StepProgress currentStepId="step-payment" steps={steps} />
 
       {/* 2. Main Payment Page Layout in the background */}
       <main className="w-full bg-surface px-4 py-6 sm:px-8 md:px-12 lg:px-16 xl:px-[120px] sm:py-10">

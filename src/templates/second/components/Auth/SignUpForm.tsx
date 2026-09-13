@@ -4,14 +4,17 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import Logo from "@/templates/second/components/layout/Header/Logo";
-import { registerAccount, loginWithGoogle } from "@/templates/second/lib/api/auth";
+import { useAuthStore } from "@/templates/second/store/useAuthStore";
+import { routes } from "@/config/routes";
 import type { SignUpFormData } from "@/templates/second/types/auth";
 
 interface SignUpFormProps {
   redirectPath?: string;
 }
 
-export default function SignUpForm({ redirectPath = "/my-account" }: SignUpFormProps) {
+export default function SignUpForm({ redirectPath = routes.account }: SignUpFormProps) {
+  const signUp = useAuthStore((state) => state.signUp);
+  const signInWithGoogle = useAuthStore((state) => state.signInWithGoogle);
   const router = useRouter();
   const [formData, setFormData] = useState<SignUpFormData>({
     fullName: "",
@@ -61,14 +64,14 @@ export default function SignUpForm({ redirectPath = "/my-account" }: SignUpFormP
 
     setIsLoading(true);
     try {
-      const res = await registerAccount(formData);
-      if (res.success) {
+      const ok = await signUp(formData);
+      if (ok) {
         setSuccessMessage("Account created successfully! Redirecting to your account...");
-        setTimeout(() => {
-          router.push(redirectPath);
-        }, 800);
+        router.push(redirectPath);
       } else {
-        setErrorMessage(res.message || "Failed to create account. Please try again.");
+        setErrorMessage(
+          useAuthStore.getState().error || "Failed to create account. Please try again."
+        );
       }
     } catch {
       setErrorMessage("An unexpected error occurred. Please try again.");
@@ -81,12 +84,12 @@ export default function SignUpForm({ redirectPath = "/my-account" }: SignUpFormP
     setErrorMessage("");
     setIsGoogleLoading(true);
     try {
-      const res = await loginWithGoogle();
-      if (res.success) {
+      const ok = await signInWithGoogle();
+      if (ok) {
         setSuccessMessage("Google signup successful! Redirecting...");
-        setTimeout(() => {
-          router.push(redirectPath);
-        }, 800);
+        router.push(redirectPath);
+      } else {
+        setErrorMessage(useAuthStore.getState().error || "Failed to sign up with Google.");
       }
     } catch {
       setErrorMessage("Failed to sign up with Google.");

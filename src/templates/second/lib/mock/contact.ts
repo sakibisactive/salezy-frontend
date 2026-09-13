@@ -1,3 +1,4 @@
+import { siteConfig } from "@/config/site";
 import type { ContactPageData } from "@/templates/second/types/contact";
 import { initialAboutPageData } from "@/templates/second/lib/mock/about";
 
@@ -41,10 +42,11 @@ export const initialContactPageData: ContactPageData = {
     ],
   },
   map: {
-    title: "Salezy Headquarters",
+    title: `${siteConfig.name} Headquarters`,
     address: "205 North Michigan Avenue, Suite 810, Chicago, 60601, USA",
-    embedUrl:
-      "https://maps.google.com/maps?q=205%20North%20Michigan%20Avenue,%20Suite%20810%20Chicago,%2060601,%20USA&t=&z=14&ie=UTF8&iwloc=&output=embed",
+    // The pin is built from these coordinates; change them and the map moves.
+    coordinates: { latitude: 41.8864, longitude: -87.6244 },
+    zoom: 15,
   },
   locations: [
     {
@@ -54,31 +56,25 @@ export const initialContactPageData: ContactPageData = {
         "205 North Michigan Avenue, Suite 810",
         "Chicago, 60601, USA",
       ],
-      phone: "(123) 456-7890",
-      email: "contact@Evara.com",
-      mapUrl: "https://maps.google.com/?q=205+North+Michigan+Avenue+Chicago",
+      phone: siteConfig.supportPhone,
+      email: siteConfig.supportEmail,
+      coordinates: { latitude: 41.8864, longitude: -87.6244 },
     },
     {
       id: "loc-studio",
       name: "Studio",
-      addressLines: [
-        "205 North Michigan Avenue, Suite 810",
-        "Chicago, 60601, USA",
-      ],
-      phone: "(123) 456-7890",
-      email: "contact@Evara.com",
-      mapUrl: "https://maps.google.com/?q=205+North+Michigan+Avenue+Chicago",
+      addressLines: ["1201 Fillmore Street, Floor 3", "San Francisco, CA 94115, USA"],
+      phone: siteConfig.supportPhone,
+      email: siteConfig.supportEmail,
+      coordinates: { latitude: 37.7836, longitude: -122.4325 },
     },
     {
       id: "loc-shop",
       name: "Shop",
-      addressLines: [
-        "205 North Michigan Avenue, Suite 810",
-        "Chicago, 60601, USA",
-      ],
-      phone: "(123) 456-7890",
-      email: "contact@Evara.com",
-      mapUrl: "https://maps.google.com/?q=205+North+Michigan+Avenue+Chicago",
+      addressLines: ["48 Greek Street, Soho", "London W1D 4EF, United Kingdom"],
+      phone: siteConfig.supportPhone,
+      email: siteConfig.supportEmail,
+      coordinates: { latitude: 51.5145, longitude: -0.1319 },
     },
   ],
   formBadge: "Contact form",

@@ -3,21 +3,31 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { NAV_LINKS } from "@/templates/second/lib/constants";
 import { useWishlistStore } from "@/templates/second/store/useWishlistStore";
 import { MenuIcon, CloseIcon, HeartIcon, UserIcon } from "./icons";
+import type { NavLink } from "@/templates/second/types/nav";
+import { routes } from "@/config/routes";
 
-export default function MobileMenu() {
+interface MobileMenuProps {
+  links: NavLink[];
+  accountHref?: string;
+  wishlistHref?: string;
+  /** Heading shown at the top of the drawer. */
+  title?: string;
+}
+
+export default function MobileMenu({
+  links,
+  accountHref = routes.account,
+  wishlistHref = routes.accountTab("wishlist"),
+  title = "MENU",
+}: MobileMenuProps) {
   const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
   const wishlistCount = useWishlistStore((state) => state.ids.length);
 
-  const isLinkActive = (href: string) => {
-    if (href === "/") {
-      return pathname === "/";
-    }
-    return pathname.startsWith(href);
-  };
+  const isLinkActive = (href: string) =>
+    href === routes.home ? pathname === routes.home : pathname.startsWith(href);
 
   useEffect(() => {
     if (isOpen) {
@@ -50,7 +60,7 @@ export default function MobileMenu() {
 
           <div className="relative ml-auto flex h-full w-[280px] flex-col bg-surface p-6 shadow-xl">
             <div className="flex items-center justify-between pb-6 border-b border-border/40">
-              <span className="font-logo text-lg text-ink font-bold">MENU</span>
+              <span className="font-logo text-lg text-ink font-bold">{title}</span>
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}
@@ -62,7 +72,7 @@ export default function MobileMenu() {
             </div>
 
             <nav className="flex flex-col gap-4 py-6">
-              {NAV_LINKS.map((link) => {
+              {links.map((link) => {
                 const isActive = isLinkActive(link.href);
                 return (
                   <Link
@@ -84,18 +94,22 @@ export default function MobileMenu() {
 
             <div className="mt-auto flex flex-col gap-4 border-t border-border/40 pt-6">
               <div className="flex items-center justify-between text-sm font-medium text-ink">
-                <span className="flex items-center gap-2">
+                <Link
+                  href={wishlistHref}
+                  onClick={() => setIsOpen(false)}
+                  className="flex items-center gap-2 transition-colors hover:text-brand"
+                >
                   <HeartIcon className="h-5 w-5 text-brand" /> Wishlist
-                </span>
+                </Link>
                 <span className="rounded-full bg-brand px-2 py-0.5 text-xs text-white font-bold">
                   {wishlistCount}
                 </span>
               </div>
               <Link
-                href="/my-account"
+                href={accountHref}
                 onClick={() => setIsOpen(false)}
                 className={`flex items-center gap-2 text-sm transition-colors ${
-                  pathname.startsWith("/my-account")
+                  pathname.startsWith(accountHref)
                     ? "font-bold text-brand"
                     : "font-medium text-ink hover:text-brand"
                 }`}

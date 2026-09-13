@@ -1,5 +1,6 @@
 import type { ProductWarrantyInfo } from "@/templates/second/types/productDetail";
 import { GuaranteeIcon, DeliveryIcon } from "@/templates/second/components/ProductDetail/icons";
+import { siteConfig } from "@/config/site";
 
 interface ProductWarrantyProps {
   warranty: ProductWarrantyInfo;
@@ -20,7 +21,7 @@ export default function ProductWarranty({ warranty }: ProductWarrantyProps) {
             <h4 className="font-bold text-ink">{warranty.warrantyPeriod}</h4>
           </div>
           <p className="text-xs text-body sm:text-sm">
-            All devices sold through Salezy are 100% genuine and covered by official manufacturer warranties.
+            All devices sold through {siteConfig.name} are 100% genuine and covered by official manufacturer warranties.
           </p>
         </div>
 

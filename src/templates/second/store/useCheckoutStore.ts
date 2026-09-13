@@ -3,7 +3,18 @@ import type {
   CheckoutAddressFormData,
   CheckoutFormErrors,
 } from "@/templates/second/types/checkout";
-import { defaultCheckoutFormData } from "@/templates/second/lib/mock/checkout";
+
+/** An empty address form — initial UI state, not fixture data. */
+const emptyCheckoutForm: CheckoutAddressFormData = {
+  firstName: "",
+  lastName: "",
+  address: "",
+  upazilaThana: "",
+  district: "",
+  mobile: "",
+  email: "",
+  comment: "",
+};
 
 interface CheckoutStoreState {
   formData: CheckoutAddressFormData;
@@ -19,7 +30,7 @@ interface CheckoutStoreState {
 }
 
 export const useCheckoutStore = create<CheckoutStoreState>((set, get) => ({
-  formData: defaultCheckoutFormData,
+  formData: emptyCheckoutForm,
   errors: {},
   isSubmitted: false,
 
@@ -74,7 +85,7 @@ export const useCheckoutStore = create<CheckoutStoreState>((set, get) => ({
 
   reset: () =>
     set({
-      formData: defaultCheckoutFormData,
+      formData: emptyCheckoutForm,
       errors: {},
       isSubmitted: false,
     }),
