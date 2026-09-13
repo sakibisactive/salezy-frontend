@@ -22,16 +22,17 @@ export default function ProductListCard({ product, eager = false }: ProductListC
   return (
     <div className="flex w-full flex-col sm:flex-row items-center justify-between gap-6 rounded-xl border border-border/40 bg-surface p-4 shadow-[0_2px_8px_rgba(0,0,0,0.04)] transition-all hover:shadow-md">
 
-      <div className="relative flex h-32 w-32 sm:h-36 sm:w-36 shrink-0 items-center justify-center rounded-lg bg-surface-muted p-2">
+      <div className="relative flex h-32 w-32 sm:h-36 sm:w-36 shrink-0 items-center justify-center rounded-lg bg-surface-muted overflow-hidden">
         <Image
           src={product.imageSrc}
           alt={product.imageAlt}
           fill
           sizes="144px"
           loading={eager ? "eager" : "lazy"}
-          className="object-contain p-2"
+          quality={95}
+          className="w-full h-full object-fill"
         />
-        <div className="absolute top-2 right-2 flex flex-col gap-1.5">
+        <div className="absolute top-2 right-2 z-10 flex flex-col gap-1.5">
           <button
             type="button"
             onClick={() => toggleWishlist(product.id)}

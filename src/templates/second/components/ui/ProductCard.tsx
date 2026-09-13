@@ -19,17 +19,18 @@ export default function ProductCard({ product, eager = false }: ProductCardProps
   const toggleWishlist = useWishlistStore((state) => state.toggle);
 
   return (
-    <div className="flex w-full max-w-[282px] shrink-0 flex-col items-center gap-[15px] rounded-xl border-[0.5px] border-brand/40 bg-surface p-4 shadow-[0_4px_12px_rgba(0,0,0,0.05),0_1px_3px_rgba(0,0,0,0.07)]">
-      <div className="relative flex h-[232px] w-full max-w-[250px] items-center justify-center rounded-lg bg-surface-muted">
+    <div className="group flex w-full max-w-[282px] flex-col items-center gap-[15px] rounded-xl border-[0.5px] border-brand/40 bg-surface p-4 shadow-[0_4px_12px_rgba(0,0,0,0.05),0_1px_3px_rgba(0,0,0,0.07)] transition-shadow hover:shadow-md">
+      <div className="relative flex w-full max-w-[250px] aspect-[250/232] items-center justify-center rounded-lg bg-surface-muted overflow-hidden">
         <Image
           src={product.imageSrc}
           alt={product.imageAlt}
           fill
-          sizes="(max-width: 768px) 100vw, (max-width: 1279px) 33vw, 250px"
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 250px"
           loading={eager ? "eager" : "lazy"}
-          className="object-contain p-3"
+          quality={95}
+          className="w-full h-full object-fill transition-transform duration-300 group-hover:scale-105"
         />
-        <div className="absolute top-[11px] right-[10px] flex flex-col gap-[7px]">
+        <div className="absolute top-[11px] right-[10px] z-10 flex flex-col gap-[7px]">
           <button
             type="button"
             onClick={() => toggleWishlist(product.id)}

@@ -1,10 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useMemo } from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useCartStore } from "@/templates/second/store/useCartStore";
 import { useWishlistStore } from "@/templates/second/store/useWishlistStore";
 import { useAuthStore } from "@/templates/second/store/useAuthStore";
+import { ALL_PRODUCTS } from "@/templates/second/lib/mock/categoryListing";
+import { searchProducts } from "@/templates/second/lib/catalog";
+import { formatMoney } from "@/lib/format";
 import IconButton from "./IconButton";
 import { SearchIcon, UserIcon, HeartIcon, BagIcon, CloseIcon } from "./icons";
 import type { NavLink } from "@/templates/second/types/nav";
@@ -14,6 +18,7 @@ interface HeaderActionsProps {
   /** Quick-pick categories shown in the search overlay. */
   quickCategories?: NavLink[];
   searchPlaceholder?: string;
+  trendingSearches?: string[];
   accountHref?: string;
   cartHref?: string;
   wishlistHref?: string;
@@ -22,6 +27,7 @@ interface HeaderActionsProps {
 export default function HeaderActions({
   quickCategories = [],
   searchPlaceholder = "Search products, brands, or categories...",
+  trendingSearches,
   accountHref = routes.account,
   cartHref = routes.cart,
   wishlistHref = routes.accountTab("wishlist"),
@@ -34,11 +40,65 @@ export default function HeaderActions({
   const wishlistCount = useWishlistStore((state) => state.ids.length);
   const sessionUser = useAuthStore((state) => state.user);
 
-  const handleSearchSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!searchQuery.trim()) return;
+  // Close search overlay on Escape and lock body scroll
+  useEffect(() => {
+    if (!isSearchOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsSearchOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    const originalOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = originalOverflow;
+    };
+  }, [isSearchOpen]);
+
+  // Dynamic trending searches from best-selling & top-rated catalog items
+  const dynamicTrendingSearches = useMemo(() => {
+    if (trendingSearches && trendingSearches.length > 0) return trendingSearches;
+    const candidates = ALL_PRODUCTS
+      .filter((p) => p.badges.includes("best-selling") || p.badges.includes("deal") || p.reviewCount >= 100)
+      .sort((a, b) => b.reviewCount - a.reviewCount || b.rating - a.rating);
+
+    const terms = new Set<string>();
+    for (const p of candidates) {
+      const simplified = p.name
+        .replace(/\b(\d+gb|\d+tb|black|white|titanium|gold|blue|silver|purple|red|space gray|graphite|mint|peach)\b/gi, "")
+        .replace(/["\\]+/g, "")
+        .trim()
+        .split(/\s+/)
+        .slice(0, 3)
+        .join(" ");
+      if (simplified && simplified.length > 3 && !terms.has(simplified)) {
+        terms.add(simplified);
+      }
+      if (terms.size >= 6) break;
+    }
+    return Array.from(terms);
+  }, [trendingSearches]);
+
+  // Real-time matched products before clicking search button
+  const trimmedQuery = searchQuery.trim();
+  const matchedProducts = useMemo(() => {
+    if (!trimmedQuery) return [];
+    return searchProducts(ALL_PRODUCTS, trimmedQuery);
+  }, [trimmedQuery]);
+
+  const displayedMatches = matchedProducts.slice(0, 6);
+
+  const handleSearchSubmit = (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
+    if (!trimmedQuery) return;
     setIsSearchOpen(false);
-    router.push(routes.search(searchQuery.trim()));
+    router.push(routes.search(trimmedQuery));
+  };
+
+  const handleSelectProduct = (href: string) => {
+    setIsSearchOpen(false);
+    setSearchQuery("");
+    router.push(href);
   };
 
   return (
@@ -47,12 +107,11 @@ export default function HeaderActions({
         {/* 1. Search Icon Button -> Triggers Interactive Quick Search Dialog */}
         <IconButton
           icon={<SearchIcon className="h-5 w-5" />}
-          label="Search"
+          label="Search products"
           onClick={() => setIsSearchOpen(true)}
         />
 
         {/* 2. User / Profile Icon Button -> Navigates to /my-account */}
-        {/* Signed-in shoppers get their initials; visitors get the generic icon. */}
         <IconButton
           icon={
             sessionUser ? (
@@ -66,7 +125,7 @@ export default function HeaderActions({
           className="hidden sm:flex"
         />
 
-        {/* 3. Wishlist / Heart Icon Button (Static indicator for now, no standalone page) */}
+        {/* 3. Wishlist / Heart Icon Button */}
         <IconButton
           icon={<HeartIcon className="h-5 w-5" />}
           label="Wishlist"
@@ -84,12 +143,20 @@ export default function HeaderActions({
         />
       </div>
 
-      {/* Interactive Search Modal */}
+      {/* Interactive Live Search Modal */}
       {isSearchOpen && (
-        <div className="fixed inset-0 z-50 flex items-start justify-center bg-black/60 backdrop-blur-xs px-4 pt-20 pb-6 animate-fade-in">
-          <div className="w-full max-w-2xl rounded-2xl bg-surface p-6 shadow-2xl border border-border flex flex-col gap-5">
-            {/* Modal Header & Search Form */}
-            <div className="flex items-center justify-between gap-4 border-b border-border/40 pb-4">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Search catalog"
+          className="fixed inset-0 z-50 flex items-start justify-center bg-black/60 backdrop-blur-xs px-4 pt-16 sm:pt-20 pb-6 animate-fade-in"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setIsSearchOpen(false);
+          }}
+        >
+          <div className="w-full max-w-2xl max-h-[85vh] rounded-2xl bg-surface p-5 sm:p-6 shadow-2xl border border-border flex flex-col gap-4 overflow-hidden animate-scale-up">
+            {/* Modal Search Input Form */}
+            <div className="flex items-center justify-between gap-3 border-b border-border/40 pb-4 shrink-0">
               <form onSubmit={handleSearchSubmit} className="flex flex-1 items-center gap-3">
                 <SearchIcon className="h-5 w-5 text-brand shrink-0" />
                 <input
@@ -100,9 +167,19 @@ export default function HeaderActions({
                   placeholder={searchPlaceholder}
                   className="w-full bg-transparent text-base sm:text-lg text-ink placeholder:text-muted focus:outline-none"
                 />
+                {trimmedQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery("")}
+                    aria-label="Clear search query"
+                    className="p-1 rounded-full text-muted hover:text-ink hover:bg-surface-alt transition-colors cursor-pointer text-xs"
+                  >
+                    ✕
+                  </button>
+                )}
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-lg bg-brand text-white text-sm font-semibold hover:bg-brand-strong transition-colors cursor-pointer shrink-0"
+                  className="px-4 py-2 rounded-lg bg-brand text-white text-sm font-semibold hover:bg-brand-strong transition-colors cursor-pointer shrink-0 shadow-xs"
                 >
                   Search
                 </button>
@@ -117,29 +194,143 @@ export default function HeaderActions({
               </button>
             </div>
 
-            {/* Quick Suggestions & Categories */}
-            {quickCategories.length > 0 && (
-            <div className="flex flex-col gap-2.5">
-              <span className="text-xs font-bold text-muted uppercase tracking-wider">
-                Popular Categories
-              </span>
-              <div className="flex flex-wrap gap-2">
-                {quickCategories.map((cat) => (
-                  <button
-                    key={cat.href}
-                    type="button"
-                    onClick={() => {
-                      setIsSearchOpen(false);
-                      router.push(cat.href);
-                    }}
-                    className="px-3.5 py-1.5 rounded-full bg-brand-soft/50 text-brand text-xs font-semibold hover:bg-brand hover:text-white transition-colors cursor-pointer"
-                  >
-                    {cat.label}
-                  </button>
-                ))}
-              </div>
+            {/* Results Area */}
+            <div className="flex-1 overflow-y-auto [scrollbar-width:thin] pr-1 flex flex-col gap-4">
+              {trimmedQuery ? (
+                displayedMatches.length > 0 ? (
+                  <div className="flex flex-col gap-2">
+                    <div className="flex items-center justify-between px-1 text-xs font-bold text-muted uppercase tracking-wider">
+                      <span>Matching Products ({matchedProducts.length})</span>
+                      <span className="text-[11px] font-normal lowercase text-placeholder">
+                        click to view product
+                      </span>
+                    </div>
+
+                    <div className="flex flex-col gap-1.5">
+                      {displayedMatches.map((product) => (
+                        <div
+                          key={product.id}
+                          onClick={() => handleSelectProduct(product.href)}
+                          className="flex items-center gap-3.5 p-2.5 rounded-xl border border-border/30 hover:border-brand/40 bg-surface hover:bg-surface-tint transition-all cursor-pointer group"
+                        >
+                          <div className="relative h-14 w-14 shrink-0 rounded-lg bg-surface-muted overflow-hidden border border-border/40">
+                            <Image
+                              src={product.imageSrc}
+                              alt={product.imageAlt}
+                              fill
+                              sizes="56px"
+                              quality={95}
+                              className="w-full h-full object-fill group-hover:scale-105 transition-transform duration-200"
+                            />
+                          </div>
+
+                          <div className="flex flex-1 min-w-0 flex-col gap-1">
+                            <div className="flex items-center gap-2">
+                              <span className="text-[11px] font-bold uppercase tracking-wider text-brand">
+                                {product.brand}
+                              </span>
+                              <span className="text-[11px] text-muted">•</span>
+                              <span className="text-[11px] text-muted capitalize">
+                                {product.category}
+                              </span>
+                            </div>
+
+                            <p className="line-clamp-1 text-sm font-semibold text-ink group-hover:text-brand transition-colors">
+                              {product.name}
+                            </p>
+
+                            <div className="flex items-center gap-2">
+                              <span className="text-sm font-bold text-danger">
+                                {formatMoney(product.price)}
+                              </span>
+                              {product.originalPrice && product.originalPrice > product.price && (
+                                <span className="text-xs text-muted line-through">
+                                  {formatMoney(product.originalPrice)}
+                                </span>
+                              )}
+                            </div>
+                          </div>
+
+                          <span className="hidden sm:inline-block text-xs font-semibold text-brand opacity-0 group-hover:opacity-100 transition-opacity shrink-0 pr-2">
+                            View →
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+
+                    {matchedProducts.length > displayedMatches.length && (
+                      <button
+                        type="button"
+                        onClick={() => handleSearchSubmit()}
+                        className="mt-1 w-full py-2.5 px-4 rounded-xl border border-brand/30 bg-brand/5 text-brand text-xs font-bold hover:bg-brand hover:text-white transition-colors cursor-pointer text-center"
+                      >
+                        View all {matchedProducts.length} results for “{trimmedQuery}” →
+                      </button>
+                    )}
+                  </div>
+                ) : (
+                  <div className="py-10 text-center flex flex-col items-center gap-2.5">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-surface-alt text-muted">
+                      <SearchIcon className="h-6 w-6" />
+                    </div>
+                    <p className="text-sm font-semibold text-ink">
+                      No products found for “{trimmedQuery}”
+                    </p>
+                    <p className="text-xs text-muted max-w-sm">
+                      Try searching with different keywords, brands (e.g. Apple, Samsung, Sony), or explore categories below.
+                    </p>
+                  </div>
+                )
+              ) : (
+                /* Empty query state: trending searches and popular categories */
+                <div className="flex flex-col gap-5 py-2">
+                  {/* Trending Searches */}
+                  <div className="flex flex-col gap-2.5">
+                    <span className="text-xs font-bold text-muted uppercase tracking-wider">
+                      Trending Searches
+                    </span>
+                    <div className="flex flex-wrap gap-2">
+                      {dynamicTrendingSearches.map((term) => (
+                        <button
+                          key={term}
+                          type="button"
+                          onClick={() => {
+                            setSearchQuery(term);
+                          }}
+                          className="px-3.5 py-1.5 rounded-full border border-border/50 bg-surface-alt text-body text-xs font-medium hover:border-brand hover:text-brand transition-colors cursor-pointer"
+                        >
+                          {term}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Popular Categories */}
+                  {quickCategories.length > 0 && (
+                    <div className="flex flex-col gap-2.5">
+                      <span className="text-xs font-bold text-muted uppercase tracking-wider">
+                        Popular Categories
+                      </span>
+                      <div className="flex flex-wrap gap-2">
+                        {quickCategories.map((cat) => (
+                          <button
+                            key={cat.href}
+                            type="button"
+                            onClick={() => {
+                              setIsSearchOpen(false);
+                              router.push(cat.href);
+                            }}
+                            className="px-3.5 py-1.5 rounded-full bg-brand-soft/50 text-brand text-xs font-semibold hover:bg-brand hover:text-white transition-colors cursor-pointer"
+                          >
+                            {cat.label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
-            )}
           </div>
         </div>
       )}
