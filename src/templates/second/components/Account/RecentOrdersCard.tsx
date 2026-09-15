@@ -86,7 +86,6 @@ export default function RecentOrdersCard({
       } ${className}`}
     >
       <div className="flex flex-col gap-5 flex-1 min-h-0">
-        {/* Header */}
         <div className="flex shrink-0 items-center justify-between border-b border-border/40 pb-4">
           <div>
             <h3 className="text-lg sm:text-xl font-bold text-ink tracking-tight">
@@ -98,7 +97,6 @@ export default function RecentOrdersCard({
           </div>
 
           <div className="flex items-center gap-2">
-            {/* Scroll Navigation Buttons (Visible when orders overflow height) */}
             {hasOverflow && (
               <div className="flex items-center gap-1 bg-surface-alt/70 p-1 rounded-lg border border-border/50">
                 <button
@@ -153,7 +151,6 @@ export default function RecentOrdersCard({
           </div>
         </div>
 
-        {/* Orders List */}
         {displayOrders.length === 0 ? (
           <EmptyState
             title="You have no recent orders."
@@ -175,7 +172,6 @@ export default function RecentOrdersCard({
                 key={order.id}
                 className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-4 first:pt-0 last:pb-0 hover:bg-surface-alt/40 px-2 rounded-lg transition-colors"
               >
-                {/* Left: Thumbnail & Details */}
                 <div className="flex items-center gap-4 min-w-0">
                   <div className="relative h-14 w-14 shrink-0 rounded-lg border border-border/50 bg-surface-alt p-1.5 flex items-center justify-center">
                     <Image
@@ -198,7 +194,6 @@ export default function RecentOrdersCard({
                   </div>
                 </div>
 
-                {/* Right: Status, Price & Action */}
                 <div className="flex items-center justify-between sm:justify-end gap-5 shrink-0 pl-18 sm:pl-0">
                   <Badge status={order.status} />
                   <div className="text-base font-bold text-ink">
@@ -236,7 +231,6 @@ export default function RecentOrdersCard({
           </div>
         )}
 
-        {/* Order Details Modal */}
         <Modal
           isOpen={!!selectedOrder}
           onClose={() => setSelectedOrder(null)}

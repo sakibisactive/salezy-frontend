@@ -5,7 +5,6 @@ import ProductCard from "@/templates/second/components/ui/ProductCard";
 
 interface BestSellingProps {
   data?: BestSellingData;
-  /** Cap the rail independently of how many products the API returns. */
   limit?: number;
   className?: string;
 }

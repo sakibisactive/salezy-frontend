@@ -23,7 +23,6 @@ export interface ContactLocationItem {
   addressLines: string[];
   phone: string;
   email: string;
-  /** Explicit link; derived from `coordinates`/address when omitted. */
   mapUrl?: string;
   coordinates?: GeoPoint;
 }
@@ -31,9 +30,7 @@ export interface ContactLocationItem {
 export interface ContactMapData {
   title: string;
   address: string;
-  /** Explicit embed URL wins; otherwise one is built from the pin below. */
   embedUrl?: string;
-  /** The map pin. Move these and the embedded map follows. */
   coordinates?: GeoPoint;
   zoom?: number;
 }

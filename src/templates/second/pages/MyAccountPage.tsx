@@ -21,10 +21,8 @@ export default async function MyAccountPage() {
 
   return (
     <div className="flex w-full min-h-screen flex-col bg-surface overflow-x-hidden">
-      {/* 1. Sub Navbar Breadcrumbs */}
       <AccountBreadcrumbs currentPage={data.breadcrumbCurrent} />
 
-      {/* 2. Main Dashboard (Sidebar + Profile / Orders / Addresses / Settings Tabs) */}
       <Suspense
         fallback={
           <div className="w-full min-h-[400px] flex items-center justify-center">
@@ -35,13 +33,10 @@ export default async function MyAccountPage() {
         <AccountDashboard initialData={data} />
       </Suspense>
 
-      {/* 3. Wishlist Showcase Section (Section in Figma design) */}
       <AccountWishlistSection products={data.wishlist} />
 
-      {/* 4. Customer Reviews Slider */}
       <Reviews />
 
-      {/* 5. Footer */}
       <Footer />
     </div>
   );

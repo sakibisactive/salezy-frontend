@@ -1,13 +1,12 @@
 "use client";
 
-import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { routes } from "@/config/routes";
 import { SearchIcon } from "./icons";
+import { useSearchStore } from "@/store/useSearchStore";
 
 interface SearchBarProps {
   placeholder?: string;
-  /** Where a submitted query navigates to. Defaults to the catalog search route. */
   onSearchHref?: (query: string) => string;
   className?: string;
 }
@@ -17,13 +16,16 @@ export default function SearchBar({
   onSearchHref = routes.search,
   className = "",
 }: SearchBarProps) {
-  const [query, setQuery] = useState("");
+  const query = useSearchStore((state) => state.query);
+  const setQuery = useSearchStore((state) => state.setQuery);
+  const addRecentSearch = useSearchStore((state) => state.addRecentSearch);
   const router = useRouter();
 
   const handleSearch = (event: React.FormEvent) => {
     event.preventDefault();
     const trimmed = query.trim();
     if (!trimmed) return;
+    addRecentSearch(trimmed);
     router.push(onSearchHref(trimmed));
   };
 

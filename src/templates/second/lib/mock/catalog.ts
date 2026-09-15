@@ -1,15 +1,5 @@
 import type { Product } from "@/templates/second/types/product";
 
-/**
- * Canonical mock product catalog — the single source of truth for every
- * product surface in the app (listing, search, best-selling, new arrivals,
- * related products, cart suggestions and the wishlist).
- *
- * Records are shaped like rows of a real `products` table: structured columns
- * rather than pre-flattened facet tags. `lib/catalog.ts` derives the facets, so
- * pointing the API layer at a live database requires no changes here or in any
- * component.
- */
 export const CATALOG_PRODUCTS: Product[] = [
   {
     "id": "jbl-go-4-black",

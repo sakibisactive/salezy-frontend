@@ -6,11 +6,6 @@ import type {
   CheckoutAddressFormData,
 } from "@/templates/second/types/checkout";
 
-/**
- * Fetches checkout page metadata, steps configuration, and defaults.
- * Attempts real backend fetch if NEXT_PUBLIC_API_BASE_URL is active,
- * otherwise falls back seamlessly to mock schema.
- */
 export async function getCheckoutPageData(): Promise<CheckoutPageData> {
   const res = await apiClient<CheckoutPageData>("/checkout/config", {
     next: { revalidate: 60 },
@@ -23,9 +18,6 @@ export async function getCheckoutPageData(): Promise<CheckoutPageData> {
   return { ...initialCheckoutPageData };
 }
 
-/**
- * Fetches dynamic district / administrative division list.
- */
 export async function getDistricts(): Promise<DistrictOption[]> {
   const res = await apiClient<DistrictOption[]>("/locations/districts", {
     next: { revalidate: 3600 },
@@ -38,16 +30,12 @@ export async function getDistricts(): Promise<DistrictOption[]> {
   return [...mockDistricts];
 }
 
-/**
- * Fetches thanas/upazilas for a selected district.
- */
 export async function getUpazilasByDistrict(districtName: string): Promise<string[]> {
   const res = await apiClient<string[]>(`/locations/upazilas?district=${encodeURIComponent(districtName)}`, {
     next: { revalidate: 3600 },
   });
 
   if (res.ok && res.data) {
-    // Accept either a bare array or an `{ upazilas: [...] }` envelope.
     if (Array.isArray(res.data)) return res.data;
     const envelope = res.data as { upazilas?: string[] } | null;
     return envelope?.upazilas ?? [];
@@ -59,9 +47,6 @@ export async function getUpazilasByDistrict(districtName: string): Promise<strin
   return found?.thanas || [];
 }
 
-/**
- * Calculates dynamic shipment cost based on destination district.
- */
 export async function calculateShippingFee(
   districtName: string
 ): Promise<{ shippingFee: number; estimatedDays: string }> {
@@ -76,7 +61,6 @@ export async function calculateShippingFee(
     return res.data;
   }
 
-  // Inside Dhaka is $22.50 / 1-2 days; Outside Dhaka is $29.00 / 2-4 days
   const isInsideDhaka = districtName.toLowerCase().includes("dhaka");
   return {
     shippingFee: isInsideDhaka ? 22.5 : 29.0,
@@ -84,9 +68,6 @@ export async function calculateShippingFee(
   };
 }
 
-/**
- * Submits shipping and customer contact details to backend order service.
- */
 export async function submitCheckoutAddress(
   formData: CheckoutAddressFormData
 ): Promise<{ success: boolean; orderId?: string; checkoutToken?: string; message?: string }> {
@@ -108,7 +89,6 @@ export async function submitCheckoutAddress(
     };
   }
 
-  // Local success simulation
   return {
     success: true,
     orderId: `SLZ-${Date.now().toString().slice(-6)}`,

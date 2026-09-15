@@ -7,15 +7,6 @@ import type {
   ProductBadge,
 } from "@/templates/second/types/product";
 
-/**
- * Catalog normalisation.
- *
- * A backend `products` row and a mock record rarely agree on completeness, so
- * every product entering the UI passes through `normalizeProduct`. Explicit
- * fields always win; anything missing is derived from what is present. This is
- * what lets a partial API payload render correctly without UI changes.
- */
-
 const KNOWN_BRANDS = [
   "Apple", "Samsung", "Sony", "Xiaomi", "Poco", "OPPO", "Honor", "Motorola",
   "Nokia", "Realme", "Google", "OnePlus", "Asus", "Dell", "HP", "Lenovo",
@@ -24,7 +15,6 @@ const KNOWN_BRANDS = [
   "Garmin", "Fitbit", "Microsoft", "Nintendo", "Corsair", "SteelSeries", "Ugreen", "Jackery",
 ] as const;
 
-/** Longest-first so "OnePlus" is not shadowed by "One", etc. */
 const BRAND_MATCHERS = [...KNOWN_BRANDS].sort((a, b) => b.length - a.length);
 
 export function deriveBrand(name: string): string {
@@ -32,11 +22,9 @@ export function deriveBrand(name: string): string {
   for (const brand of BRAND_MATCHERS) {
     if (haystack.includes(brand.toLowerCase())) return brand;
   }
-  // Fall back to the leading word so every product still has a facet value.
   return name.trim().split(/\s+/)[0] || "Other";
 }
 
-/** Facet id form: "TP-Link" -> "tp-link", "6.0-6.4" -> "6.0-6.4". Matches `FilterOption.id`. */
 export function toFacetId(value: string): string {
   return value
     .toLowerCase()
@@ -59,7 +47,6 @@ export function deriveProductAttributes(
   const isStorage = /(ssd|flash drive|storage|sd card|portable ssd|nvme)/i.test(name);
   const isPowerBank = /(power bank|powercore|solarsaga|portable power)/i.test(name);
 
-  // 1. MEMORY
   if (isStorage) {
     if (lower.includes("2tb")) attrs.memory = "2tb";
     else if (lower.includes("1tb")) attrs.memory = "1tb";
@@ -102,7 +89,6 @@ export function deriveProductAttributes(
     else attrs.memory = "32gb";
   }
 
-  // 2. CHIPSET
   if (category === "phones") {
     if (lowerBrand.includes("apple") || lower.includes("iphone")) {
       attrs.chipset = "bionic";
@@ -145,7 +131,6 @@ export function deriveProductAttributes(
     }
   }
 
-  // 3. SCREEN DIAGONAL
   if (category === "phones") {
     if (/(ultra|pro max|plus|fold)/i.test(name)) {
       attrs.screenDiagonal = "6.5-6.9";
@@ -162,7 +147,6 @@ export function deriveProductAttributes(
     }
   }
 
-  // 4. SCREEN TYPE
   if (category === "phones") {
     if (lower.includes("retina") || lowerBrand.includes("apple") || lower.includes("iphone")) attrs.screenType = "retina";
     else if (/(samsung|galaxy|ultra|pro|amoled)/i.test(name)) attrs.screenType = "amoled";
@@ -180,7 +164,6 @@ export function deriveProductAttributes(
     attrs.screenType = "lcd";
   }
 
-  // 5. BATTERY CAPACITY
   if (category === "phones") {
     attrs.batteryCapacity = /(ultra|pro max|plus|5g|fold)/i.test(name) ? "5000-plus" : "4000-5000";
   } else if (category === "computers" && attrs.screenDiagonal) {
@@ -191,7 +174,6 @@ export function deriveProductAttributes(
     attrs.batteryCapacity = "5000-plus";
   }
 
-  // 6. PROTECTION CLASS
   if (category === "phones") {
     attrs.protectionClass = /(pro|ultra|max|s24|s25|iphone)/i.test(name) ? "ip68" : "ip67";
   } else if (category === "smart-watches") {
@@ -205,11 +187,6 @@ export function deriveProductAttributes(
   return attrs;
 }
 
-/**
- * Collapse a product's structured fields into the flat facet ids the filter
- * engine matches against. Deriving these keeps tag lists from drifting out of
- * sync with the attributes they are supposed to describe.
- */
 export function deriveTagIds(product: {
   brand: string;
   category: string;
@@ -228,10 +205,6 @@ export function deriveTagIds(product: {
   return [...tags];
 }
 
-/**
- * Fill in every derived field a product may be missing.
- * Safe to run on backend payloads and mock records alike.
- */
 export function normalizeProduct(raw: Product): CatalogProduct {
   const slug = raw.slug ?? raw.id;
   const brand = raw.brand ?? deriveBrand(raw.name);
@@ -240,7 +213,6 @@ export function normalizeProduct(raw: Product): CatalogProduct {
   const attributes = deriveProductAttributes(raw.name, category, brand, raw.attributes);
 
   const badges: ProductBadge[] = raw.badges ? [...raw.badges] : [];
-  // Preserve merchandising flags that older records expressed as loose tags.
   for (const legacy of raw.tagIds ?? []) {
     if (
       (legacy === "best-selling" || legacy === "new-arrival" || legacy === "featured" || legacy === "deal") &&
@@ -251,7 +223,6 @@ export function normalizeProduct(raw: Product): CatalogProduct {
   }
 
   const derived = deriveTagIds({ brand, category, availability, badges, attributes });
-  // Keep any hand-authored tags that carry information the fields do not.
   const tagIds = [...new Set([...derived, ...(raw.tagIds ?? [])])];
 
   return {
@@ -271,10 +242,6 @@ export function normalizeCatalog(products: Product[]): CatalogProduct[] {
   return products.map(normalizeProduct);
 }
 
-/**
- * Count how many products match each option of a facet, so filter sidebars can
- * show real counts instead of a placeholder.
- */
 export function countFacet(products: CatalogProduct[], optionIds: string[]): Record<string, number> {
   const counts: Record<string, number> = {};
   for (const id of optionIds) counts[id] = 0;

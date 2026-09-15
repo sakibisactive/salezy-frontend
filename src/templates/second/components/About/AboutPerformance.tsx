@@ -17,9 +17,7 @@ export default function AboutPerformance({
       className={`w-full bg-surface px-4 py-12 sm:px-8 md:px-12 lg:px-16 xl:px-[120px] sm:py-16 ${className}`}
     >
       <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-12 sm:gap-16">
-        {/* Top 2-Column Showcase */}
         <div className="flex w-full flex-col lg:flex-row items-center gap-10 lg:gap-12 xl:gap-16">
-          {/* Left Dual Images Collage with Orange Borders & Staggered Heights */}
           <div className="relative flex w-full flex-1 items-center justify-center gap-4 sm:gap-6 min-h-[360px] sm:min-h-[480px] lg:min-h-[610px]">
             {data.images && data.images[0] && (
               <div className="relative h-[280px] sm:h-[380px] lg:h-[433px] w-1/2 overflow-hidden rounded-2xl border-2 border-brand shadow-sm">
@@ -45,7 +43,6 @@ export default function AboutPerformance({
             )}
           </div>
 
-          {/* Right Narrative & Strategy */}
           <div className="flex w-full lg:w-[460px] xl:w-[485px] flex-col items-start gap-4">
             <span className="text-sm sm:text-base font-bold uppercase tracking-wider text-brand">
               {data.badge}
@@ -65,7 +62,6 @@ export default function AboutPerformance({
           </div>
         </div>
 
-        {/* Bottom 3-Pillar Row */}
         {data.pillars && data.pillars.length > 0 && (
           <div className="grid w-full grid-cols-1 md:grid-cols-3 gap-8 pt-4">
             {data.pillars.map((pillar) => (

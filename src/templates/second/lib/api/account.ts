@@ -7,9 +7,6 @@ import type {
   UserAddress,
 } from "@/templates/second/types/account";
 
-/**
- * Fetches the current user's complete account dashboard data.
- */
 export async function getAccountPageData(): Promise<AccountPageData> {
   const res = await apiClient<AccountPageData>("/account/me", {
     next: { revalidate: 0 },
@@ -22,9 +19,6 @@ export async function getAccountPageData(): Promise<AccountPageData> {
   return { ...mockAccountData };
 }
 
-/**
- * Updates the user's profile details.
- */
 export async function updateUserProfile(
   updatedProfile: Partial<UserProfile>
 ): Promise<{ success: boolean; profile: UserProfile; message?: string }> {
@@ -53,9 +47,6 @@ export async function updateUserProfile(
   };
 }
 
-/**
- * Adds or updates a saved user address.
- */
 export async function saveUserAddress(
   address: Partial<UserAddress>
 ): Promise<{ success: boolean; address: UserAddress; message?: string }> {
@@ -109,9 +100,6 @@ export async function saveUserAddress(
   };
 }
 
-/**
- * Cancels an active order.
- */
 export async function cancelOrder(
   orderId: string
 ): Promise<{ success: boolean; message?: string }> {
@@ -135,9 +123,6 @@ export async function cancelOrder(
   };
 }
 
-/**
- * Fetches the user's full order history.
- */
 export async function getUserOrders(): Promise<UserOrder[]> {
   const res = await apiClient<UserOrder[]>("/account/orders", {
     next: { revalidate: 0 },
@@ -150,9 +135,6 @@ export async function getUserOrders(): Promise<UserOrder[]> {
   return [...mockAccountData.orders];
 }
 
-/**
- * Fetches the user's saved addresses.
- */
 export async function getUserAddresses(): Promise<UserAddress[]> {
   const res = await apiClient<UserAddress[]>("/account/addresses", {
     next: { revalidate: 0 },
@@ -165,12 +147,6 @@ export async function getUserAddresses(): Promise<UserAddress[]> {
   return [...mockAccountData.addresses];
 }
 
-/**
- * Uploads a new profile photo.
- *
- * Posts multipart to the backend when one is configured; otherwise returns a
- * local object URL so the new photo is visible immediately in mock mode.
- */
 export async function updateUserAvatar(
   file: File
 ): Promise<{ success: boolean; avatarUrl?: string; message?: string }> {

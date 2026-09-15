@@ -3,20 +3,21 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Product } from "@/templates/second/types/product";
-import { useWishlistStore } from "@/templates/second/store/useWishlistStore";
+import { useWishlistStore } from "@/store/useWishlistStore";
+import { useUiStore } from "@/store/useUiStore";
 import { QuickViewIcon, WishlistIcon } from "@/templates/second/components/ui/productIcons";
 import StarRating from "@/templates/second/components/ui/StarRating";
 import PriceDisplay from "@/templates/second/components/ui/PriceDisplay";
 
 interface ProductCardProps {
   product: Product;
-  /** Opt the image out of lazy loading — set on the first visible row only. */
   eager?: boolean;
 }
 
 export default function ProductCard({ product, eager = false }: ProductCardProps) {
   const isWishlisted = useWishlistStore((state) => state.ids.includes(product.id));
   const toggleWishlist = useWishlistStore((state) => state.toggle);
+  const openQuickView = useUiStore((state) => state.openQuickView);
 
   return (
     <div className="group flex w-full max-w-[282px] flex-col items-center gap-[15px] rounded-xl border-[0.5px] border-brand/40 bg-surface p-4 shadow-[0_4px_12px_rgba(0,0,0,0.05),0_1px_3px_rgba(0,0,0,0.07)] transition-shadow hover:shadow-md">
@@ -33,10 +34,10 @@ export default function ProductCard({ product, eager = false }: ProductCardProps
         <div className="absolute top-[11px] right-[10px] z-10 flex flex-col gap-[7px]">
           <button
             type="button"
-            onClick={() => toggleWishlist(product.id)}
+            onClick={() => toggleWishlist(product)}
             aria-pressed={isWishlisted}
             aria-label={`Add ${product.name} to wishlist`}
-            className="flex h-8 w-8 items-center justify-center rounded-full bg-surface shadow-sm transition-transform active:scale-90 hover:shadow"
+            className="flex h-8 w-8 items-center justify-center rounded-full bg-surface shadow-sm transition-transform active:scale-90 hover:shadow cursor-pointer"
           >
             <WishlistIcon
               filled={isWishlisted}
@@ -44,13 +45,14 @@ export default function ProductCard({ product, eager = false }: ProductCardProps
             />
           </button>
 
-          <Link
-            href={product.href}
+          <button
+            type="button"
+            onClick={() => openQuickView(product)}
             aria-label={`Quick view ${product.name}`}
-            className="flex h-8 w-8 items-center justify-center rounded-full bg-surface shadow-sm transition-transform active:scale-90"
+            className="flex h-8 w-8 items-center justify-center rounded-full bg-surface shadow-sm transition-transform active:scale-90 hover:shadow cursor-pointer"
           >
             <QuickViewIcon className="h-[18px] w-[18px] text-ink" />
-          </Link>
+          </button>
         </div>
       </div>
 

@@ -3,7 +3,6 @@ import type { Product } from "@/templates/second/types/product";
 import { ALL_PRODUCTS } from "@/templates/second/lib/mock/categoryListing";
 import { routes } from "@/config/routes";
 
-/** Top sellers, ranked from the catalog rather than a second hand-kept list. */
 export const BEST_SELLING_PRODUCTS: Product[] = ALL_PRODUCTS.filter(
   (product) => product.badges.includes("best-selling")
 )

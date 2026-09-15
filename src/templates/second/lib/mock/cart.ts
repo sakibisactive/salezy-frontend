@@ -3,18 +3,12 @@ import type { Product } from "@/templates/second/types/product";
 import { ALL_PRODUCTS } from "@/templates/second/lib/mock/categoryListing";
 import { routes } from "@/config/routes";
 
-/**
- * Cart fixtures, built from the real catalog so every line item links to a
- * working product page and its pricing matches the catalogue listing.
- */
-
 const COLORS = [
   { name: "Deep Purple", hex: "#594F63" },
   { name: "Graphite", hex: "#2E2C2F" },
   { name: "Silver", hex: "#D9D9D9" },
 ] as const;
 
-/** Deterministic picks so the seeded cart is identical on every build. */
 const seeded = (offset: number, count: number): Product[] =>
   Array.from({ length: count }, (_, i) => ALL_PRODUCTS[(offset + i * 11) % ALL_PRODUCTS.length]);
 
@@ -72,7 +66,6 @@ export const initialCartPageData: CartPageData = {
   initialItems: initialCartItems,
   steps: checkoutSteps,
   relatedProducts: relatedCartProducts,
-  // Pricing rules the backend owns; the cart store reads them from here.
   estimatedTaxRate: 0.0825,
   estimatedShippingFee: 29.0,
   freeShippingThreshold: 500.0,

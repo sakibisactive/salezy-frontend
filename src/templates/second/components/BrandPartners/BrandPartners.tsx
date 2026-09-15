@@ -37,7 +37,6 @@ export default async function BrandPartners({ data, className = "" }: BrandPartn
 
         <PartnerCarousel partners={partners} />
 
-        {/* Renders only when the backend supplies both a label and a target. */}
         {ctaLabel && ctaHref && (
           <Link
             href={ctaHref}

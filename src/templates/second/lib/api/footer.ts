@@ -8,7 +8,6 @@ export async function getFooterData(): Promise<FooterData> {
   });
 }
 
-/** Newsletter signup. Simulated while running on mock data. */
 export async function subscribeToNewsletter(
   email: string
 ): Promise<{ success: boolean; message?: string }> {

@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { UserAddress } from "@/templates/second/types/account";
 import Badge from "@/templates/second/components/ui/Badge";
+import { useAccountStore } from "@/store/useAccountStore";
 
 interface AccountAddressesTabProps {
   initialAddresses: UserAddress[];
@@ -11,7 +12,21 @@ interface AccountAddressesTabProps {
 export default function AccountAddressesTab({
   initialAddresses,
 }: AccountAddressesTabProps) {
-  const [addresses, setAddresses] = useState<UserAddress[]>(initialAddresses);
+  const storeAddresses = useAccountStore((state) => state.addresses);
+  const initAccount = useAccountStore((state) => state.initAccount);
+  const addAddress = useAccountStore((state) => state.addAddress);
+  const deleteAddress = useAccountStore((state) => state.deleteAddress);
+  const setDefaultShipping = useAccountStore((state) => state.setDefaultShipping);
+  const setDefaultBilling = useAccountStore((state) => state.setDefaultBilling);
+
+  useEffect(() => {
+    if (storeAddresses.length === 0 && initialAddresses.length > 0) {
+      initAccount({ addresses: initialAddresses });
+    }
+  }, [storeAddresses.length, initialAddresses, initAccount]);
+
+  const addresses = storeAddresses.length > 0 ? storeAddresses : initialAddresses;
+
   const [isAddingNew, setIsAddingNew] = useState(false);
   const [newAddr, setNewAddr] = useState<Partial<UserAddress>>({
     type: "Home",
@@ -30,8 +45,7 @@ export default function AccountAddressesTab({
     e.preventDefault();
     if (!newAddr.recipientName || !newAddr.streetAddress || !newAddr.city) return;
 
-    const created: UserAddress = {
-      id: `addr-${Date.now()}`,
+    addAddress({
       type: newAddr.type || "Home",
       recipientName: newAddr.recipientName || "",
       phone: newAddr.phone || "",
@@ -42,9 +56,8 @@ export default function AccountAddressesTab({
       country: newAddr.country || "United States",
       isDefaultShipping: Boolean(newAddr.isDefaultShipping),
       isDefaultBilling: Boolean(newAddr.isDefaultBilling),
-    };
+    });
 
-    setAddresses([...addresses, created]);
     setIsAddingNew(false);
     setNewAddr({
       type: "Home",
@@ -61,19 +74,15 @@ export default function AccountAddressesTab({
   };
 
   const handleSetDefault = (id: string, kind: "shipping" | "billing") => {
-    setAddresses(
-      addresses.map((a) => {
-        if (kind === "shipping") {
-          return { ...a, isDefaultShipping: a.id === id };
-        } else {
-          return { ...a, isDefaultBilling: a.id === id };
-        }
-      })
-    );
+    if (kind === "shipping") {
+      setDefaultShipping(id);
+    } else {
+      setDefaultBilling(id);
+    }
   };
 
   const handleDelete = (id: string) => {
-    setAddresses(addresses.filter((a) => a.id !== id));
+    deleteAddress(id);
   };
 
   return (
@@ -99,7 +108,6 @@ export default function AccountAddressesTab({
         </button>
       </div>
 
-      {/* Add New Address Form Form */}
       {isAddingNew && (
         <form
           onSubmit={handleAddAddress}
@@ -111,74 +119,137 @@ export default function AccountAddressesTab({
               <label className="text-xs font-semibold text-muted">Address Type</label>
               <select
                 value={newAddr.type}
-                onChange={(e) => setNewAddr({ ...newAddr, type: e.target.value as UserAddress["type"] })}
-                className="rounded-lg border border-border/70 bg-surface px-3 py-2 text-sm text-ink outline-none"
+                onChange={(e) =>
+                  setNewAddr({
+                    ...newAddr,
+                    type: e.target.value as "Home" | "Office" | "Other",
+                  })
+                }
+                className="h-10 rounded-lg border border-border bg-surface px-3 text-sm text-ink focus:border-brand focus:outline-none"
               >
                 <option value="Home">Home</option>
                 <option value="Office">Office</option>
                 <option value="Other">Other</option>
               </select>
             </div>
+
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-semibold text-muted">Recipient Name *</label>
+              <label className="text-xs font-semibold text-muted">Recipient Full Name</label>
               <input
                 type="text"
                 required
                 value={newAddr.recipientName}
                 onChange={(e) => setNewAddr({ ...newAddr, recipientName: e.target.value })}
-                className="rounded-lg border border-border/70 bg-surface px-3 py-2 text-sm text-ink outline-none"
+                placeholder="e.g. Aisha Rahman"
+                className="h-10 rounded-lg border border-border bg-surface px-3 text-sm text-ink focus:border-brand focus:outline-none"
               />
             </div>
+
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-semibold text-muted">Phone Number</label>
+              <label className="text-xs font-semibold text-muted">Contact Phone</label>
               <input
                 type="tel"
                 value={newAddr.phone}
                 onChange={(e) => setNewAddr({ ...newAddr, phone: e.target.value })}
-                className="rounded-lg border border-border/70 bg-surface px-3 py-2 text-sm text-ink outline-none"
+                placeholder="+1 (555) 019-2834"
+                className="h-10 rounded-lg border border-border bg-surface px-3 text-sm text-ink focus:border-brand focus:outline-none"
               />
             </div>
+
+            <div className="flex flex-col gap-1.5">
+              <label className="text-xs font-semibold text-muted">Country</label>
+              <input
+                type="text"
+                value={newAddr.country}
+                onChange={(e) => setNewAddr({ ...newAddr, country: e.target.value })}
+                className="h-10 rounded-lg border border-border bg-surface px-3 text-sm text-ink focus:border-brand focus:outline-none"
+              />
+            </div>
+
             <div className="flex flex-col gap-1.5 sm:col-span-2">
-              <label className="text-xs font-semibold text-muted">Street Address *</label>
+              <label className="text-xs font-semibold text-muted">Street Address</label>
               <input
                 type="text"
                 required
                 value={newAddr.streetAddress}
                 onChange={(e) => setNewAddr({ ...newAddr, streetAddress: e.target.value })}
-                className="rounded-lg border border-border/70 bg-surface px-3 py-2 text-sm text-ink outline-none"
+                placeholder="Apartment, suite, unit, building, floor, street"
+                className="h-10 rounded-lg border border-border bg-surface px-3 text-sm text-ink focus:border-brand focus:outline-none"
               />
             </div>
+
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-semibold text-muted">City *</label>
+              <label className="text-xs font-semibold text-muted">City</label>
               <input
                 type="text"
                 required
                 value={newAddr.city}
                 onChange={(e) => setNewAddr({ ...newAddr, city: e.target.value })}
-                className="rounded-lg border border-border/70 bg-surface px-3 py-2 text-sm text-ink outline-none"
+                placeholder="City"
+                className="h-10 rounded-lg border border-border bg-surface px-3 text-sm text-ink focus:border-brand focus:outline-none"
               />
             </div>
-            <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-semibold text-muted">State / Province</label>
-              <input
-                type="text"
-                value={newAddr.state}
-                onChange={(e) => setNewAddr({ ...newAddr, state: e.target.value })}
-                className="rounded-lg border border-border/70 bg-surface px-3 py-2 text-sm text-ink outline-none"
-              />
+
+            <div className="grid grid-cols-2 gap-2">
+              <div className="flex flex-col gap-1.5">
+                <label className="text-xs font-semibold text-muted">State</label>
+                <input
+                  type="text"
+                  value={newAddr.state}
+                  onChange={(e) => setNewAddr({ ...newAddr, state: e.target.value })}
+                  placeholder="State"
+                  className="h-10 rounded-lg border border-border bg-surface px-3 text-sm text-ink focus:border-brand focus:outline-none"
+                />
+              </div>
+              <div className="flex flex-col gap-1.5">
+                <label className="text-xs font-semibold text-muted">ZIP Code</label>
+                <input
+                  type="text"
+                  value={newAddr.zipCode}
+                  onChange={(e) => setNewAddr({ ...newAddr, zipCode: e.target.value })}
+                  placeholder="ZIP"
+                  className="h-10 rounded-lg border border-border bg-surface px-3 text-sm text-ink focus:border-brand focus:outline-none"
+                />
+              </div>
             </div>
           </div>
-          <div className="flex items-center justify-end gap-3 pt-2">
+
+          <div className="flex flex-wrap gap-4 pt-2">
+            <label className="flex items-center gap-2 cursor-pointer text-xs font-medium text-ink">
+              <input
+                type="checkbox"
+                checked={newAddr.isDefaultShipping}
+                onChange={(e) =>
+                  setNewAddr({ ...newAddr, isDefaultShipping: e.target.checked })
+                }
+                className="h-4 w-4 rounded text-brand focus:ring-brand"
+              />
+              Set as default shipping address
+            </label>
+            <label className="flex items-center gap-2 cursor-pointer text-xs font-medium text-ink">
+              <input
+                type="checkbox"
+                checked={newAddr.isDefaultBilling}
+                onChange={(e) =>
+                  setNewAddr({ ...newAddr, isDefaultBilling: e.target.checked })
+                }
+                className="h-4 w-4 rounded text-brand focus:ring-brand"
+              />
+              Set as default billing address
+            </label>
+          </div>
+
+          <div className="flex justify-end gap-3 pt-2">
             <button
               type="button"
               onClick={() => setIsAddingNew(false)}
-              className="px-4 py-2 rounded-lg border border-border text-sm font-semibold text-muted hover:bg-surface"
+              className="px-4 py-2 rounded-lg border border-border text-sm font-semibold text-muted hover:text-ink cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="px-5 py-2 rounded-lg bg-brand text-white text-sm font-semibold hover:bg-brand-strong"
+              className="px-5 py-2 rounded-lg bg-brand text-white text-sm font-semibold hover:bg-brand-strong cursor-pointer"
             >
               Save Address
             </button>
@@ -186,7 +257,6 @@ export default function AccountAddressesTab({
         </form>
       )}
 
-      {/* Addresses Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {addresses.map((address) => (
           <div

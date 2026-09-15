@@ -30,8 +30,6 @@ export default function CategoriesSidebar({
   className = "",
   itemClassName = "",
 }: CategoriesSidebarProps) {
-  // Presentation only — the caller supplies categories from the API bridge, so
-  // this component never reaches into mock data.
   if (categories.length === 0) return null;
   const items = categories;
 

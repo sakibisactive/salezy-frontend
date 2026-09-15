@@ -1,9 +1,7 @@
 import React, { useId } from "react";
 
 export interface StarRatingProps {
-  /** Any value, including fractions — 4.3 renders a 30%-filled fifth star. */
   rating: number;
-  /** Number of stars to draw. Change it and the whole scale follows. */
   maxRating?: number;
   size?: "xs" | "sm" | "md" | "lg";
   reviewCount?: number;
@@ -24,13 +22,6 @@ const SIZE_MAP = {
 const STAR_PATH =
   "M10 1L12.7 6.8L19 7.6L14.4 12L15.6 18.2L10 15.1L4.4 18.2L5.6 12L1 7.6L7.3 6.8L10 1Z";
 
-/**
- * Rating stars.
- *
- * Every star is driven by `rating` and `maxRating` — nothing is hardcoded, so
- * a 4.3 from the backend shows a genuinely 30%-filled star rather than being
- * rounded away, and a scale other than 5 works without changes.
- */
 export default function StarRating({
   rating,
   maxRating = 5,
@@ -42,8 +33,6 @@ export default function StarRating({
   fillColor = "var(--color-brand-light)",
   emptyColor = "var(--color-line-pale)",
 }: StarRatingProps) {
-  // `useId` keeps each instance's gradients unique; a shared id would make
-  // every rating on the page adopt the first one's fill.
   const uid = useId().replace(/:/g, "_");
 
   const safeMax = Math.max(1, Math.round(maxRating));
@@ -58,8 +47,6 @@ export default function StarRating({
         aria-label={`Rated ${value} out of ${safeMax}`}
       >
         {Array.from({ length: safeMax }).map((_, index) => {
-          // Portion of this star that should be filled, 0–1. Rounded to whole
-          // percent so the gradient stop is not a long float in the markup.
           const portion = Math.round(Math.max(0, Math.min(1, value - index)) * 100) / 100;
           const gradientId = `star-${uid}-${index}`;
 

@@ -23,12 +23,10 @@ export default function ContactLocations({
             key={loc.id}
             className="flex flex-col items-start gap-4 p-2 transition-transform duration-200 hover:-translate-y-1"
           >
-            {/* Branch Title in Orange */}
             <h2 className="text-2xl sm:text-[26px] font-bold text-brand tracking-tight">
               {loc.name}
             </h2>
 
-            {/* Address & Contact Information */}
             <div className="flex flex-col gap-1.5 text-sm sm:text-base text-ink-deep-slate leading-relaxed">
               {loc.addressLines.map((line, idx) => (
                 <span key={idx}>{line}</span>
@@ -41,7 +39,6 @@ export default function ContactLocations({
               </span>
             </div>
 
-            {/* View Map Button (138x47px in Figma) */}
             <Link
               href={mapLinkUrl({
                 mapUrl: loc.mapUrl,

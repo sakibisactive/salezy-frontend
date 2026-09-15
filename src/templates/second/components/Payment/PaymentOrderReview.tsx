@@ -11,7 +11,6 @@ import { routes } from "@/config/routes";
 
 interface PaymentOrderReviewProps {
   returnHref?: string;
-  /** Shown when the shopper has no saved address yet. */
   fallbackAddress?: string;
   className?: string;
 }
@@ -28,8 +27,6 @@ export default function PaymentOrderReview({
 
   const checkoutFormData = useCheckoutStore((state) => state.formData);
 
-  // Always reflect the real cart. Showing a sample order total on an empty
-  // cart would misrepresent what the shopper is about to pay for.
   const items = cartItems.map((item) => ({
     id: item.id,
     name: item.name,
@@ -51,13 +48,11 @@ export default function PaymentOrderReview({
 
   return (
     <div className={`flex flex-col gap-6 w-full ${className}`}>
-      {/* Review Card */}
       <div className="flex flex-col gap-6 rounded-xl border border-border bg-white p-6 sm:p-8 shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
         <h2 className="text-xl sm:text-2xl font-bold text-ink">
           Order Summary
         </h2>
 
-        {/* Compact Product Rows */}
         {items.length === 0 && (
           <EmptyState
             title="Your cart is empty"
@@ -93,7 +88,6 @@ export default function PaymentOrderReview({
           ))}
         </div>
 
-        {/* Shipping Address Review */}
         <div className="flex flex-col gap-1 border-t border-line-faint pt-4">
           <span className="text-xs sm:text-sm font-medium text-body">
             Address
@@ -103,7 +97,6 @@ export default function PaymentOrderReview({
           </p>
         </div>
 
-        {/* Shipment Method Review */}
         <div className="flex flex-col gap-1 border-t border-line-faint pt-4">
           <span className="text-xs sm:text-sm font-medium text-body">
             Shipment method
@@ -113,9 +106,7 @@ export default function PaymentOrderReview({
           </p>
         </div>
 
-        {/* Itemized Bill Breakdown */}
         <div className="flex flex-col gap-3 border-t border-line-faint pt-4 text-sm sm:text-base">
-          {/* Subtotal */}
           <div className="flex items-center justify-between text-subtle">
             <span>Subtotal</span>
             <span className="font-medium text-ink-deep-slate">
@@ -123,7 +114,6 @@ export default function PaymentOrderReview({
             </span>
           </div>
 
-          {/* Discount */}
           <div className="flex items-center justify-between text-subtle">
             <span>Discount</span>
             <span className="font-medium text-ink-deep-slate">
@@ -131,7 +121,6 @@ export default function PaymentOrderReview({
             </span>
           </div>
 
-          {/* Shipment cost */}
           <div className="flex items-center justify-between text-subtle">
             <span>Shipment cost</span>
             <span className={`font-medium ${shipping === 0 ? "text-green-600 font-semibold" : "text-ink-deep-slate"}`}>
@@ -141,7 +130,6 @@ export default function PaymentOrderReview({
             </span>
           </div>
 
-          {/* Divider Line */}
           <div className="border-t border-border pt-3 mt-1 flex items-center justify-between">
             <span className="text-base font-bold text-ink-graphite">Grand Total</span>
             <span className="text-lg font-bold text-ink-graphite">
@@ -151,7 +139,6 @@ export default function PaymentOrderReview({
         </div>
       </div>
 
-      {/* Return to Checkout Button */}
       <div>
         <Link
           href={returnHref}

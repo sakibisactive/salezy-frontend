@@ -23,7 +23,6 @@ export default function SuccessfulPaymentCard({
   orderStatusHref = "/my-account",
   className = "",
 }: SuccessfulPaymentCardProps) {
-  // Read dynamic store states
   const paymentOrderResult = usePaymentStore((state) => state.orderResult);
   const selectedPaymentMethod = usePaymentStore((state) => state.selectedMethod);
   const checkoutFormData = useCheckoutStore((state) => state.formData);
@@ -31,7 +30,6 @@ export default function SuccessfulPaymentCard({
   const getShipping = useCartStore((state) => state.getShipping);
   const getTotalDiscount = useCartStore((state) => state.getTotalDiscount);
 
-  // Dynamic values or fallback to Figma defaults
   const paymentType =
     selectedPaymentMethod === "credit_card"
       ? "Credit Card"
@@ -65,7 +63,6 @@ export default function SuccessfulPaymentCard({
       aria-label="Payment Receipt Modal"
       className={`relative w-full max-w-[442px] rounded-3xl border border-line-soft bg-white p-6 sm:p-8 shadow-2xl flex flex-col items-center gap-6 text-center animate-scale-up ${className}`}
     >
-      {/* Top Right Red Close Circle Button */}
       {onClose ? (
         <button
           type="button"
@@ -97,7 +94,6 @@ export default function SuccessfulPaymentCard({
         </Link>
       )}
 
-      {/* Center 120px Green Tick Circle Icon (Frame 26086748 in Figma) */}
       <div className="relative flex h-[120px] w-[120px] items-center justify-center rounded-full border border-[#7BF1A8] bg-white p-2 shadow-xs">
         <Image
           src="/second/icons/payment/tick-circle.svg"
@@ -108,45 +104,37 @@ export default function SuccessfulPaymentCard({
         />
       </div>
 
-      {/* Heading: Successful Payment */}
       <h2 className="text-2xl sm:text-[28px] font-bold text-[#038100] tracking-tight">
         Successful Payment
       </h2>
 
-      {/* Itemized Receipt Table (Frame 26086754 in Figma) */}
       <div className="flex w-full max-w-[394px] flex-col gap-3 text-left text-sm sm:text-base">
-        {/* Row 1: Payment type */}
         <div className="flex items-center justify-between">
           <span className="text-ink-ash">Payment type</span>
           <span className="font-medium text-ink-stone">{paymentType}</span>
         </div>
 
-        {/* Row 2: Phone number */}
         <div className="flex items-center justify-between">
           <span className="text-ink-ash">Phone number</span>
           <span className="font-medium text-ink-stone">{phoneNumber}</span>
         </div>
 
-        {/* Row 3: Email */}
         <div className="flex items-center justify-between gap-2 overflow-hidden">
           <span className="text-ink-ash shrink-0">Email</span>
           <span className="font-medium text-ink-stone truncate">{email}</span>
         </div>
 
-        {/* Row 4: Transaction id */}
         <div className="flex items-center justify-between">
           <span className="text-ink-ash">Transaction id</span>
           <span className="font-mono font-medium text-ink-stone">{transactionId}</span>
         </div>
 
-        {/* Row 5: Amount Paid */}
         <div className="flex items-center justify-between border-t border-line-soft pt-3 mt-1">
           <span className="text-ink-ash">Amount Paid</span>
           <span className="font-semibold text-ink-ash">{formattedAmount}</span>
         </div>
       </div>
 
-      {/* Order Status CTA Button (Button in Figma: 187x48, bg #FF6900) */}
       <Link
         href={orderStatusHref}
         className="flex h-12 w-full max-w-[187px] items-center justify-center gap-2 rounded-lg bg-brand px-5 text-sm sm:text-base font-semibold text-white shadow-sm transition-all hover:bg-brand-strong hover:shadow active:scale-95"

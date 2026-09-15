@@ -35,16 +35,13 @@ export default function ProductReviews({ summary, reviews }: ProductReviewsProps
     <div className="flex w-full flex-col gap-8 rounded-2xl border border-border/30 bg-surface p-6 sm:p-8 lg:p-10">
       <h3 className="text-xl font-bold text-ink sm:text-2xl">Reviews</h3>
 
-      {/* Top Rating Overview */}
       <div className="grid grid-cols-1 gap-6 rounded-2xl bg-surface-muted/30 p-6 md:grid-cols-[200px_1fr] md:gap-10">
-        {/* Left Score Box */}
         <div className="flex flex-col items-center justify-center gap-2 rounded-xl bg-brand-soft/40 p-6 text-center">
           <span className="text-4xl font-bold text-ink sm:text-5xl">{summary.averageRating}</span>
           <StarRating rating={summary.averageRating} size="md" />
           <span className="text-xs text-body">of {summary.totalReviews} reviews</span>
         </div>
 
-        {/* Right Rating Distribution Bars */}
         <div className="flex flex-col justify-center gap-3">
           {summary.distribution.map((dist) => (
             <div key={dist.label} className="flex items-center gap-3 text-xs sm:text-sm">
@@ -61,7 +58,6 @@ export default function ProductReviews({ summary, reviews }: ProductReviewsProps
         </div>
       </div>
 
-      {/* Leave Comment Field / Box */}
       <div className="flex flex-col gap-3">
         {!showCommentForm ? (
           <button
@@ -107,13 +103,11 @@ export default function ProductReviews({ summary, reviews }: ProductReviewsProps
         )}
       </div>
 
-      {/* Customer Reviews List */}
       <div className="flex flex-col divide-y divide-border/20">
         {displayedReviews.map((rev) => {
           return (
             <div key={rev.id} className="flex flex-col gap-3.5 py-6 first:pt-2">
               <div className="flex items-center justify-between">
-                {/* Author Info */}
                 <div className="flex items-center gap-3">
                   <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full border border-border/40 bg-surface-muted">
                     <Image
@@ -132,14 +126,11 @@ export default function ProductReviews({ summary, reviews }: ProductReviewsProps
                   </div>
                 </div>
 
-                {/* Star Rating */}
                 <StarRating rating={rev.rating} size="sm" />
               </div>
 
-              {/* Review Comment Text */}
               <p className="text-xs leading-relaxed text-body sm:text-sm">{rev.comment}</p>
 
-              {/* Review Photos Attachments */}
               {rev.images && rev.images.length > 0 && (
                 <div className="flex flex-wrap items-center gap-3 pt-1">
                   {rev.images.map((imgSrc, imgIndex) => (
@@ -166,7 +157,6 @@ export default function ProductReviews({ summary, reviews }: ProductReviewsProps
         })}
       </div>
 
-      {/* View More Button */}
       {reviews.length > visibleCount && (
         <div className="mt-2 flex justify-center">
           <button
@@ -179,7 +169,6 @@ export default function ProductReviews({ summary, reviews }: ProductReviewsProps
         </div>
       )}
 
-      {/* Lightbox Modal for review photo preview */}
       {previewImage && (
         <div
           role="dialog"

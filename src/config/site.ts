@@ -1,35 +1,22 @@
-/**
- * Global, env-driven site configuration.
- *
- * Every value here is overridable from the environment today and from the
- * backend `/site-config` endpoint tomorrow (see `lib/api/siteConfig.ts`).
- * No component should ever hardcode a brand name, currency, or locale.
- */
-
-export type TemplateId = "first" | "second";
+export type TemplateId = "first" | "second" | (string & {});
 
 export interface SiteConfig {
-  /** Which template the app renders. Drives every route, not just `/`. */
   template: TemplateId;
   name: string;
   tagline: string;
   description: string;
   url: string;
-  /** ISO-4217 code. Drives all money formatting. */
   currency: string;
-  /** BCP-47 tag. Drives money, date and number formatting. */
   locale: string;
   supportEmail: string;
   supportPhone: string;
-  /** Dynamic brand logo/icon URL (used for browser tab and brand headers). Defaults to white icon. */
   logoIcon: string;
-  /** Light/white variant of the logo icon. */
   logoIconLight: string;
 }
 
 function envTemplate(): TemplateId {
   const raw = (process.env.ACTIVE_TEMPLATE ?? process.env.NEXT_PUBLIC_ACTIVE_TEMPLATE ?? "").trim();
-  return raw === "first" ? "first" : "second";
+  return raw || "second";
 }
 
 export const siteConfig: SiteConfig = {
@@ -54,7 +41,6 @@ export const siteConfig: SiteConfig = {
     "/icons/logo-mark-white.svg",
 };
 
-/** Page-title helper so no page has to interpolate the brand name by hand. */
 export function pageTitle(title: string): string {
   return title ? `${title} | ${siteConfig.name}` : siteConfig.name;
 }

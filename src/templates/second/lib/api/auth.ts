@@ -11,15 +11,6 @@ import type {
   SignUpFormData,
 } from "@/templates/second/types/auth";
 
-/**
- * Authentication.
- *
- * Each call posts to the backend when one is configured. Without a backend the
- * mock branch validates against the local account directory, so the sign-in
- * flow behaves like the real thing — wrong passwords are rejected, and the
- * session that comes back identifies the account that actually signed in.
- */
-
 function mockToken(prefix: string): string {
   return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
 }
@@ -43,13 +34,6 @@ export async function loginWithCredentials(data: SignInFormData): Promise<AuthRe
   return res.data ?? { success: false, message: res.message ?? "Unable to sign in." };
 }
 
-/**
- * Google sign-in.
- *
- * Posts to `/auth/google`, which a real deployment backs with an OAuth
- * provider. With no backend configured this resolves to the demo account —
- * it cannot perform a genuine Google handshake from the browser alone.
- */
 export async function loginWithGoogle(): Promise<AuthResponse> {
   const res = await mutation<AuthResponse>("/auth/google", undefined, {
     simulate: {
@@ -87,7 +71,6 @@ export async function registerAccount(data: SignUpFormData): Promise<AuthRespons
   return res.data ?? { success: false, message: res.message ?? "Unable to create account." };
 }
 
-/** Starts a password reset. Simulated while running on mock data. */
 export async function requestPasswordReset(
   email: string
 ): Promise<{ success: boolean; message?: string }> {

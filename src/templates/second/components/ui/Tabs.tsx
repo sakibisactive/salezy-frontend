@@ -57,7 +57,6 @@ export default function Tabs({
     );
   }
 
-  // variant === "pill" (default, as in OurProducts)
   return (
     <div
       role="tablist"

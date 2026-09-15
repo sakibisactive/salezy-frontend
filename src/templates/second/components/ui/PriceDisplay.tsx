@@ -4,7 +4,6 @@ import { formatMoney, discountPercent } from "@/lib/format";
 export interface PriceDisplayProps {
   price: number;
   originalPrice?: number;
-  /** ISO-4217 override; defaults to the site currency. */
   currency?: string;
   discountPercentage?: number;
   showDiscountBadge?: boolean;
@@ -50,18 +49,15 @@ export default function PriceDisplay({
   const hasDiscount = originalPrice !== undefined && originalPrice > price;
   const calculatedDiscount = discountPercentage ?? discountPercent(price, originalPrice);
 
-  // Resolve color variants
   const getPriceColor = () => {
     if (variant === "danger") return "text-danger";
     if (variant === "brand") return "text-brand";
     if (variant === "ink") return "text-ink";
-    // default based on size:
     if (size === "sm") return "text-danger";
     if (size === "md") return "text-brand";
     return "text-ink";
   };
 
-  // Typography based on size preset
   const priceColor = getPriceColor();
 
   if (size === "xl") {
@@ -120,7 +116,6 @@ export default function PriceDisplay({
     );
   }
 
-  // size === "sm" (default, e.g. ProductCard)
   return (
     <div className={`flex items-center gap-[11px] ${className}`.trim()}>
       <span className={`text-sm leading-[21px] font-semibold ${priceColor}`}>

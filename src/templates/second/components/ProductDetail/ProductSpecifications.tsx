@@ -23,14 +23,12 @@ export default function ProductSpecifications({ specifications }: ProductSpecifi
       <div className="flex flex-col gap-6">
         {displayedGroups.map((group) => (
           <div key={group.id} className="flex flex-col overflow-hidden rounded-xl border border-border/20">
-            {/* Group Category Header Banner */}
             <div className="bg-brand-soft/70 px-4 py-2.5 sm:px-6">
               <h4 className="text-sm font-bold tracking-wide text-brand sm:text-base">
                 {group.category}
               </h4>
             </div>
 
-            {/* Spec Items Rows */}
             <div className="flex flex-col divide-y divide-border/20 bg-surface">
               {group.items.map((item) => (
                 <div

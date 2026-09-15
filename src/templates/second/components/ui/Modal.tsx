@@ -23,7 +23,6 @@ export default function Modal({
   maxWidth = "lg",
   className = "",
 }: ModalProps) {
-  // Close on Escape key
   useEffect(() => {
     if (!isOpen) return;
 
@@ -37,7 +36,6 @@ export default function Modal({
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isOpen, onClose]);
 
-  // Lock body scroll
   useEffect(() => {
     if (isOpen) {
       const originalOverflow = document.body.style.overflow;

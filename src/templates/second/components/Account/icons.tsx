@@ -1,4 +1,3 @@
-/** Account navigation icons, extracted so the sidebar's tab list stays plain data. */
 
 const base = "h-5 w-5";
 

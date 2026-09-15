@@ -30,7 +30,6 @@ export default function FailedPaymentCard({
       aria-label="Payment Failed Modal"
       className={`relative w-full max-w-[442px] rounded-3xl border border-line-soft bg-white p-7 sm:p-9 shadow-2xl flex flex-col items-center gap-6 text-center animate-scale-up ${className}`}
     >
-      {/* Top Right Red Close Circle Button */}
       {onClose ? (
         <button
           type="button"
@@ -62,7 +61,6 @@ export default function FailedPaymentCard({
         </Link>
       )}
 
-      {/* Center 120px Red Cross Circle Icon (Frame 26086748 in Figma) */}
       <div className="relative flex h-[120px] w-[120px] items-center justify-center rounded-full bg-white p-2">
         <Image
           src="/second/icons/payment/failed-circle.svg"
@@ -73,17 +71,14 @@ export default function FailedPaymentCard({
         />
       </div>
 
-      {/* Heading: Payment Failed */}
       <h2 className="text-2xl sm:text-[28px] font-bold text-[#C91433] tracking-tight">
         {title}
       </h2>
 
-      {/* Description / Reason text */}
       <p className="max-w-[394px] text-sm sm:text-base text-ink-stone leading-relaxed">
         {message}
       </p>
 
-      {/* Try Again CTA Button (187x48px, bg #FF6900 in Figma) */}
       <Link
         href={finalRetryHref}
         className="flex h-12 w-full max-w-[187px] items-center justify-center gap-2 rounded-lg bg-brand px-5 text-sm sm:text-base font-semibold text-white shadow-sm transition-all hover:bg-brand-strong hover:shadow active:scale-95"

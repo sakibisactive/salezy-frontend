@@ -20,10 +20,8 @@ export default async function PaymentFailedPage() {
 
   return (
     <div className="relative flex w-full min-h-screen flex-col bg-surface">
-      {/* 1. Step Progress (Payment Step) */}
       <StepProgress currentStepId="step-payment" steps={steps} />
 
-      {/* 2. Main Payment Page Layout in the background */}
       <main className="w-full bg-surface px-4 py-6 sm:px-8 md:px-12 lg:px-16 xl:px-[120px] sm:py-10">
         <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-6 sm:gap-8">
           <h1 className="text-xl sm:text-2xl lg:text-[24px] font-bold text-ink tracking-tight">
@@ -41,12 +39,10 @@ export default async function PaymentFailedPage() {
         </div>
       </main>
 
-      {/* 3. Full-Page Dark Overlay with Centered Failed Payment Card */}
       <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/60 backdrop-blur-[2px] p-4 animate-fade-in overflow-y-auto">
         <FailedPaymentCard initialData={pageData} homeHref="/" retryHref="/payment" />
       </div>
 
-      {/* 4. Footer in the background */}
       <Footer />
     </div>
   );

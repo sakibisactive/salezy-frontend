@@ -13,7 +13,6 @@ interface ContactMapProps {
 export default function ContactMap({ data, className = "" }: ContactMapProps) {
   const [isLoaded, setIsLoaded] = useState(false);
 
-  // The pin follows the location data rather than a hardcoded query string.
   const embedSrc = mapEmbedUrl({
     embedUrl: data.embedUrl,
     coordinates: data.coordinates,
@@ -27,7 +26,6 @@ export default function ContactMap({ data, className = "" }: ContactMapProps) {
       className={`w-full bg-surface px-4 py-4 sm:px-8 md:px-12 lg:px-16 xl:px-[120px] ${className}`}
     >
       <div className="relative mx-auto h-[360px] sm:h-[440px] lg:h-[477px] w-full max-w-[1440px] overflow-hidden rounded-2xl sm:rounded-3xl border border-border/40 bg-surface-alt shadow-sm">
-        {/* Instant Skeleton & Location Badge (Visible immediately while iframe initializes) */}
         {!isLoaded && (
           <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-surface-alt/90 backdrop-blur-xs animate-pulse p-6 text-center">
             <div className="flex h-14 w-14 items-center justify-center rounded-full bg-brand-soft text-brand mb-3 shadow-sm">
@@ -59,7 +57,6 @@ export default function ContactMap({ data, className = "" }: ContactMapProps) {
           </div>
         )}
 
-        {/* Embedded Map iframe */}
         <iframe
           src={embedSrc}
           title={data.title || `${siteConfig.name} Location Map`}

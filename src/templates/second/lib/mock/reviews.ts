@@ -3,11 +3,6 @@ import { siteConfig } from "@/config/site";
 
 const AVATAR = "/second/images/reviews/avatar-ashley-cooper.png";
 
-/**
- * Customer reviews shown in the home-page and listing carousels.
- * Deliberately varied in author, rating and subject so the carousel,
- * star rendering and truncation are all exercised by the mock data.
- */
 const ENTRIES: Omit<Review, "authorAvatarSrc" | "authorAvatarAlt">[] = [
   {
     id: "review-1",

@@ -5,7 +5,6 @@ import { getHeroWidgets } from "@/templates/first/lib/api/widgetsApi";
 import type { HeroWidgetsContent } from "@/templates/first/types";
 
 interface HeroWidgetsProps {
-  /** Inject data to reuse this section anywhere; omit to self-fetch. */
   data?: HeroWidgetsContent;
 }
 

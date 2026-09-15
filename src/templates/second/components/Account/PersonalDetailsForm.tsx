@@ -103,7 +103,6 @@ export default function PersonalDetailsForm({
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-5">
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-            {/* Full Name */}
             <div className="flex flex-col gap-2">
               <label
                 htmlFor="fullName"
@@ -124,7 +123,6 @@ export default function PersonalDetailsForm({
               />
             </div>
 
-            {/* Email Address */}
             <div className="flex flex-col gap-2">
               <label
                 htmlFor="email"
@@ -145,7 +143,6 @@ export default function PersonalDetailsForm({
               />
             </div>
 
-            {/* Mobile Number */}
             <div className="flex flex-col gap-2">
               <label
                 htmlFor="mobile"
@@ -165,7 +162,6 @@ export default function PersonalDetailsForm({
               />
             </div>
 
-            {/* Date of Birth */}
             <div className="flex flex-col gap-2">
               <label
                 htmlFor="dateOfBirth"
@@ -185,7 +181,6 @@ export default function PersonalDetailsForm({
             </div>
           </div>
 
-          {/* Gender Selector Chips */}
           <div className="flex flex-col gap-2.5 pt-2">
             <label className="text-sm font-bold text-ink">Gender</label>
             <div className="flex flex-wrap gap-2.5">
@@ -209,7 +204,6 @@ export default function PersonalDetailsForm({
             </div>
           </div>
 
-          {/* Submit Action */}
           <div className="pt-4 border-t border-border/40 flex justify-end">
             <button
               type="submit"

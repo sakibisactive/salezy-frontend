@@ -20,7 +20,6 @@ export default function ProductGallery({ images, productName }: ProductGalleryPr
 
   return (
     <div className="flex w-full flex-col items-center gap-4 md:gap-6">
-      {/* Main Image Display */}
       <div className="relative flex h-[360px] w-full max-w-[590px] items-center justify-center overflow-hidden rounded-2xl bg-surface-muted/70 p-6 sm:h-[440px] md:h-[500px] lg:h-[530px]">
         <Image
           src={activeImage.src}
@@ -32,7 +31,6 @@ export default function ProductGallery({ images, productName }: ProductGalleryPr
         />
       </div>
 
-      {/* Thumbnail Thumbnails Strip */}
       <div className="flex w-full max-w-[590px] items-center justify-center gap-3 overflow-x-auto py-2 sm:gap-4">
         {images.map((img, index) => {
           const isSelected = index === activeIndex;

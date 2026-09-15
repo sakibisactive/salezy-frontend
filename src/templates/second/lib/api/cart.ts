@@ -8,9 +8,6 @@ import {
 import type { CartPageData, CartItem, CheckoutStep } from "@/templates/second/types/cart";
 import type { Product } from "@/templates/second/types/product";
 
-/**
- * Fetches the complete Cart page configuration and initial state.
- */
 export async function getCartPageData(): Promise<CartPageData> {
   const res = await apiClient<CartPageData>("/cart/config", {
     next: { revalidate: 60 },
@@ -23,9 +20,6 @@ export async function getCartPageData(): Promise<CartPageData> {
   return { ...initialCartPageData };
 }
 
-/**
- * Fetches real-time server cart items for authenticated / guest session.
- */
 export async function fetchServerCart(): Promise<CartItem[]> {
   const res = await apiClient<CartItem[] | { items: CartItem[] }>("/cart", {
     cache: "no-store",
@@ -39,9 +33,6 @@ export async function fetchServerCart(): Promise<CartItem[]> {
   return [...initialCartPageData.initialItems];
 }
 
-/**
- * Fetches related products recommendation for the cart page.
- */
 export async function getRelatedCartProducts(): Promise<Product[]> {
   const res = await apiClient<Product[]>("/products/related?category=cart", {
     next: { revalidate: 300 },
@@ -54,9 +45,6 @@ export async function getRelatedCartProducts(): Promise<Product[]> {
   return [...relatedCartProducts];
 }
 
-/**
- * Validates a promo or discount code against the backend.
- */
 export async function validatePromoCode(
   code: string
 ): Promise<{ valid: boolean; discountAmount?: number; discountPercentage?: number; message?: string }> {
@@ -77,7 +65,6 @@ export async function validatePromoCode(
     return { valid: false, message: apiRes.error || "Invalid promo code" };
   }
 
-  // Local validation fallback
   if (normalized === "SALEZY10" || normalized === "DISCOUNT10") {
     return { valid: true, discountPercentage: 10, message: "10% discount applied!" };
   }
@@ -90,9 +77,6 @@ export async function validatePromoCode(
   return { valid: false, message: "Please enter a promo code" };
 }
 
-/**
- * Validates a loyalty / bonus card against the backend.
- */
 export async function validateBonusCard(
   cardNumber: string
 ): Promise<{ valid: boolean; discountAmount?: number; message?: string }> {
@@ -113,7 +97,6 @@ export async function validateBonusCard(
     return { valid: false, message: apiRes.error || "Invalid bonus card" };
   }
 
-  // Local validation fallback
   if (cleaned.length >= 8) {
     return { valid: true, discountAmount: 25, message: "Bonus card applied: $25 bonus reward!" };
   }
@@ -123,10 +106,6 @@ export async function validateBonusCard(
   return { valid: false, message: "Please enter your bonus card number" };
 }
 
-/**
- * The checkout funnel steps, shared by the cart, checkout, payment and
- * payment-result pages so the progress bar is defined in exactly one place.
- */
 export async function getCheckoutSteps(): Promise<CheckoutStep[]> {
   return resourceList<CheckoutStep>("/checkout/steps", checkoutSteps);
 }

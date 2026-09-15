@@ -11,8 +11,6 @@ export async function getHeroData(): Promise<HeroData> {
     getCategoriesMenuLinks(),
   ]);
 
-  // The hero menu always mirrors the live category list rather than a
-  // second, drift-prone copy of it.
   return {
     ...hero,
     categories: categories.map((cat) => ({ label: cat.label, href: cat.href })),

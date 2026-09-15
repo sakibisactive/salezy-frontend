@@ -1,12 +1,5 @@
 import type { GeoPoint } from "@/templates/second/types/contact";
 
-/**
- * Map URL builders.
- *
- * The pin is derived from coordinates (or the address) rather than a frozen
- * query string, so updating a location in the backend actually moves the map.
- */
-
 const DEFAULT_ZOOM = 14;
 
 export function mapEmbedUrl(options: {
@@ -15,7 +8,6 @@ export function mapEmbedUrl(options: {
   address?: string;
   zoom?: number;
 }): string {
-  // An explicit URL always wins — some deployments use a keyed provider embed.
   if (options.embedUrl) return options.embedUrl;
 
   const zoom = options.zoom ?? DEFAULT_ZOOM;

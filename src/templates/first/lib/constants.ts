@@ -1,6 +1,5 @@
 import { siteConfig } from "@/config/site";
 
-// Re-exported from the shared bridge so there is one base-URL rule in the app.
 export { API_BASE_URL } from "@/lib/api/http";
 
 export const SITE_NAME = siteConfig.name;

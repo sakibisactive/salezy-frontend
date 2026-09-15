@@ -1,10 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import type { CategoryListingFilters } from "@/templates/second/types/categoryListing";
 import { withPriceRangeHref } from "@/templates/second/lib/categoryFilters";
-import { formatMoney } from "@/lib/format";
 
 export interface PriceRangeFilterProps {
   basePath: string;
@@ -30,14 +29,32 @@ export default function PriceRangeFilter({
   const [fromInput, setFromInput] = useState(String(currentMin));
   const [toInput, setToInput] = useState(String(currentMax));
 
-  useEffect(() => {
+  const [prevProps, setPrevProps] = useState({
+    minPrice: filters.minPrice,
+    maxPrice: filters.maxPrice,
+    minBound,
+    maxBound,
+  });
+
+  if (
+    prevProps.minPrice !== filters.minPrice ||
+    prevProps.maxPrice !== filters.maxPrice ||
+    prevProps.minBound !== minBound ||
+    prevProps.maxBound !== maxBound
+  ) {
+    setPrevProps({
+      minPrice: filters.minPrice,
+      maxPrice: filters.maxPrice,
+      minBound,
+      maxBound,
+    });
     const nextMin = filters.minPrice ?? minBound;
     const nextMax = filters.maxPrice ?? maxBound;
     setFrom(nextMin);
     setTo(nextMax);
     setFromInput(String(nextMin));
     setToInput(String(nextMax));
-  }, [filters.minPrice, filters.maxPrice, minBound, maxBound]);
+  }
 
   const span = Math.max(1, maxBound - minBound);
 
@@ -59,7 +76,6 @@ export default function PriceRangeFilter({
     if (raw === "") return;
     const num = Number(raw);
     if (!Number.isNaN(num)) {
-      // Keep slider strictly within [minBound, to] while typing
       const clamped = Math.max(minBound, Math.min(num, to));
       setFrom(clamped);
     }
@@ -86,7 +102,6 @@ export default function PriceRangeFilter({
     if (raw === "") return;
     const num = Number(raw);
     if (!Number.isNaN(num)) {
-      // Keep slider strictly within [from, maxBound] while typing
       const clamped = Math.min(maxBound, Math.max(num, from));
       setTo(clamped);
     }
@@ -96,7 +111,6 @@ export default function PriceRangeFilter({
     const num = Number(toInput);
     let finalTo = to;
     if (Number.isNaN(num) || toInput.trim() === "" || num > maxBound) {
-      // Don't show or keep values beyond max store price
       finalTo = maxBound;
     } else if (num < from) {
       finalTo = from;
@@ -108,7 +122,6 @@ export default function PriceRangeFilter({
     commit(from, finalTo);
   };
 
-  // Range bar is strictly clamped to [0%, 100%] so it never overflows or crosses limits
   const safeFrom = Math.max(minBound, Math.min(from, maxBound));
   const safeTo = Math.max(minBound, Math.min(to, maxBound));
   const leftPercent = Math.max(0, Math.min(100, ((safeFrom - minBound) / span) * 100));

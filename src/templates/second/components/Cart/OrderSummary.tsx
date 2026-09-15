@@ -30,7 +30,6 @@ export default function OrderSummary({
   const applyBonus = useCartStore((state) => state.applyBonus);
   const removeBonus = useCartStore((state) => state.removeBonus);
 
-  // Local input state
   const [promoInput, setPromoInput] = useState("");
   const [bonusInput, setBonusInput] = useState("");
   const [promoMessage, setPromoMessage] = useState<{ text: string; isError: boolean } | null>(null);
@@ -43,7 +42,6 @@ export default function OrderSummary({
   const discount = getTotalDiscount();
   const total = getTotal();
 
-  // Auto-apply or apply on Enter / blur for promo code without requiring button
   const handlePromoBlurOrSubmit = async () => {
     if (!promoInput.trim()) return;
     const result = await validatePromoCode(promoInput);
@@ -91,9 +89,7 @@ export default function OrderSummary({
         Order Summary
       </h2>
 
-      {/* Inputs Section */}
       <div className="flex flex-col gap-4">
-        {/* 1. Discount / Promo Code (Single clean input, matching Figma) */}
         <div className="flex flex-col gap-2">
           <label htmlFor="promo-code" className="text-sm font-medium text-ink">
             Discount code / Promo code
@@ -142,7 +138,6 @@ export default function OrderSummary({
           )}
         </div>
 
-        {/* 2. Bonus Card Number (Input with inline Apply button, matching Figma) */}
         <div className="flex flex-col gap-2">
           <label htmlFor="bonus-card" className="text-sm font-medium text-ink">
             Your bonus card number
@@ -192,9 +187,7 @@ export default function OrderSummary({
         </div>
       </div>
 
-      {/* Cost Breakdown */}
       <div className="flex flex-col gap-3 border-t border-border/30 pt-4 text-base">
-        {/* Subtotal */}
         <div className="flex items-center justify-between text-ink">
           <span>Subtotal</span>
           <span className="font-medium text-ink">
@@ -202,13 +195,11 @@ export default function OrderSummary({
           </span>
         </div>
 
-        {/* Estimated Tax */}
         <div className="flex items-center justify-between text-[#545454]">
           <span>Estimated Tax</span>
           <span className="text-ink">{formatMoney(tax)}</span>
         </div>
 
-        {/* Estimated Shipping */}
         <div className="flex items-center justify-between text-[#545454]">
           <span>Estimated shipping &amp; Handling</span>
           <span className={shipping === 0 ? "font-semibold text-green-600" : "text-ink"}>
@@ -216,7 +207,6 @@ export default function OrderSummary({
           </span>
         </div>
 
-        {/* Discount Row (if any) */}
         {discount > 0 && (
           <div className="flex items-center justify-between text-green-600 font-medium">
             <span>Discount</span>
@@ -224,7 +214,6 @@ export default function OrderSummary({
           </div>
         )}
 
-        {/* Total Divider */}
         <div className="mt-2 flex items-center justify-between border-t border-border/60 pt-3">
           <span className="text-base font-bold text-ink">Total</span>
           <span className="text-lg font-bold text-ink">
@@ -233,7 +222,6 @@ export default function OrderSummary({
         </div>
       </div>
 
-      {/* Proceed to Checkout Action */}
       {isCartEmpty ? (
         <button
           type="button"

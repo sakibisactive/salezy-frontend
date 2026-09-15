@@ -12,7 +12,6 @@ export default async function NewArrival({
   products: propProducts,
   className = "",
 }: NewArrivalProps = {}) {
-  // If data or products provided via props, use them; otherwise fetch canonical data
   const defaultData = !data && !propProducts ? await getNewArrivalData() : undefined;
 
   const eyebrow = propEyebrow ?? data?.eyebrow ?? defaultData?.eyebrow ?? "Featured";
@@ -21,7 +20,6 @@ export default async function NewArrival({
   const actionHref = propActionHref ?? data?.actionHref ?? defaultData?.actionHref;
   const rawProducts = propProducts ?? data?.products ?? defaultData?.products ?? [];
 
-  // Auto-allocate bento sizes if items don't have explicit size
   const hasExplicitSizes = rawProducts.some((p) => p.size);
   const products: FeaturedProduct[] = hasExplicitSizes
     ? rawProducts

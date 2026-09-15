@@ -3,7 +3,6 @@ import type { TrustBadgesData } from "@/templates/second/types/trustBadges";
 import FeatureCard from "./FeatureCard";
 
 interface TrustBadgesProps {
-  /** Inject data to reuse this section anywhere; omit to self-fetch. */
   data?: TrustBadgesData;
   className?: string;
 }

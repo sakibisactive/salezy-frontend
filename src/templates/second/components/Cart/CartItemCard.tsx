@@ -26,7 +26,6 @@ export default function CartItemCard({
 
   return (
     <article className="group relative flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-xl border border-border/80 bg-surface p-4 sm:p-5 transition-shadow hover:shadow-sm">
-      {/* Delete / Remove Action Button */}
       <button
         type="button"
         onClick={() => onRemove(item.id)}
@@ -36,9 +35,7 @@ export default function CartItemCard({
         <DeleteItemIcon className="h-4 w-4" />
       </button>
 
-      {/* Main Item Info */}
       <div className="flex w-full items-start gap-4 sm:items-center sm:gap-6 pr-10 sm:pr-0">
-        {/* Thumbnail Image */}
         <Link
           href={`/product/${item.slug}`}
           className="relative flex h-[100px] w-[100px] sm:h-[130px] sm:w-[130px] md:h-[150px] md:w-[150px] shrink-0 items-center justify-center rounded-lg bg-surface-pale p-2 transition-transform group-hover:scale-[1.02]"
@@ -53,9 +50,7 @@ export default function CartItemCard({
           />
         </Link>
 
-        {/* Details Column */}
         <div className="flex flex-1 flex-col gap-2">
-          {/* Title */}
           <Link
             href={`/product/${item.slug}`}
             className="line-clamp-2 text-sm sm:text-base font-semibold text-ink transition-colors hover:text-brand"
@@ -63,7 +58,6 @@ export default function CartItemCard({
             {item.name}
           </Link>
 
-          {/* Color / Variant */}
           {item.color && (
             <div className="flex items-center gap-2 text-xs sm:text-sm text-subtle">
               <span
@@ -75,7 +69,6 @@ export default function CartItemCard({
             </div>
           )}
 
-          {/* Delivery & Guarantee Badges */}
           <div className="flex flex-wrap items-center gap-3 pt-0.5 text-xs text-subtle">
             {item.freeDelivery !== false && (
               <div className="flex items-center gap-1.5">
@@ -91,7 +84,6 @@ export default function CartItemCard({
             )}
           </div>
 
-          {/* Price details */}
           <PriceDisplay
             price={item.price}
             originalPrice={item.originalPrice}
@@ -103,7 +95,6 @@ export default function CartItemCard({
         </div>
       </div>
 
-      {/* Quantity Stepper Controls */}
       <div className="flex w-full items-center justify-between sm:w-auto sm:justify-end sm:pt-12">
         <span className="text-xs font-medium text-muted sm:hidden">Quantity:</span>
         <QuantitySelector

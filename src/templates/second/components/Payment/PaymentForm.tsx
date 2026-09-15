@@ -38,14 +38,12 @@ export default function PaymentForm({
   const [showSuccessModal, setShowSuccessModal] = useState(false);
   const [showFailureModal, setShowFailureModal] = useState(false);
 
-  // Auto-format card number with spaces (XXXX XXXX XXXX XXXX)
   const handleCardNumberChange = (val: string) => {
     const digitsOnly = val.replace(/\D/g, "").slice(0, 19);
     const formatted = digitsOnly.match(/.{1,4}/g)?.join(" ") || digitsOnly;
     setCardField("cardNumber", formatted);
   };
 
-  // Auto-format expiration date (MM/YY)
   const handleExpDateChange = (val: string) => {
     const digitsOnly = val.replace(/\D/g, "").slice(0, 4);
     if (digitsOnly.length > 2) {
@@ -55,7 +53,6 @@ export default function PaymentForm({
     }
   };
 
-  // CVV digits only (3-4 digits)
   const handleCvvChange = (val: string) => {
     const digitsOnly = val.replace(/\D/g, "").slice(0, 4);
     setCardField("cvv", digitsOnly);
@@ -74,7 +71,6 @@ export default function PaymentForm({
       clearCart();
       setShowSuccessModal(true);
     } else {
-      // If validation passed but payment failed
       if (orderResult?.success === false || usePaymentStore.getState().orderResult?.success === false) {
         setShowFailureModal(true);
       }
@@ -98,7 +94,6 @@ export default function PaymentForm({
           Payment
         </h2>
 
-        {/* Payment Method Selector Tabs */}
         <div className="flex flex-wrap items-center gap-3">
           {(
             [
@@ -125,15 +120,11 @@ export default function PaymentForm({
           })}
         </div>
 
-        {/* Selected Method Details */}
         {selectedMethod === "credit_card" ? (
           <div className="flex flex-col gap-5">
-            {/* Interactive Luxury Credit Card Preview */}
             <CreditCardPreview />
 
-            {/* Form Fields */}
             <div className="flex flex-col gap-4 pt-2">
-              {/* Cardholder Name */}
               <div className="flex flex-col gap-1.5">
                 <input
                   type="text"
@@ -153,7 +144,6 @@ export default function PaymentForm({
                 )}
               </div>
 
-              {/* Card Number */}
               <div className="flex flex-col gap-1.5">
                 <input
                   type="text"
@@ -174,9 +164,7 @@ export default function PaymentForm({
                 )}
               </div>
 
-              {/* Row with Exp.Date & CVV */}
               <div className="grid grid-cols-2 gap-4">
-                {/* Exp Date */}
                 <div className="flex flex-col gap-1.5">
                   <input
                     type="text"
@@ -197,7 +185,6 @@ export default function PaymentForm({
                   )}
                 </div>
 
-                {/* CVV */}
                 <div className="flex flex-col gap-1.5">
                   <input
                     type="password"
@@ -221,7 +208,6 @@ export default function PaymentForm({
               </div>
             </div>
 
-            {/* Checkbox: Same as billing address */}
             <label className="flex items-center gap-3 pt-1 cursor-pointer select-none">
               <input
                 type="checkbox"
@@ -242,7 +228,6 @@ export default function PaymentForm({
             </label>
           </div>
         ) : (
-          /* PayPal / PayPal Credit Alternative Screen */
           <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-border bg-surface-soft p-8 text-center">
             <p className="text-sm font-medium text-ink">
               You will be redirected to{" "}
@@ -254,9 +239,7 @@ export default function PaymentForm({
           </div>
         )}
 
-        {/* Action Buttons Row */}
         <div className="grid grid-cols-2 gap-4 pt-2">
-          {/* Back Button */}
           <Link
             href={backHref}
             className="flex h-14 items-center justify-center rounded-lg border border-brand bg-white text-base font-semibold text-brand transition-all hover:bg-brand-wash active:scale-[0.99]"
@@ -264,7 +247,6 @@ export default function PaymentForm({
             Back
           </Link>
 
-          {/* Continue to Pay Button */}
           <button
             type="button"
             disabled={isProcessing}
@@ -283,7 +265,6 @@ export default function PaymentForm({
         </div>
       </aside>
 
-      {/* Exact Figma Successful Payment Modal */}
       {showSuccessModal && (
         <ModalPortal isOpen={showSuccessModal}>
           <SuccessfulPaymentCard
@@ -294,7 +275,6 @@ export default function PaymentForm({
         </ModalPortal>
       )}
 
-      {/* Exact Figma Payment Failed Modal */}
       {showFailureModal && (
         <ModalPortal isOpen={showFailureModal}>
           <FailedPaymentCard

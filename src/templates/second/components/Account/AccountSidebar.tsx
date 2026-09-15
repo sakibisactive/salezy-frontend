@@ -19,14 +19,12 @@ import {
 export interface AccountTab {
   id: AccountTabId;
   label: string;
-  /** Optional counter rendered as a pill, e.g. number of orders. */
   badge?: number;
 }
 
 interface AccountSidebarProps {
   activeTab: AccountTabId;
   onTabChange: (tabId: AccountTabId) => void;
-  /** Tabs to render. Supplied by the dashboard from the account payload. */
   tabs: AccountTab[];
   userName: string;
   userEmail: string;
@@ -36,7 +34,6 @@ interface AccountSidebarProps {
   signOutHref?: string;
 }
 
-/** Icon per tab id, so the tab list itself stays plain data the backend can send. */
 const TAB_ICONS: Record<string, React.ReactNode> = {
   profile: <ProfileIcon />,
   orders: <OrdersIcon />,
@@ -64,7 +61,6 @@ const AccountSidebar = forwardRef<HTMLElement, AccountSidebarProps>(function Acc
   const signOut = useAuthStore((state) => state.signOut);
 
   const handleSignOut = () => {
-    // Clear the session properly instead of a confirm() + hard location change.
     signOut();
     router.push(signOutHref);
   };
@@ -72,7 +68,6 @@ const AccountSidebar = forwardRef<HTMLElement, AccountSidebarProps>(function Acc
   return (
     <aside ref={ref} className="w-full shrink-0 self-start lg:w-[360px] xl:w-[383px]">
       <div className="flex flex-col gap-6 rounded-xl border border-border bg-surface p-6 shadow-xs">
-        {/* User Mini Summary */}
         <div className="flex items-center gap-3.5 border-b border-border/40 pb-5">
           <Avatar
             src={avatarUrl}
@@ -87,7 +82,6 @@ const AccountSidebar = forwardRef<HTMLElement, AccountSidebarProps>(function Acc
           </div>
         </div>
 
-        {/* Navigation Tabs */}
         <nav aria-label="Account navigation">
           <ul className="flex flex-col gap-1.5">
             {tabs.map((tab) => {

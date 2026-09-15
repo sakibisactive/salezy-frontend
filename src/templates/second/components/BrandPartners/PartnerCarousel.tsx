@@ -5,16 +5,8 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { Partner } from "@/templates/second/types/partners";
 
-/**
- * Infinite marquee of partner logos.
- *
- * Driven entirely by the `partners` prop — the previous version hardcoded nine
- * icon components, so a partner added in the backend could never appear here.
- */
-
 const ITEM_WIDTH = 84;
 const INTERVAL_MS = 2200;
-/** Repeat the list so the track never runs out while scrolling either way. */
 const REPEATS = 5;
 
 interface PartnerCarouselProps {
@@ -34,8 +26,6 @@ export default function PartnerCarousel({ partners }: PartnerCarouselProps) {
     return () => clearInterval(timer);
   }, [count]);
 
-  // Jump forward by one full cycle once the track nears its start, without a
-  // visible transition, to fake an endless loop.
   useEffect(() => {
     if (count === 0 || activeIdx > count) return;
     const timeout = setTimeout(() => {

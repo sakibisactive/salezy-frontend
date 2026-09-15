@@ -26,31 +26,22 @@ export default async function AboutPage() {
 
   return (
     <div className="flex w-full min-h-screen flex-col bg-surface overflow-x-hidden">
-      {/* 1. Sub Navbar Breadcrumbs */}
       <AboutBreadcrumbs currentPage="About" />
 
-      {/* 2. Hero Section */}
       <AboutHero data={pageData.hero} />
 
-      {/* 3. What We Provide? (6 Features Grid) */}
       <AboutProvides data={pageData.provides} />
 
-      {/* 4. Our Performance & 3 Pillars */}
       <AboutPerformance data={pageData.performance} />
 
-      {/* 5. Key Statistics Banner */}
       <AboutStats data={pageData.stats} />
 
-      {/* 6. Meet Our Expert Team */}
       <AboutTeam data={pageData.team} />
 
-      {/* 7. Features / Trust Badges */}
       <TrustBadges />
 
-      {/* 8. Customers Review Section */}
       <Reviews />
 
-      {/* 9. Multi-tier Footer */}
       <Footer />
     </div>
   );

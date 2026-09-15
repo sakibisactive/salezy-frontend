@@ -44,7 +44,6 @@ export const initialContactPageData: ContactPageData = {
   map: {
     title: `${siteConfig.name} Headquarters`,
     address: "205 North Michigan Avenue, Suite 810, Chicago, 60601, USA",
-    // The pin is built from these coordinates; change them and the map moves.
     coordinates: { latitude: 41.8864, longitude: -87.6244 },
     zoom: 15,
   },

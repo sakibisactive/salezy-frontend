@@ -1,14 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { useCheckoutStore } from "@/templates/second/store/useCheckoutStore";
+import { useCheckoutStore } from "@/store/useCheckoutStore";
+import { useAccountStore } from "@/store/useAccountStore";
+import { useAuthStore } from "@/store/useAuthStore";
 import type { DistrictOption } from "@/templates/second/types/checkout";
 import { ReturnArrowIcon, ChevronDownIcon } from "./icons";
 import { routes } from "@/config/routes";
 
 interface CheckoutAddressFormProps {
   returnHref?: string;
-  /** Selectable districts, supplied by the page from the API bridge. */
   districts: DistrictOption[];
   className?: string;
 }
@@ -21,15 +22,32 @@ export default function CheckoutAddressForm({
   const formData = useCheckoutStore((state) => state.formData);
   const errors = useCheckoutStore((state) => state.errors);
   const setField = useCheckoutStore((state) => state.setField);
+  const prefillFromAddress = useCheckoutStore((state) => state.prefillFromAddress);
+  const savedAddresses = useAccountStore((state) => state.addresses);
+  const user = useAuthStore((state) => state.user);
 
   return (
     <div className={`flex flex-col gap-6 w-full ${className}`}>
-      {/* Form Container Card */}
       <div className="flex flex-col gap-6 rounded-xl border border-border bg-white p-6 sm:p-8 shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
+        {savedAddresses.length > 0 && (
+          <div className="flex flex-col gap-2 rounded-lg border border-border/50 bg-surface-alt/40 p-3.5">
+            <span className="text-xs font-semibold text-muted">Prefill from saved addresses:</span>
+            <div className="flex flex-wrap gap-2">
+              {savedAddresses.map((addr) => (
+                <button
+                  key={addr.id}
+                  type="button"
+                  onClick={() => prefillFromAddress(addr, user?.email)}
+                  className="rounded-lg border border-border/80 bg-white px-3 py-1.5 text-xs font-medium text-ink hover:border-brand hover:text-brand transition-colors cursor-pointer"
+                >
+                  {addr.recipientName} ({addr.type} - {addr.city})
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
         <form className="flex flex-col gap-5 sm:gap-6" noValidate onSubmit={(e) => e.preventDefault()}>
-          {/* Row 1: First Name & Last Name */}
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6">
-            {/* First Name */}
             <div className="flex flex-col gap-2">
               <label htmlFor="firstName" className="text-sm sm:text-base font-semibold text-ink">
                 First Name<span className="text-brand">*</span>
@@ -51,7 +69,6 @@ export default function CheckoutAddressForm({
               )}
             </div>
 
-            {/* Last Name */}
             <div className="flex flex-col gap-2">
               <label htmlFor="lastName" className="text-sm sm:text-base font-semibold text-ink">
                 Last Name<span className="text-brand">*</span>
@@ -74,7 +91,6 @@ export default function CheckoutAddressForm({
             </div>
           </div>
 
-          {/* Row 2: Address */}
           <div className="flex flex-col gap-2">
             <label htmlFor="address" className="text-sm sm:text-base font-semibold text-ink">
               Address<span className="text-brand">*</span>
@@ -96,9 +112,7 @@ export default function CheckoutAddressForm({
             )}
           </div>
 
-          {/* Row 3: Upazila/Thana & District */}
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6">
-            {/* Upazila / Thana */}
             <div className="flex flex-col gap-2">
               <label htmlFor="upazilaThana" className="text-sm sm:text-base font-semibold text-ink">
                 Upazila/Thana<span className="text-brand">*</span>
@@ -120,7 +134,6 @@ export default function CheckoutAddressForm({
               )}
             </div>
 
-            {/* District Dropdown */}
             <div className="flex flex-col gap-2">
               <label htmlFor="district" className="text-sm sm:text-base font-semibold text-ink">
                 District<span className="text-brand">*</span>
@@ -150,9 +163,7 @@ export default function CheckoutAddressForm({
             </div>
           </div>
 
-          {/* Row 4: Mobile & Email */}
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6">
-            {/* Mobile */}
             <div className="flex flex-col gap-2">
               <label htmlFor="mobile" className="text-sm sm:text-base font-semibold text-ink">
                 Mobile<span className="text-brand">*</span>
@@ -174,7 +185,6 @@ export default function CheckoutAddressForm({
               )}
             </div>
 
-            {/* Email */}
             <div className="flex flex-col gap-2">
               <label htmlFor="email" className="text-sm sm:text-base font-semibold text-ink">
                 Email
@@ -197,7 +207,6 @@ export default function CheckoutAddressForm({
             </div>
           </div>
 
-          {/* Row 5: Comment */}
           <div className="flex flex-col gap-2">
             <label htmlFor="comment" className="text-sm sm:text-base font-semibold text-ink">
               Comment
@@ -214,7 +223,6 @@ export default function CheckoutAddressForm({
         </form>
       </div>
 
-      {/* Return to Cart Button */}
       <div>
         <Link
           href={returnHref}

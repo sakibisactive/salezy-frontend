@@ -96,7 +96,6 @@ export default function PrivacySidebar({ items }: PrivacySidebarProps) {
           </ul>
         </nav>
 
-        {/* Data Protection Officer Callout */}
         <div className="mt-6 pt-5 border-t border-border/40 bg-surface-alt/60 -mx-6 -mb-6 p-6 rounded-b-xl">
           <p className="text-xs font-semibold text-muted uppercase tracking-wider mb-1">
             Data Protection

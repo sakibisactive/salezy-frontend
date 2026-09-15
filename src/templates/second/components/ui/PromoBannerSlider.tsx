@@ -17,11 +17,11 @@ export interface PromoBannerSlide {
 
 export interface PromoBannerSliderProps {
   slides: PromoBannerSlide[];
-  autoSlideInterval?: number; // ms, default 5000
-  aspectRatioClass?: string; // default "aspect-[941/375]"
+  autoSlideInterval?: number;
+  aspectRatioClass?: string;
   className?: string;
-  pauseOnHover?: boolean; // default true
-  showIndicators?: boolean; // default true
+  pauseOnHover?: boolean;
+  showIndicators?: boolean;
 }
 
 export default function PromoBannerSlider({
@@ -49,7 +49,6 @@ export default function PromoBannerSlider({
     setCurrentIndex((prev) => (prev - 1 + totalSlides) % totalSlides);
   }, [totalSlides]);
 
-  // Auto-slide effect
   useEffect(() => {
     if (totalSlides <= 1) return;
     if (pauseOnHover && isHovered) return;
@@ -61,7 +60,6 @@ export default function PromoBannerSlider({
     return () => clearInterval(timer);
   }, [totalSlides, autoSlideInterval, isHovered, pauseOnHover, nextSlide]);
 
-  // Keyboard navigation
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "ArrowLeft") {
       prevSlide();
@@ -70,7 +68,6 @@ export default function PromoBannerSlider({
     }
   };
 
-  // Touch swipe support
   const handleTouchStart = (e: React.TouchEvent) => {
     touchStartX.current = e.touches[0].clientX;
   };
@@ -113,7 +110,6 @@ export default function PromoBannerSlider({
       onTouchEnd={handleTouchEnd}
       className={`group relative block w-full shrink-0 overflow-hidden rounded-xl border border-border/40 bg-[#0A0A0A] shadow-[0_4px_12px_rgba(0,0,0,0.05)] transition-shadow duration-300 hover:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-brand lg:flex-1 ${aspectRatioClass} ${className}`.trim()}
     >
-      {/* Gliding Slides Track */}
       <div
         className="flex h-full w-full transition-transform duration-700 ease-in-out"
         style={{ transform: `translateX(-${currentIndex * 100}%)` }}
@@ -132,7 +128,6 @@ export default function PromoBannerSlider({
                 className="relative block h-full w-full overflow-hidden"
                 tabIndex={isActive ? 0 : -1}
               >
-                {/* Banner Image with subtle hover zoom scoped to active slide */}
                 <Image
                   src={slide.imageSrc}
                   alt={slide.imageAlt || slide.title || `Promotional banner ${idx + 1}`}
@@ -145,7 +140,6 @@ export default function PromoBannerSlider({
                   }`.trim()}
                 />
 
-              {/* Optional Text Overlay (e.g. Voucher & CTA Pill Button) */}
               {(slide.headingLine1 || slide.ctaLabel) && (
                 <div className="absolute left-6 bottom-6 sm:left-8 sm:bottom-8 md:left-10 md:bottom-10 z-10 flex flex-col items-start gap-2.5 sm:gap-3.5 md:gap-4 pointer-events-none">
                   {slide.headingLine1 && (
@@ -182,7 +176,6 @@ export default function PromoBannerSlider({
       })}
     </div>
 
-      {/* Dynamic Small Circles Navigation in Bottom-Right Corner */}
       {showIndicators && totalSlides > 1 && (
         <div
           role="tablist"

@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { ProductDetailData } from "@/templates/second/types/productDetail";
-import { useWishlistStore } from "@/templates/second/store/useWishlistStore";
-import { useCartStore } from "@/templates/second/store/useCartStore";
+import { useWishlistStore } from "@/store/useWishlistStore";
+import { useCartStore } from "@/store/useCartStore";
+import { useRecentlyViewedStore } from "@/store/useRecentlyViewedStore";
 import { WishlistIcon } from "@/templates/second/components/ui/productIcons";
 import PriceDisplay from "@/templates/second/components/ui/PriceDisplay";
 import QuantitySelector from "@/templates/second/components/ui/QuantitySelector";
@@ -40,8 +41,6 @@ export default function ProductInfo({ product }: ProductInfoProps) {
   const [selectedStorage, setSelectedStorage] = useState(product.defaultStorageId || product.storages[0]?.id);
   const [quantity, setQuantity] = useState(1);
 
-  // The stepper ceiling is whichever is lowest: units in stock, a per-order
-  // cap, or the store-wide default. Out-of-stock products allow no quantity.
   const maxQuantity = Math.max(
     1,
     Math.min(
@@ -56,6 +55,20 @@ export default function ProductInfo({ product }: ProductInfoProps) {
   const isWishlisted = useWishlistStore((state) => state.ids.includes(product.id));
   const toggleWishlist = useWishlistStore((state) => state.toggle);
   const addItem = useCartStore((state) => state.addItem);
+
+  useEffect(() => {
+    if (product) {
+      useRecentlyViewedStore.getState().addItem({
+        id: product.id,
+        name: product.name,
+        slug: product.slug,
+        href: (product as { href?: string }).href || `/product/${product.slug || product.id}`,
+        imageSrc: product.images[0]?.src || "/second/images/categories/laptops.png",
+        price: product.price,
+        originalPrice: product.originalPrice,
+      });
+    }
+  }, [product]);
 
   const handleAddToCart = () => {
     if (!canPurchase) return;
@@ -88,7 +101,6 @@ export default function ProductInfo({ product }: ProductInfoProps) {
 
   return (
     <div className="flex w-full flex-col gap-6">
-      {/* Brand & Title */}
       <div className="flex flex-col gap-2">
         <div className="flex items-center gap-1.5 text-sm font-semibold tracking-wider text-ink">
           <AppleIcon className="h-4 w-4" />
@@ -99,7 +111,6 @@ export default function ProductInfo({ product }: ProductInfoProps) {
         </h2>
       </div>
 
-      {/* Pricing Row: Price on Left, Discount Emblem + % on Right */}
       <PriceDisplay
         price={product.price}
         originalPrice={product.originalPrice}
@@ -109,7 +120,6 @@ export default function ProductInfo({ product }: ProductInfoProps) {
         variant="ink"
       />
 
-      {/* Color Selector Card */}
       {product.colors && product.colors.length > 0 && (
         <div className="flex flex-col gap-3 rounded-xl border border-border/40 bg-surface p-4 shadow-2xs">
           <span className="text-sm font-medium text-ink">Select color:</span>
@@ -141,7 +151,6 @@ export default function ProductInfo({ product }: ProductInfoProps) {
         </div>
       )}
 
-      {/* Region Selector Card */}
       {product.regions && product.regions.length > 0 && (
         <div className="flex flex-col gap-3 rounded-xl border border-border/40 bg-surface p-4 shadow-2xs">
           <span className="text-sm font-medium text-ink">Region:</span>
@@ -168,7 +177,6 @@ export default function ProductInfo({ product }: ProductInfoProps) {
         </div>
       )}
 
-      {/* Storage Selector Card */}
       {product.storages && product.storages.length > 0 && (
         <div className="flex flex-col gap-3 rounded-xl border border-border/40 bg-surface p-4 shadow-2xs">
           <span className="text-sm font-medium text-ink">Storage:</span>
@@ -195,7 +203,6 @@ export default function ProductInfo({ product }: ProductInfoProps) {
         </div>
       )}
 
-      {/* Quick Specs Grid (2x3) */}
       {product.quickSpecs && product.quickSpecs.length > 0 && (
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {product.quickSpecs.map((spec) => {
@@ -218,7 +225,6 @@ export default function ProductInfo({ product }: ProductInfoProps) {
         </div>
       )}
 
-      {/* Short Description */}
       {product.shortDescription && (
         <p className="text-xs leading-relaxed text-body sm:text-sm">
           {isDescExpanded
@@ -234,9 +240,7 @@ export default function ProductInfo({ product }: ProductInfoProps) {
         </p>
       )}
 
-      {/* Quantity & Action Buttons */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-        {/* Quantity Stepper */}
         <QuantitySelector
           value={Math.min(quantity, maxQuantity)}
           onChange={setQuantity}
@@ -246,10 +250,9 @@ export default function ProductInfo({ product }: ProductInfoProps) {
           disabled={!canPurchase}
         />
 
-        {/* Add to Wishlist Button */}
         <button
           type="button"
-          onClick={() => toggleWishlist(product.id)}
+          onClick={() => toggleWishlist(product)}
           aria-pressed={isWishlisted}
           className={`flex h-13 flex-1 items-center justify-center gap-2 rounded-xl border font-semibold transition-all active:scale-95 ${
             isWishlisted
@@ -261,7 +264,6 @@ export default function ProductInfo({ product }: ProductInfoProps) {
           <span>{isWishlisted ? "Wishlisted" : "Add to Wishlist"}</span>
         </button>
 
-        {/* Add to Cart Button */}
         <button
           type="button"
           onClick={handleAddToCart}
@@ -272,17 +274,14 @@ export default function ProductInfo({ product }: ProductInfoProps) {
         </button>
       </div>
 
-      {/* Toast confirmation */}
       {addedToast && (
         <div className="rounded-lg bg-green-50 p-2.5 text-center text-xs font-medium text-green-800 animate-fadeIn">
           ✓ Added {quantity} item{quantity > 1 ? "s" : ""} to your cart!
         </div>
       )}
 
-      {/* Service Badges with Dedicated Color Boxes */}
       {product.serviceBadges && product.serviceBadges.length > 0 && (
         <div className="grid grid-cols-1 gap-3 border-t border-border/30 pt-4 sm:grid-cols-3">
-          {/* Free Delivery */}
           <div className="flex items-center gap-3 rounded-xl border border-border/30 bg-surface p-2.5">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FFF4EB] text-brand">
               <DeliveryIcon className="h-5 w-5" />
@@ -297,7 +296,6 @@ export default function ProductInfo({ product }: ProductInfoProps) {
             </div>
           </div>
 
-          {/* In Stock */}
           <div className="flex items-center gap-3 rounded-xl border border-border/30 bg-surface p-2.5">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#2B7FFF]">
               <StockIcon className="h-5 w-5 text-[#2B7FFF]" />
@@ -312,7 +310,6 @@ export default function ProductInfo({ product }: ProductInfoProps) {
             </div>
           </div>
 
-          {/* Guaranteed */}
           <div className="flex items-center gap-3 rounded-xl border border-border/30 bg-surface p-2.5">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#DCFCE7] text-[#16A34A]">
               <GuaranteeIcon className="h-5 w-5 text-[#16A34A]" />

@@ -120,7 +120,6 @@ export default function Badge({
   pill = true,
   className = "",
 }: BadgeProps) {
-  // Resolve status defaults
   const statusConfig = status ? STATUS_CONFIG[status] : undefined;
 
   const resolvedVariant =

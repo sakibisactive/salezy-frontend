@@ -10,14 +10,6 @@ import type {
 import type { Product } from "@/templates/second/types/product";
 import { ALL_PRODUCTS } from "@/templates/second/lib/mock/categoryListing";
 
-/**
- * Account fixtures.
- *
- * Orders and the wishlist are built from the real catalog, so every product a
- * shopper sees in their history also exists in the store and links to a
- * working product page.
- */
-
 export const initialUserProfile: UserProfile = {
   id: "user-aisha-rahman",
   fullName: "Aisha Rahman",
@@ -26,8 +18,6 @@ export const initialUserProfile: UserProfile = {
   dateOfBirth: "1994-08-15",
   gender: "Female",
   avatarInitials: "AR",
-  // No photo on file — the Avatar component falls back to the initials.
-  // Set this (or have the backend return it) and every avatar surface updates.
   avatarUrl: undefined,
   memberSince: "March 2023",
   totalOrders: 12,
@@ -57,7 +47,6 @@ const ORDER_DATES = [
 
 const DEFAULT_ADDRESS = "742 Evergreen Terrace, Apt 4B, Springfield, OR 97477";
 
-/** Pick a deterministic slice of the catalog so fixtures are stable build to build. */
 function catalogSlice(start: number, count: number): Product[] {
   const out: Product[] = [];
   for (let i = 0; i < count; i += 1) {

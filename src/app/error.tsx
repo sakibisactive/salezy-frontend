@@ -2,13 +2,6 @@
 
 import SecondError from "@/templates/second/pages/ErrorPage";
 
-/**
- * Route error boundary.
- *
- * Intentionally does NOT use the template layout: this is a Client Component,
- * and the template layouts render an async Server Component header, which
- * cannot be rendered from inside a client boundary.
- */
 export default function RootError({
   error,
   reset,

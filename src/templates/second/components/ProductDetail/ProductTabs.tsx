@@ -28,7 +28,7 @@ export default function ProductTabs({ product }: ProductTabsProps) {
     setActiveTab(id);
     const element = document.getElementById(id);
     if (element) {
-      const yOffset = -100; // Account for sticky header
+      const yOffset = -100;
       const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
       window.scrollTo({ top: y, behavior: "smooth" });
     }
@@ -56,7 +56,6 @@ export default function ProductTabs({ product }: ProductTabsProps) {
   return (
     <section className="w-full bg-surface-page px-4 py-8 sm:px-8 md:px-12 lg:px-16 xl:px-[120px] sm:py-12">
       <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-10">
-        {/* Sticky/Smooth Tabs Navigation Bar */}
         <div className="sticky top-20 z-20 -mx-4 border-b border-border/30 bg-surface-page/95 px-4 py-3 backdrop-blur-md sm:mx-0 sm:px-0">
           <Tabs
             items={tabs}
@@ -66,7 +65,6 @@ export default function ProductTabs({ product }: ProductTabsProps) {
           />
         </div>
 
-        {/* All Sections Rendered in the Same Continuous Flow */}
         <div className="flex flex-col gap-10 sm:gap-14">
           <div id="specification" className="scroll-mt-28">
             <ProductSpecifications specifications={product.specifications} />

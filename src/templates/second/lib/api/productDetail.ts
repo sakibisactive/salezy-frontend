@@ -3,12 +3,6 @@ import type { ProductDetailData } from "@/templates/second/types/productDetail";
 import { buildProductDetail } from "@/templates/second/lib/mock/productDetailBuilder";
 import { findProduct } from "@/templates/second/lib/mock/categoryListing";
 
-/**
- * Full detail payload for one product, by slug.
- *
- * Returns `null` for an unknown slug so the route can render a 404 rather than
- * showing an unrelated product under the requested URL.
- */
 export async function getProductDetail(slug: string): Promise<ProductDetailData | null> {
   if (!slug) return null;
 

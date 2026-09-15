@@ -21,16 +21,12 @@ export default async function PrivacyPage() {
 
   return (
     <div className="flex w-full min-h-screen flex-col bg-surface overflow-x-hidden">
-      {/* 1. Sub Navbar Breadcrumbs */}
       <PrivacyBreadcrumbs currentPage={data.breadcrumbCurrent} />
 
-      {/* 2. Main Privacy Layout (Sticky TOC + Content Cards) */}
       <PrivacyContainer data={data} />
 
-      {/* 3. Customer Reviews Slider */}
       <Reviews />
 
-      {/* 4. Footer */}
       <Footer />
     </div>
   );

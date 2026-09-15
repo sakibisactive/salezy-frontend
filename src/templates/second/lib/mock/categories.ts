@@ -2,15 +2,6 @@ import type { CategoriesData, Category } from "@/templates/second/types/categori
 import { CATALOG_PRODUCTS } from "@/templates/second/lib/mock/catalog";
 import { routes } from "@/config/routes";
 
-/**
- * Single source of truth for the categories the storefront offers.
- *
- * Add or remove an entry here (or serve a different list from the backend) and
- * every surface follows: the home-page grid, the header and hero menus, the
- * listing chips, filters, footer links and the product-detail strip.
- */
-
-/** Live product tallies, so a category never advertises a stale count. */
 const PRODUCT_COUNTS: Record<string, number> = CATALOG_PRODUCTS.reduce<Record<string, number>>(
   (counts, product) => {
     const key = product.category ?? "uncategorised";
@@ -24,7 +15,6 @@ export function productCountFor(slug: string): number {
   return PRODUCT_COUNTS[slug] ?? 0;
 }
 
-/** Definitions without counts; counts are attached below from the catalog. */
 const CATEGORY_DEFINITIONS: Omit<Category, "productCount">[] = [
   {
     id: "computers",

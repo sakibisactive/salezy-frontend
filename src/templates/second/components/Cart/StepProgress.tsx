@@ -6,7 +6,6 @@ import { StepCartIcon, StepCheckoutIcon, StepPaymentIcon } from "./icons";
 
 interface StepProgressProps {
   currentStepId?: string;
-  /** Supplied by the page from the API bridge. */
   steps: CheckoutStep[];
   className?: string;
 }
@@ -21,8 +20,6 @@ export default function StepProgress({
   );
   const currentIndex = activeIndex === -1 ? 0 : activeIndex;
 
-  // Fill to the middle of the active step, so the bar scales to any step count
-  // instead of assuming exactly three.
   const progressPercent =
     steps.length <= 1 ? 100 : ((currentIndex + 0.5) / steps.length) * 100;
 
@@ -48,22 +45,18 @@ export default function StepProgress({
       className={`w-full bg-surface pt-6 pb-4 sm:pt-8 sm:pb-6 ${className}`}
     >
       <div className="relative mx-auto flex w-full max-w-[612px] items-center justify-between px-4 sm:px-8">
-        {/* Full Base Background Line (Connecting step centers) */}
         <div
           className="absolute top-[34px] sm:top-[37px] left-12 right-12 h-[2px] bg-[#C1C7DE] -z-0 pointer-events-none"
           aria-hidden="true"
         >
-          {/* Animated Orange Progress Line */}
           <div
             className="h-full bg-brand transition-all duration-700 ease-in-out relative shadow-[0_0_6px_rgba(255,105,0,0.6)]"
             style={{ width: `${progressPercent}%` }}
           >
-            {/* Animated Glow Pulse at the head of the progress line */}
             <span className="absolute right-0 top-1/2 -translate-y-1/2 h-2 w-2 rounded-full bg-brand animate-ping opacity-75" />
           </div>
         </div>
 
-        {/* Step Items */}
         {steps.map((step, index) => {
           const isCurrent = index === currentIndex;
           const isCompleted = index < currentIndex;

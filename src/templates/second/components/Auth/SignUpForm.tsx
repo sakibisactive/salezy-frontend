@@ -101,12 +101,10 @@ export default function SignUpForm({ redirectPath = routes.account }: SignUpForm
   return (
     <div className="w-full max-w-[560px] rounded-2xl border border-border/70 bg-surface p-7 sm:p-10 md:p-12 shadow-xs">
       <div className="flex flex-col gap-6">
-        {/* Top Logo */}
         <div className="flex justify-center">
           <Logo />
         </div>
 
-        {/* Heading & Subtitle */}
         <div className="flex flex-col items-center text-center gap-1.5">
           <h1 className="text-2xl sm:text-3xl font-bold text-ink tracking-tight">
             Create Your Account
@@ -116,7 +114,6 @@ export default function SignUpForm({ redirectPath = routes.account }: SignUpForm
           </p>
         </div>
 
-        {/* Feedback Alerts */}
         {successMessage && (
           <div className="flex items-center gap-2.5 rounded-lg bg-emerald-50 border border-emerald-200 p-3.5 text-sm font-semibold text-emerald-800 animate-fade-in">
             <svg className="h-5 w-5 text-emerald-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -135,7 +132,6 @@ export default function SignUpForm({ redirectPath = routes.account }: SignUpForm
           </div>
         )}
 
-        {/* Social Auth: Google */}
         <button
           type="button"
           onClick={handleGoogleSignup}
@@ -167,7 +163,6 @@ export default function SignUpForm({ redirectPath = routes.account }: SignUpForm
           <span>Log in with Google</span>
         </button>
 
-        {/* Divider */}
         <div className="relative flex items-center justify-center">
           <div className="w-full border-t border-border/60" />
           <span className="absolute bg-surface px-4 text-xs font-semibold text-muted uppercase tracking-wider">
@@ -175,9 +170,7 @@ export default function SignUpForm({ redirectPath = routes.account }: SignUpForm
           </span>
         </div>
 
-        {/* Sign Up Form */}
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-          {/* Full Name */}
           <div className="flex flex-col gap-1.5">
             <label htmlFor="signup-name" className="text-sm font-bold text-ink">
               Full Name <span className="text-danger">*</span>
@@ -195,7 +188,6 @@ export default function SignUpForm({ redirectPath = routes.account }: SignUpForm
             />
           </div>
 
-          {/* Email */}
           <div className="flex flex-col gap-1.5">
             <label htmlFor="signup-email" className="text-sm font-bold text-ink">
               Email <span className="text-danger">*</span>
@@ -213,7 +205,6 @@ export default function SignUpForm({ redirectPath = routes.account }: SignUpForm
             />
           </div>
 
-          {/* Mobile Number */}
           <div className="flex flex-col gap-1.5">
             <label htmlFor="signup-mobile" className="text-sm font-bold text-ink">
               Mobile Number <span className="text-danger">*</span>
@@ -231,7 +222,6 @@ export default function SignUpForm({ redirectPath = routes.account }: SignUpForm
             />
           </div>
 
-          {/* Password */}
           <div className="flex flex-col gap-1.5">
             <label htmlFor="signup-password" className="text-sm font-bold text-ink">
               Password <span className="text-danger">*</span>
@@ -268,7 +258,6 @@ export default function SignUpForm({ redirectPath = routes.account }: SignUpForm
             </div>
           </div>
 
-          {/* Confirm Password */}
           <div className="flex flex-col gap-1.5">
             <label htmlFor="signup-confirm-password" className="text-sm font-bold text-ink">
               Confirm Password <span className="text-danger">*</span>
@@ -305,7 +294,6 @@ export default function SignUpForm({ redirectPath = routes.account }: SignUpForm
             </div>
           </div>
 
-          {/* Terms Agreement Checkbox */}
           <div className="flex items-start gap-2.5 pt-1">
             <input
               id="agree-terms"
@@ -329,7 +317,6 @@ export default function SignUpForm({ redirectPath = routes.account }: SignUpForm
             </label>
           </div>
 
-          {/* Submit Button */}
           <button
             type="submit"
             disabled={isLoading || isGoogleLoading}
@@ -346,7 +333,6 @@ export default function SignUpForm({ redirectPath = routes.account }: SignUpForm
           </button>
         </form>
 
-        {/* Footer Link */}
         <div className="text-center pt-2 border-t border-border/40 text-sm text-muted">
           Already have an account?{" "}
           <Link

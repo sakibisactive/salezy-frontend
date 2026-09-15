@@ -14,7 +14,6 @@ export default function ProductWarranty({ warranty }: ProductWarrantyProps) {
       <h3 className="text-xl font-bold text-ink sm:text-2xl">Warranty & Return Policy</h3>
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-        {/* Warranty summary card */}
         <div className="flex flex-col gap-3 rounded-xl border border-border/20 bg-surface-muted/30 p-5">
           <div className="flex items-center gap-2.5 text-brand">
             <GuaranteeIcon className="h-6 w-6" />
@@ -25,7 +24,6 @@ export default function ProductWarranty({ warranty }: ProductWarrantyProps) {
           </p>
         </div>
 
-        {/* Return policy card */}
         <div className="flex flex-col gap-3 rounded-xl border border-border/20 bg-surface-muted/30 p-5">
           <div className="flex items-center gap-2.5 text-brand">
             <DeliveryIcon className="h-6 w-6" />
@@ -37,7 +35,6 @@ export default function ProductWarranty({ warranty }: ProductWarrantyProps) {
         </div>
       </div>
 
-      {/* Coverage list */}
       <div className="flex flex-col gap-3">
         <h4 className="text-base font-bold text-ink">What is Covered</h4>
         <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -50,7 +47,6 @@ export default function ProductWarranty({ warranty }: ProductWarrantyProps) {
         </ul>
       </div>
 
-      {/* Claim process */}
       <div className="flex flex-col gap-3 border-t border-border/20 pt-4">
         <h4 className="text-base font-bold text-ink">How to Claim Warranty</h4>
         <ol className="flex flex-col gap-2">

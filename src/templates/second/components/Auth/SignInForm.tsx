@@ -104,12 +104,10 @@ export default function SignInForm({
   return (
     <div className="w-full max-w-[560px] rounded-2xl border border-border/70 bg-surface p-7 sm:p-10 md:p-12 shadow-xs">
       <div className="flex flex-col gap-6">
-        {/* Top Logo */}
         <div className="flex justify-center">
           <Logo />
         </div>
 
-        {/* Heading & Subtitle */}
         <div className="flex flex-col items-center text-center gap-1.5">
           <h1 className="text-2xl sm:text-3xl font-bold text-ink tracking-tight">
             {heading}
@@ -117,7 +115,6 @@ export default function SignInForm({
           <p className="text-sm text-muted">{subheading}</p>
         </div>
 
-        {/* Feedback Alerts */}
         {successMessage && (
           <div className="flex items-center gap-2.5 rounded-lg bg-emerald-50 border border-emerald-200 p-3.5 text-sm font-semibold text-emerald-800 animate-fade-in">
             <svg className="h-5 w-5 text-emerald-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -136,7 +133,6 @@ export default function SignInForm({
           </div>
         )}
 
-        {/* Social Auth: Google */}
         <button
           type="button"
           onClick={handleGoogleLogin}
@@ -168,7 +164,6 @@ export default function SignInForm({
           <span>Log in with Google</span>
         </button>
 
-        {/* Divider */}
         <div className="relative flex items-center justify-center">
           <div className="w-full border-t border-border/60" />
           <span className="absolute bg-surface px-4 text-xs font-semibold text-muted uppercase tracking-wider">
@@ -176,9 +171,7 @@ export default function SignInForm({
           </span>
         </div>
 
-        {/* Sign In Form */}
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-          {/* Email */}
           <div className="flex flex-col gap-1.5">
             <label htmlFor="signin-email" className="text-sm font-bold text-ink">
               Email <span className="text-danger">*</span>
@@ -196,7 +189,6 @@ export default function SignInForm({
             />
           </div>
 
-          {/* Password */}
           <div className="flex flex-col gap-1.5">
             <label htmlFor="signin-password" className="text-sm font-bold text-ink">
               Password <span className="text-danger">*</span>
@@ -233,7 +225,6 @@ export default function SignInForm({
             </div>
           </div>
 
-          {/* Options Row: Remember Me & Forgot Password */}
           <div className="flex items-center justify-between pt-1">
             <label className="flex items-center gap-2 text-sm text-ink cursor-pointer select-none">
               <input
@@ -256,7 +247,6 @@ export default function SignInForm({
             </button>
           </div>
 
-          {/* Submit Button */}
           <button
             type="submit"
             disabled={isLoading || isGoogleLoading}
@@ -273,7 +263,6 @@ export default function SignInForm({
           </button>
         </form>
 
-        {/* Footer Link */}
         <div className="text-center pt-2 border-t border-border/40 text-sm text-muted">
           Don&apos;t have an account?{" "}
           <Link

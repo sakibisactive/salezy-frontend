@@ -1,6 +1,5 @@
 export interface AboutHeroData {
   title: string;
-  /** Word or phrase inside `title` to accent, instead of matching a brand string. */
   titleHighlight?: string;
   paragraphs: string[];
   mainImage: string;
@@ -42,9 +41,7 @@ export interface AboutPerformanceData {
 
 export interface AboutStatItem {
   id: string;
-  /** Numeric value, so it can be formatted or animated. */
   value: number;
-  /** Rendered after the value, e.g. "+" or "K". */
   suffix?: string;
   label: string;
 }
@@ -56,7 +53,6 @@ export interface AboutStatsData {
 }
 
 export interface AboutSocialLink {
-  /** Any platform in the shared SocialIcon registry. */
   platform: string;
   url: string;
 }

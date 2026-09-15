@@ -6,15 +6,10 @@ import HeaderActions from "./Header/HeaderActions";
 import MobileMenu from "./Header/MobileMenu";
 
 interface HeaderProps {
-  /** Inject navigation data; omit to self-fetch from the API bridge. */
   data?: HeaderData;
   className?: string;
 }
 
-/**
- * Server component so navigation can come from the backend. Its interactive
- * children stay client components and receive everything as props.
- */
 export default async function Header({ data, className = "" }: HeaderProps) {
   const header = data ?? (await getHeaderData());
 

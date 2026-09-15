@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
 import type { CategoryListingFilters, SortOption } from "@/templates/second/types/categoryListing";
 import type { Product } from "@/templates/second/types/product";
+import { useCatalogStore } from "@/store/useCatalogStore";
 import ResultsToolbar from "./ResultsToolbar";
 import ProductGrid from "./ProductGrid";
 import ProductListCard from "./ProductListCard";
@@ -29,7 +29,8 @@ export default function ProductViewContainer({
   basePath,
   products,
 }: ProductViewContainerProps) {
-  const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
+  const viewMode = useCatalogStore((state) => state.viewMode);
+  const setViewMode = useCatalogStore((state) => state.setViewMode);
 
   return (
     <div className="flex flex-col gap-6">

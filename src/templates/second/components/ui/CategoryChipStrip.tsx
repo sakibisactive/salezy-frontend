@@ -43,7 +43,6 @@ export default function CategoryChipStrip({
       aria-label="Category Navigation"
     >
       <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-4">
-        {/* Left Scroll Button */}
         <button
           type="button"
           onClick={() => handleScroll("left")}
@@ -55,7 +54,6 @@ export default function CategoryChipStrip({
           </svg>
         </button>
 
-        {/* Categories Carousel */}
         <div
           ref={scrollRef}
           className="flex flex-1 items-center justify-between gap-2 overflow-x-auto py-1 sm:gap-4 lg:justify-center lg:gap-6 scrollbar-none no-scrollbar"
@@ -108,7 +106,6 @@ export default function CategoryChipStrip({
           })}
         </div>
 
-        {/* Right Scroll Button */}
         <button
           type="button"
           onClick={() => handleScroll("right")}

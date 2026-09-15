@@ -18,21 +18,18 @@ export default function AboutProvides({ data, className = "" }: AboutProvidesPro
       className={`w-full bg-surface px-4 py-12 sm:px-8 md:px-12 lg:px-16 xl:px-[120px] sm:py-16 ${className}`}
     >
       <div className="mx-auto flex w-full max-w-[1440px] flex-col items-center gap-10 sm:gap-14">
-        {/* Section Heading with orange 'Provide?' */}
         <HighlightedHeading
           text={title}
           highlight={titleHighlight}
           className="text-center text-2xl font-bold tracking-tight text-ink sm:text-3xl lg:text-[36px]"
         />
 
-        {/* 3-Column Responsive Feature Card Grid */}
         <div className="grid w-full grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {items.map((item) => (
             <div
               key={item.id}
               className="flex flex-col items-center text-center rounded-2xl border border-border bg-white p-8 sm:p-10 shadow-[0_2px_12px_rgba(0,0,0,0.02)] transition-all duration-300 hover:-translate-y-1 hover:border-brand hover:shadow-lg group"
             >
-              {/* Feature Icon (90x90px) */}
               <div className="relative mb-4 flex h-[90px] w-[90px] items-center justify-center transition-transform duration-300 group-hover:scale-110">
                 <Image
                   src={item.icon}
@@ -43,17 +40,14 @@ export default function AboutProvides({ data, className = "" }: AboutProvidesPro
                 />
               </div>
 
-              {/* Title */}
               <h3 className="text-xl sm:text-[22px] font-bold text-ink tracking-tight">
                 {item.title}
               </h3>
 
-              {/* Description */}
               <p className="mt-2 text-sm sm:text-base text-subtle leading-relaxed line-clamp-3">
                 {item.description}
               </p>
 
-              {/* Read More Link */}
               <Link
                 href={item.href}
                 className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-brand transition-colors hover:text-brand-strong"

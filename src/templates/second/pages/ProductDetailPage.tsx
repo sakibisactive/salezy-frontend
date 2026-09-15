@@ -41,43 +41,33 @@ export default async function SecondProductPage({ params }: ProductPageProps) {
     <div className="w-full">
       <h1 className="sr-only">{pageTitle(product.name)}</h1>
 
-      {/* Breadcrumbs */}
       <CategoryBreadcrumb items={product.breadcrumb} />
 
-      {/* Category Icons Quick-Navigation Strip */}
       <CategoryChipStrip
         chips={product.categoryChips}
         activeChipId={product.activeCategoryChipId}
       />
 
-      {/* Main Product Hero / Gallery & Info Section */}
       <section className="w-full bg-surface px-4 py-8 sm:px-8 md:px-12 lg:px-16 xl:px-[120px] sm:py-12 lg:py-16">
         <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-10 lg:flex-row lg:items-start lg:gap-14">
-          {/* Left Column: Gallery */}
           <div className="w-full lg:w-1/2">
             <ProductGallery images={product.images} productName={product.name} />
           </div>
 
-          {/* Right Column: Purchasing & Specifications */}
           <div className="w-full lg:w-1/2">
             <ProductInfo product={product} />
           </div>
         </div>
       </section>
 
-      {/* Product Deep Tabs (Specs, Description, Warranty, Reviews) */}
       <ProductTabs product={product} />
 
-      {/* Related Products Carousel / Grid */}
       <RelatedProducts products={product.relatedProducts} />
 
-      {/* Trust Badges */}
       <TrustBadges />
 
-      {/* Customer Testimonials Carousel */}
       <Reviews />
 
-      {/* Footer */}
       <Footer />
     </div>
   );

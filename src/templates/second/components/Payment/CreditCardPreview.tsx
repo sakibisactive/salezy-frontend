@@ -10,7 +10,6 @@ interface CreditCardPreviewProps {
 export default function CreditCardPreview({ className = "" }: CreditCardPreviewProps) {
   const cardData = usePaymentStore((state) => state.cardData);
 
-  // Format display card number
   const rawNumber = cardData.cardNumber.replace(/\s+/g, "");
   let displayCardNumber = "3455 4562 7710 3507";
   if (rawNumber.length > 0) {
@@ -29,7 +28,6 @@ export default function CreditCardPreview({ className = "" }: CreditCardPreviewP
         background: "linear-gradient(135deg, #15074C 0%, #0D0D15 60%, #070707 100%)",
       }}
     >
-      {/* Background Concentric Lines & Ambience */}
       <div className="pointer-events-none absolute inset-0 -z-0 opacity-20">
         <svg
           viewBox="0 0 419 265"
@@ -43,7 +41,6 @@ export default function CreditCardPreview({ className = "" }: CreditCardPreviewP
         </svg>
       </div>
 
-      {/* Background Noise Texture */}
       <div
         className="pointer-events-none absolute inset-0 -z-0 opacity-15 mix-blend-overlay"
         style={{
@@ -52,9 +49,7 @@ export default function CreditCardPreview({ className = "" }: CreditCardPreviewP
         }}
       />
 
-      {/* Top Row: Chip & Visa Logo */}
       <div className="relative z-10 flex items-center justify-between">
-        {/* Chip */}
         <div className="relative h-8 w-11 sm:h-9 sm:w-12">
           <Image
             src="/second/icons/payment/chip.svg"
@@ -65,7 +60,6 @@ export default function CreditCardPreview({ className = "" }: CreditCardPreviewP
           />
         </div>
 
-        {/* Visa Logo */}
         <div className="relative h-5 w-14 sm:h-6 sm:w-16">
           <Image
             src="/second/icons/payment/visa.svg"
@@ -77,14 +71,12 @@ export default function CreditCardPreview({ className = "" }: CreditCardPreviewP
         </div>
       </div>
 
-      {/* Middle Row: Card Number */}
       <div className="relative z-10 my-auto pt-2">
         <p className="font-mono text-lg sm:text-xl md:text-[22px] tracking-[0.18em] font-semibold text-[#F2F2F2] drop-shadow-sm">
           {displayCardNumber}
         </p>
       </div>
 
-      {/* Bottom Row: Cardholder Name & Expiry */}
       <div className="relative z-10 flex items-end justify-between text-[#F2F2F2]">
         <div className="flex flex-col gap-0.5 max-w-[65%]">
           <span className="text-[9px] uppercase tracking-wider text-white/60 font-medium">

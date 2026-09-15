@@ -1,9 +1,5 @@
 import type { CategoryListingFilters } from "@/templates/second/types/categoryListing";
 
-/**
- * Array filter key. Can be any attribute key (e.g. brand, availability, memory,
- * color, size, etc.) configured by the client or catalog.
- */
 export type ArrayFilterKey = string;
 
 export type RawSearchParams = Record<string, string | string[] | undefined>;
@@ -34,7 +30,6 @@ export function parseCategoryFilters(searchParams: RawSearchParams): CategoryLis
   const page = readAll(searchParams, "page")[0];
   if (page && !Number.isNaN(Number(page))) filters.page = Math.max(1, Math.floor(Number(page)));
 
-  // Dynamically parse all array/facet parameters from searchParams
   for (const [key, rawValue] of Object.entries(searchParams)) {
     if (RESERVED_SCALAR_KEYS.has(key)) continue;
     const values = (Array.isArray(rawValue) ? rawValue : [rawValue])
@@ -55,7 +50,6 @@ export function filtersToSearchParams(filters: CategoryListingFilters): URLSearc
   if (filters.sort) params.set("sort", filters.sort);
   if (filters.page && filters.page > 1) params.set("page", String(filters.page));
 
-  // Dynamically serialize any facet filters
   for (const [key, value] of Object.entries(filters)) {
     if (RESERVED_SCALAR_KEYS.has(key)) continue;
     if (Array.isArray(value)) {

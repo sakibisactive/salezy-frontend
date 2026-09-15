@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { Public_Sans, Audiowide, Bai_Jamjuree, Roboto, Inter } from "next/font/google";
 import "./globals.css";
-import { siteConfig } from "@/config/site";
 import { getSiteConfig } from "@/lib/api/siteConfig";
+import ToastContainer from "@/components/dynamic/ToastContainer";
+import QuickViewModal from "@/components/dynamic/QuickViewModal";
 
 const publicSans = Public_Sans({
   variable: "--font-public-sans",
@@ -60,7 +61,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="en"
       className={`${publicSans.variable} ${audiowide.variable} ${baiJamjuree.variable} ${roboto.variable} ${inter.variable} overflow-x-hidden antialiased`}
     >
-      <body className="min-w-0 overflow-x-hidden">{children}</body>
+      <body className="min-w-0 overflow-x-hidden">
+        {children}
+        <ToastContainer />
+        <QuickViewModal />
+      </body>
     </html>
   );
 }

@@ -24,7 +24,6 @@ export default async function Footer({ data, className = "" }: FooterProps) {
 
   return (
     <footer className={`w-full border-t border-dashed border-white/20 bg-ink-soft ${className}`.trim()}>
-      {/* Top Row: Brand & Newsletter */}
       <div className="w-full px-4 pt-12 pb-10 sm:px-8 md:px-12 lg:px-16 xl:px-[120px]">
         <div className="mx-auto flex w-full max-w-[1440px] flex-col items-start gap-8 lg:flex-row lg:items-start lg:justify-between">
           <div className="flex w-full max-w-[560px] flex-col items-start gap-4">
@@ -41,7 +40,6 @@ export default async function Footer({ data, className = "" }: FooterProps) {
         </div>
       </div>
 
-      {/* Middle Row: Links & Social — renders every column the API returns. */}
       <div className="w-full px-4 py-8 sm:px-8 md:px-12 lg:px-16 xl:px-[120px]">
         <div className="mx-auto flex w-full max-w-[1440px] flex-col items-start justify-between gap-8 lg:flex-row lg:items-start">
           <div className="flex flex-col gap-8 sm:flex-row sm:flex-wrap sm:gap-14 lg:gap-20">
@@ -56,7 +54,6 @@ export default async function Footer({ data, className = "" }: FooterProps) {
         </div>
       </div>
 
-      {/* Bottom Row: Copyright & Legal */}
       <div className="w-full border-t border-dashed border-white/20 px-4 py-6 sm:px-8 md:px-12 lg:px-16 xl:px-[120px]">
         <div className="mx-auto flex w-full max-w-[1440px] flex-col items-center justify-between gap-4 text-xs text-border sm:flex-row">
           <span>{copyright}</span>

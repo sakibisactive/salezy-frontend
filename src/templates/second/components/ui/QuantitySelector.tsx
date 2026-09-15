@@ -28,7 +28,6 @@ export default function QuantitySelector({
   disabled = false,
   className = "",
 }: QuantitySelectorProps) {
-  // Default padZero to true for vertical stepper, false for horizontal
   const shouldPadZero = padZero !== undefined ? padZero : variant === "vertical";
 
   const displayValue = shouldPadZero && value < 10 ? `0${value}` : `${value}`;
@@ -88,7 +87,6 @@ export default function QuantitySelector({
     );
   }
 
-  // variant === "vertical" (default, as in ProductInfo)
   return (
     <div
       className={`flex h-13 w-32 shrink-0 items-center justify-between rounded-xl border border-border/40 bg-surface px-4 ${className}`}

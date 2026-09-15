@@ -87,9 +87,7 @@ export default function ContactFormSection({
       className={`w-full bg-surface px-4 py-12 sm:px-8 md:px-12 lg:px-16 xl:px-[120px] sm:py-16 ${className}`}
     >
       <div className="mx-auto flex w-full max-w-[1440px] flex-col lg:flex-row items-center lg:items-stretch gap-8 lg:gap-10 xl:gap-12">
-        {/* Left Side: Form Container (Expands fully across all available space) */}
         <div className="flex w-full flex-1 flex-col items-start gap-6">
-          {/* Header Block */}
           <div className="flex flex-col items-start gap-2">
             <span className="text-sm sm:text-base font-bold uppercase tracking-wider text-brand">
               {badge}
@@ -102,7 +100,6 @@ export default function ContactFormSection({
             </p>
           </div>
 
-          {/* Feedback message banner */}
           {feedback && (
             <div
               className={`w-full rounded-xl p-4 text-sm font-medium animate-fade-in ${
@@ -115,9 +112,7 @@ export default function ContactFormSection({
             </div>
           )}
 
-          {/* Contact Input Fields */}
           <form onSubmit={handleSubmit} className="flex w-full flex-col gap-4 sm:gap-5">
-            {/* Row 1: First Name & Your Email */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <input
                 type="text"
@@ -137,7 +132,6 @@ export default function ContactFormSection({
               />
             </div>
 
-            {/* Row 2: Your Phone & Subject */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <input
                 type="tel"
@@ -155,7 +149,6 @@ export default function ContactFormSection({
               />
             </div>
 
-            {/* Row 3: Message Textarea */}
             <textarea
               required
               rows={6}
@@ -165,7 +158,6 @@ export default function ContactFormSection({
               className="h-[180px] sm:h-[200px] w-full resize-none rounded-xl border border-line-soft bg-white p-4 text-base text-ink placeholder:text-ink-muted transition-colors focus:border-brand focus:outline-none"
             />
 
-            {/* Submit Button (196x64px in Figma) */}
             <button
               type="submit"
               disabled={isSubmitting}
@@ -183,7 +175,6 @@ export default function ContactFormSection({
           </form>
         </div>
 
-        {/* Right Side: Graphic Banner (Expanded to fill row smoothly) */}
         <div className="relative w-full lg:w-[400px] xl:w-[460px] h-[340px] sm:h-[440px] lg:h-auto min-h-[500px] lg:min-h-[560px] shrink-0 overflow-hidden rounded-2xl border border-border/40 shadow-md">
           <Image
             src={bannerImage}

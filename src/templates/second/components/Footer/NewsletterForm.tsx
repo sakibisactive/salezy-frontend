@@ -57,7 +57,6 @@ export default function NewsletterForm({
         </button>
       </form>
 
-      {/* Inline feedback keeps the flow on-page instead of an alert() dialog. */}
       <p aria-live="polite" className="min-h-4 text-xs">
         {status === "success" && <span className="text-emerald-400">{successMessage}</span>}
         {status === "error" && <span className="text-red-400">{errorMessage}</span>}

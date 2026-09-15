@@ -29,7 +29,6 @@ export default function AccountWishlistSection({
           actionHref={viewAllHref}
         />
 
-        {/* 5-Column Product Grid with Left Alignment */}
         <div className="grid grid-cols-1 justify-items-center gap-x-6 gap-y-8 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 sm:justify-items-start">
           {products.slice(0, 5).map((product) => (
             <ProductCard key={product.id} product={product} />

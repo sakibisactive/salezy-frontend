@@ -19,7 +19,6 @@ export default function CheckoutOrderSummary({
 }: CheckoutOrderSummaryProps) {
   const router = useRouter();
 
-  // Cart store
   const items = useCartStore((state) => state.items);
   const getSubtotal = useCartStore((state) => state.getSubtotal);
   const getShipping = useCartStore((state) => state.getShipping);
@@ -28,10 +27,8 @@ export default function CheckoutOrderSummary({
   const applyPromo = useCartStore((state) => state.applyPromo);
   const removePromo = useCartStore((state) => state.removePromo);
 
-  // Checkout store
   const validate = useCheckoutStore((state) => state.validate);
 
-  // Local discount input
   const [promoInput, setPromoInput] = useState("");
   const [promoMessage, setPromoMessage] = useState<{ text: string; isError: boolean } | null>(null);
   const [isApplying, setIsApplying] = useState(false);
@@ -70,7 +67,6 @@ export default function CheckoutOrderSummary({
     if (isValid) {
       router.push(paymentHref);
     } else {
-      // Scroll to form error smoothly
       window.scrollTo({ top: 200, behavior: "smooth" });
     }
   };
@@ -84,7 +80,6 @@ export default function CheckoutOrderSummary({
         Your Order
       </h2>
 
-      {/* Mini Order Items List */}
       <div className="flex flex-col gap-3.5 max-h-[340px] overflow-y-auto pr-1">
         {items.map((item) => {
           const formattedLastPrice = item.originalPrice
@@ -100,7 +95,6 @@ export default function CheckoutOrderSummary({
               key={item.id}
               className="flex items-center gap-3.5 rounded-xl border border-border bg-white p-3.5 transition-shadow hover:shadow-xs"
             >
-              {/* Product Thumbnail */}
               <div className="relative flex h-20 w-20 sm:h-24 sm:w-24 shrink-0 items-center justify-center rounded-lg bg-surface-pale p-1.5 overflow-hidden">
                 <Image
                   src={item.image}
@@ -111,7 +105,6 @@ export default function CheckoutOrderSummary({
                 />
               </div>
 
-              {/* Product Details */}
               <div className="flex flex-1 flex-col gap-1 overflow-hidden">
                 <h3 className="line-clamp-2 text-xs sm:text-sm font-semibold text-ink">
                   {item.name}
@@ -136,7 +129,6 @@ export default function CheckoutOrderSummary({
         })}
       </div>
 
-      {/* Discount Code Input Row */}
       <div className="flex flex-col gap-2 border-t border-line-faint pt-4">
         {promoCode ? (
           <div className="flex items-center justify-between rounded-lg border border-green-200 bg-green-50/60 px-4 py-2.5 text-sm">
@@ -180,9 +172,7 @@ export default function CheckoutOrderSummary({
         )}
       </div>
 
-      {/* Bill Breakdown */}
       <div className="flex flex-col gap-3 border-t border-line-faint pt-4 text-sm sm:text-base">
-        {/* Subtotal */}
         <div className="flex items-center justify-between text-subtle">
           <span>Subtotal</span>
           <span className="font-medium text-ink-deep-slate">
@@ -190,7 +180,6 @@ export default function CheckoutOrderSummary({
           </span>
         </div>
 
-        {/* Discount */}
         <div className="flex items-center justify-between text-subtle">
           <span>Discount</span>
           <span className="font-medium text-ink-deep-slate">
@@ -198,7 +187,6 @@ export default function CheckoutOrderSummary({
           </span>
         </div>
 
-        {/* Shipment Cost */}
         <div className="flex items-center justify-between text-subtle">
           <span>Shipment cost</span>
           <span className={`font-medium ${shipping === 0 ? "text-green-600 font-semibold" : "text-ink-deep-slate"}`}>
@@ -208,7 +196,6 @@ export default function CheckoutOrderSummary({
           </span>
         </div>
 
-        {/* Divider Line (Line 18 in Figma) */}
         <div className="border-t border-border pt-3 mt-1 flex items-center justify-between">
           <span className="text-base font-bold text-ink-graphite">Grand Total</span>
           <span className="text-lg font-bold text-ink-graphite">
@@ -217,7 +204,6 @@ export default function CheckoutOrderSummary({
         </div>
       </div>
 
-      {/* Primary Action Button */}
       <button
         type="button"
         onClick={handleContinueToPay}

@@ -1,12 +1,5 @@
 import type { AuthUser, SignInFormData, SignUpFormData } from "@/templates/second/types/auth";
 
-/**
- * Mock account directory.
- *
- * Exists so sign-in actually validates credentials while there is no backend —
- * previously any non-empty password was accepted, which hid every bug in the
- * flow. Replaced wholesale by `POST /auth/login` once the backend is live.
- */
 export interface MockAccount extends AuthUser {
   password: string;
 }
@@ -38,7 +31,6 @@ export const MOCK_ACCOUNTS: MockAccount[] = [
   },
 ];
 
-/** The account a simulated Google sign-in resolves to. */
 export const demoAuthUser: AuthUser = {
   id: MOCK_ACCOUNTS[0].id,
   fullName: MOCK_ACCOUNTS[0].fullName,
@@ -52,7 +44,6 @@ export function findMockAccount(email: string): MockAccount | undefined {
   return MOCK_ACCOUNTS.find((account) => account.email.toLowerCase() === needle);
 }
 
-/** Strip the password before anything leaves this module. */
 export function toAuthUser(account: MockAccount): AuthUser {
   const { password: _password, ...user } = account;
   void _password;

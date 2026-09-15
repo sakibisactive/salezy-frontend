@@ -1,11 +1,13 @@
 "use client";
 
-import { useState, useEffect, useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useCartStore } from "@/templates/second/store/useCartStore";
-import { useWishlistStore } from "@/templates/second/store/useWishlistStore";
-import { useAuthStore } from "@/templates/second/store/useAuthStore";
+import { useCartStore } from "@/store/useCartStore";
+import { useWishlistStore } from "@/store/useWishlistStore";
+import { useAuthStore } from "@/store/useAuthStore";
+import { useUiStore } from "@/store/useUiStore";
+import { useSearchStore } from "@/store/useSearchStore";
 import { ALL_PRODUCTS } from "@/templates/second/lib/mock/categoryListing";
 import { searchProducts } from "@/templates/second/lib/catalog";
 import { formatMoney } from "@/lib/format";
@@ -15,7 +17,6 @@ import type { NavLink } from "@/templates/second/types/nav";
 import { routes } from "@/config/routes";
 
 interface HeaderActionsProps {
-  /** Quick-pick categories shown in the search overlay. */
   quickCategories?: NavLink[];
   searchPlaceholder?: string;
   trendingSearches?: string[];
@@ -32,15 +33,19 @@ export default function HeaderActions({
   cartHref = routes.cart,
   wishlistHref = routes.accountTab("wishlist"),
 }: HeaderActionsProps) {
-  const [isSearchOpen, setIsSearchOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
+  const isSearchOpen = useUiStore((state) => state.isSearchOpen);
+  const setIsSearchOpen = useUiStore((state) => state.setSearchOpen);
+  const searchQuery = useSearchStore((state) => state.query);
+  const setSearchQuery = useSearchStore((state) => state.setQuery);
+  const addRecentSearch = useSearchStore((state) => state.addRecentSearch);
+  const recentSearches = useSearchStore((state) => state.recentSearches);
+
   const router = useRouter();
 
   const cartCount = useCartStore((state) => state.count);
   const wishlistCount = useWishlistStore((state) => state.ids.length);
   const sessionUser = useAuthStore((state) => state.user);
 
-  // Close search overlay on Escape and lock body scroll
   useEffect(() => {
     if (!isSearchOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -53,9 +58,8 @@ export default function HeaderActions({
       window.removeEventListener("keydown", handleKeyDown);
       document.body.style.overflow = originalOverflow;
     };
-  }, [isSearchOpen]);
+  }, [isSearchOpen, setIsSearchOpen]);
 
-  // Dynamic trending searches from best-selling & top-rated catalog items
   const dynamicTrendingSearches = useMemo(() => {
     if (trendingSearches && trendingSearches.length > 0) return trendingSearches;
     const candidates = ALL_PRODUCTS
@@ -79,7 +83,6 @@ export default function HeaderActions({
     return Array.from(terms);
   }, [trendingSearches]);
 
-  // Real-time matched products before clicking search button
   const trimmedQuery = searchQuery.trim();
   const matchedProducts = useMemo(() => {
     if (!trimmedQuery) return [];
@@ -91,12 +94,14 @@ export default function HeaderActions({
   const handleSearchSubmit = (e?: React.FormEvent) => {
     if (e) e.preventDefault();
     if (!trimmedQuery) return;
+    addRecentSearch(trimmedQuery);
     setIsSearchOpen(false);
     router.push(routes.search(trimmedQuery));
   };
 
   const handleSelectProduct = (href: string) => {
     setIsSearchOpen(false);
+    if (trimmedQuery) addRecentSearch(trimmedQuery);
     setSearchQuery("");
     router.push(href);
   };
@@ -104,14 +109,12 @@ export default function HeaderActions({
   return (
     <>
       <div className="flex items-center gap-2 sm:gap-2.5">
-        {/* 1. Search Icon Button -> Triggers Interactive Quick Search Dialog */}
         <IconButton
           icon={<SearchIcon className="h-5 w-5" />}
           label="Search products"
           onClick={() => setIsSearchOpen(true)}
         />
 
-        {/* 2. User / Profile Icon Button -> Navigates to /my-account */}
         <IconButton
           icon={
             sessionUser ? (
@@ -125,7 +128,6 @@ export default function HeaderActions({
           className="hidden sm:flex"
         />
 
-        {/* 3. Wishlist / Heart Icon Button */}
         <IconButton
           icon={<HeartIcon className="h-5 w-5" />}
           label="Wishlist"
@@ -134,7 +136,6 @@ export default function HeaderActions({
           className="hidden sm:flex"
         />
 
-        {/* 4. Cart / Bag Icon Button -> Navigates to /cart */}
         <IconButton
           icon={<BagIcon className="h-5 w-5" />}
           label="Cart"
@@ -143,7 +144,6 @@ export default function HeaderActions({
         />
       </div>
 
-      {/* Interactive Live Search Modal */}
       {isSearchOpen && (
         <div
           role="dialog"
@@ -155,7 +155,6 @@ export default function HeaderActions({
           }}
         >
           <div className="w-full max-w-2xl max-h-[85vh] rounded-2xl bg-surface p-5 sm:p-6 shadow-2xl border border-border flex flex-col gap-4 overflow-hidden animate-scale-up">
-            {/* Modal Search Input Form */}
             <div className="flex items-center justify-between gap-3 border-b border-border/40 pb-4 shrink-0">
               <form onSubmit={handleSearchSubmit} className="flex flex-1 items-center gap-3">
                 <SearchIcon className="h-5 w-5 text-brand shrink-0" />
@@ -194,7 +193,6 @@ export default function HeaderActions({
               </button>
             </div>
 
-            {/* Results Area */}
             <div className="flex-1 overflow-y-auto [scrollbar-width:thin] pr-1 flex flex-col gap-4">
               {trimmedQuery ? (
                 displayedMatches.length > 0 ? (
@@ -282,9 +280,27 @@ export default function HeaderActions({
                   </div>
                 )
               ) : (
-                /* Empty query state: trending searches and popular categories */
                 <div className="flex flex-col gap-5 py-2">
-                  {/* Trending Searches */}
+                  {recentSearches.length > 0 && (
+                    <div className="flex flex-col gap-2.5">
+                      <span className="text-xs font-bold text-muted uppercase tracking-wider">
+                        Recent Searches
+                      </span>
+                      <div className="flex flex-wrap gap-2">
+                        {recentSearches.map((term) => (
+                          <button
+                            key={term}
+                            type="button"
+                            onClick={() => setSearchQuery(term)}
+                            className="px-3.5 py-1.5 rounded-full border border-brand/40 bg-brand/5 text-brand text-xs font-medium hover:bg-brand hover:text-white transition-colors cursor-pointer"
+                          >
+                            {term}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
                   <div className="flex flex-col gap-2.5">
                     <span className="text-xs font-bold text-muted uppercase tracking-wider">
                       Trending Searches
@@ -305,7 +321,6 @@ export default function HeaderActions({
                     </div>
                   </div>
 
-                  {/* Popular Categories */}
                   {quickCategories.length > 0 && (
                     <div className="flex flex-col gap-2.5">
                       <span className="text-xs font-bold text-muted uppercase tracking-wider">

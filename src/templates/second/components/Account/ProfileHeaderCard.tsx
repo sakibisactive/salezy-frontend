@@ -4,7 +4,6 @@ import Avatar from "@/templates/second/components/ui/Avatar";
 interface ProfileHeaderCardProps {
   profile: UserProfile;
   onEditClick?: () => void;
-  /** Receives the chosen file when the shopper picks a new photo. */
   onAvatarChange?: (file: File) => void;
   verifiedLabel?: string;
   editLabel?: string;
@@ -20,9 +19,7 @@ export default function ProfileHeaderCard({
   return (
     <div className="rounded-xl border border-border bg-surface p-6 sm:p-8 shadow-xs">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-        {/* Left: Avatar & Info */}
         <div className="flex items-center gap-5">
-          {/* Avatar Container with Edit Camera Badge */}
           <div className="relative h-20 w-20 shrink-0">
             <Avatar
               src={profile.avatarUrl}
@@ -85,7 +82,6 @@ export default function ProfileHeaderCard({
           </div>
         </div>
 
-        {/* Right Action: Edit Profile */}
         <div className="flex items-center gap-3 self-start sm:self-center">
           <button
             type="button"

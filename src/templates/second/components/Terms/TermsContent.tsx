@@ -8,7 +8,6 @@ interface TermsContentProps {
 export default function TermsContent({ header, sections }: TermsContentProps) {
   return (
     <div className="flex flex-1 min-w-0 flex-col gap-6">
-      {/* 1. Header Overview / Last Updated Card */}
       <section
         aria-labelledby="terms-overview"
         className="rounded-xl border border-border bg-surface p-6 sm:p-8 shadow-xs"
@@ -40,7 +39,6 @@ export default function TermsContent({ header, sections }: TermsContentProps) {
         </div>
       </section>
 
-      {/* 2. Structured Legal Sections */}
       {sections.map((section, idx) => (
         <section
           key={section.id}
@@ -49,7 +47,6 @@ export default function TermsContent({ header, sections }: TermsContentProps) {
           className="rounded-xl border border-border bg-surface p-6 sm:p-8 shadow-xs scroll-mt-24 transition-colors hover:border-border/80"
         >
           <div className="flex flex-col gap-4">
-            {/* Section Header */}
             <div className="flex items-center justify-between gap-4 border-b border-border/30 pb-3">
               <h2
                 id={`heading-${section.id}`}
@@ -62,14 +59,12 @@ export default function TermsContent({ header, sections }: TermsContentProps) {
               </span>
             </div>
 
-            {/* Paragraphs */}
             <div className="flex flex-col gap-3.5 text-base sm:text-[17px] text-ink leading-relaxed">
               {section.paragraphs.map((para, pIdx) => (
                 <p key={pIdx}>{para}</p>
               ))}
             </div>
 
-            {/* Bullet list if available */}
             {section.bullets && section.bullets.length > 0 && (
               <ul className="mt-2 flex flex-col gap-3 pl-1">
                 {section.bullets.map((bullet) => (
@@ -84,7 +79,6 @@ export default function TermsContent({ header, sections }: TermsContentProps) {
               </ul>
             )}
 
-            {/* Special Contact Details Callout if it's the Contact Section */}
             {section.id === "contact" && (
               <div className="mt-4 rounded-lg bg-surface-alt/70 p-4 sm:p-5 border border-border/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="flex flex-col gap-1">

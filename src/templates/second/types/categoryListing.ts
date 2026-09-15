@@ -42,7 +42,6 @@ export interface SortOption {
 }
 
 export interface CategoryListingFilters {
-  /** Free-text query from the header search bar. */
   search?: string;
   minPrice?: number;
   maxPrice?: number;
@@ -56,7 +55,6 @@ export interface CategoryListingFilters {
   protectionClass?: string[];
   sort?: string;
   page?: number;
-  /** Allows any dynamic client-specific filter facet key. */
   [key: string]: string | number | string[] | undefined;
 }
 

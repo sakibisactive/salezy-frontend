@@ -26,19 +26,14 @@ export default async function ContactPage() {
 
   return (
     <div className="flex w-full min-h-screen flex-col bg-surface overflow-x-hidden">
-      {/* 1. Sub Navbar Breadcrumbs */}
       <ContactBreadcrumbs currentPage="Contact Us" />
 
-      {/* 2. Hero Section (How can help you ?) */}
       <ContactHero data={pageData.hero} />
 
-      {/* 3. Interactive Location Map */}
       <ContactMap data={pageData.map} />
 
-      {/* 4. Branch Location Cards (Office, Studio, Shop) */}
       <ContactLocations locations={pageData.locations} />
 
-      {/* 5. Drop Us a Line (Contact Form & Graphic) */}
       <ContactFormSection
         badge={pageData.formBadge}
         headline={pageData.formHeadline}
@@ -46,16 +41,12 @@ export default async function ContactPage() {
         bannerImage={pageData.bannerImage}
       />
 
-      {/* 6. Meet Our Expert Team (Section 6 in Figma) */}
       {pageData.team && <AboutTeam data={pageData.team} />}
 
-      {/* 7. Features / Trust Badges */}
       <TrustBadges />
 
-      {/* 8. Customers Review Section */}
       <Reviews />
 
-      {/* 9. Multi-tier Footer */}
       <Footer />
     </div>
   );

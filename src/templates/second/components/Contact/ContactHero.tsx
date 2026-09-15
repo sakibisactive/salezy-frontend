@@ -6,7 +6,6 @@ interface ContactHeroProps {
 }
 
 export default function ContactHero({ data, className = "" }: ContactHeroProps) {
-  // Format headline with exactly 4 words per line: "Let us know how" / "we can help you"
   const renderHeadline = (rawText: string) => {
     const words = rawText.split(" ");
     if (words.length >= 8) {
@@ -27,7 +26,6 @@ export default function ContactHero({ data, className = "" }: ContactHeroProps) 
       className={`w-full bg-surface px-4 py-8 sm:px-8 md:px-12 lg:px-16 xl:px-[120px] sm:py-14 ${className}`}
     >
       <div className="mx-auto flex w-full max-w-[1440px] flex-col lg:flex-row items-start gap-8 lg:gap-12 xl:gap-16">
-        {/* Left Column: Headline & Overview (Expanded to 460-480px width) */}
         <div className="flex w-full lg:w-[440px] xl:w-[480px] flex-col items-start gap-4 shrink-0">
           <span className="text-sm sm:text-base font-bold uppercase tracking-wider text-brand">
             {data.badge}
@@ -46,7 +44,6 @@ export default function ContactHero({ data, className = "" }: ContactHeroProps) 
           </div>
         </div>
 
-        {/* Right Column: 2x2 Services Grid (Expands to fill all remaining width seamlessly) */}
         <div className="grid w-full flex-1 grid-cols-1 sm:grid-cols-2 gap-8 lg:gap-10 xl:gap-12">
           {data.services.map((srv) => (
             <div

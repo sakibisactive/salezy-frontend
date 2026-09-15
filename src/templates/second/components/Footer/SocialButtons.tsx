@@ -2,13 +2,6 @@ import Image from "next/image";
 import type { FooterSocialLink } from "@/templates/second/types/footer";
 import SocialIcon from "@/templates/second/components/ui/SocialIcon";
 
-/**
- * Footer social links.
- *
- * Uses the designed SVG asset when one exists for the platform, and falls back
- * to the shared glyph registry otherwise — so a platform added in the backend
- * renders immediately instead of disappearing.
- */
 const BRANDED_ASSETS: Record<string, string> = {
   facebook: "/second/icons/footer/facebook.svg",
   x: "/second/icons/footer/x-twitter.svg",

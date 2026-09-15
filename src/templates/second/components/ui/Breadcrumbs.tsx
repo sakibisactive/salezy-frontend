@@ -66,7 +66,6 @@ export default function Breadcrumbs({
   bgVariant = "soft",
   className = "",
 }: BreadcrumbsProps) {
-  // If explicit items are provided, use them; otherwise construct from currentPage
   const breadcrumbItems: BreadcrumbItem[] =
     items && items.length > 0
       ? items

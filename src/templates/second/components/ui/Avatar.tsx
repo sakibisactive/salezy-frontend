@@ -1,7 +1,6 @@
 import Image from "next/image";
 
 interface AvatarProps {
-  /** Photo URL. Falls back to `initials` when absent. */
   src?: string;
   initials: string;
   name?: string;
@@ -9,12 +8,6 @@ interface AvatarProps {
   className?: string;
 }
 
-/**
- * Profile avatar with an initials fallback.
- *
- * One component for every avatar surface, so a backend that starts returning
- * photo URLs lights them up everywhere without touching call sites.
- */
 export default function Avatar({
   src,
   initials,

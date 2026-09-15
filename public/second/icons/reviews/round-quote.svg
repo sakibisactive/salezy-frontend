@@ -1,6 +1,6 @@
 <svg width="58" height="40" viewBox="0 0 58 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <!-- First Round Closing Quote Comma -->
+  
   <path d="M14 0C21.732 0 28 6.268 28 14C28 19.8 24.4 24.8 19.2 26.8C17.2 30.5 14 34.8 8 39.5C12.5 33.5 14.5 29.2 14.5 27.2C6.2 26.2 0 19.8 0 14C0 6.268 6.268 0 14 0Z" fill="currentColor"/>
-  <!-- Second Round Closing Quote Comma -->
+  
   <path d="M44 0C51.732 0 58 6.268 58 14C58 19.8 54.4 24.8 49.2 26.8C47.2 30.5 44 34.8 38 39.5C42.5 33.5 44.5 29.2 44.5 27.2C36.2 26.2 30 19.8 30 14C30 6.268 36.268 0 44 0Z" fill="currentColor"/>
 </svg>

@@ -20,11 +20,8 @@ export interface HeroPromo {
   cta: WidgetCta;
   image: WidgetImage;
 
-  /** Numeric amount so it can be formatted for any locale and currency. */
   price: number;
-  /** Optional per-widget currency override; defaults to the site currency. */
   currency?: string;
-  /** Optional qualifier rendered before the amount, e.g. "From". */
   pricePrefix?: string;
 
   slides: HeroPromoSlide[];

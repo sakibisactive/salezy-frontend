@@ -70,7 +70,6 @@ body:has([data-template="second"]) {
   --color-danger: #db4444;
   --color-logo: #052f4a;
 
-  /* Neutrals extracted from components so no utility hardcodes a hex value. */
   --color-ink-muted: #727891;
   --color-ink-deep-slate: #303445;
   --color-ink-graphite: #2d2d2d;
@@ -140,8 +139,6 @@ body:has([data-template="second"]) {
   --color-slate-muted: var(--color-slate-muted);
   --color-logo: var(--color-logo);
 
-  /* Neutrals extracted from components. Must be registered here or the
-     matching Tailwind utilities emit no CSS at all. */
   --color-ink-muted: var(--color-ink-muted);
   --color-ink-deep-slate: var(--color-ink-deep-slate);
   --color-ink-graphite: var(--color-ink-graphite);

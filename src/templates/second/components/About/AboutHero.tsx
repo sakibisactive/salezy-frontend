@@ -31,7 +31,6 @@ export default function AboutHero({ data, className = "" }: AboutHeroProps) {
       className={`w-full bg-surface px-4 py-8 sm:px-8 md:px-12 lg:px-16 xl:px-[120px] sm:py-14 ${className}`}
     >
       <div className="mx-auto flex w-full max-w-[1440px] flex-col lg:flex-row items-center lg:items-stretch gap-10 lg:gap-12 xl:gap-16">
-        {/* Left Column: Big Hero Banner Graphic (Left side in Figma Frame 2147224168) */}
         <div className="relative w-full lg:w-[480px] xl:w-[560px] h-[380px] sm:h-[480px] lg:h-[628px] shrink-0 overflow-hidden rounded-2xl border border-border/40 shadow-md group">
           <Image
             src={data.mainImage}
@@ -43,9 +42,7 @@ export default function AboutHero({ data, className = "" }: AboutHeroProps) {
           />
         </div>
 
-        {/* Right Column: Narrative & 4 Visible Thumbnails strictly aligned flush with bottom */}
         <div className="flex flex-1 flex-col justify-between items-start lg:h-[628px] w-full min-w-0">
-          {/* Top text block */}
           <div className="flex flex-col items-start gap-4 sm:gap-5 w-full">
             <HighlightedHeading
               as="h1"
@@ -61,7 +58,6 @@ export default function AboutHero({ data, className = "" }: AboutHeroProps) {
             </div>
           </div>
 
-          {/* 4 Visible Thumbnails Gallery with Smooth Scroll Arrow Button (Strictly flush at bottom) */}
           {data.thumbnails && data.thumbnails.length > 0 && (
             <div className="relative flex w-full items-center gap-3 pt-4 pb-0 mt-auto">
               <div
@@ -89,7 +85,6 @@ export default function AboutHero({ data, className = "" }: AboutHeroProps) {
                 ))}
               </div>
 
-              {/* Next Navigation Arrow Button (Sitting right beside the thumbnail strip) */}
               <button
                 type="button"
                 onClick={handleNextScroll}

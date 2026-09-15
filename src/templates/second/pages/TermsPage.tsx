@@ -21,16 +21,12 @@ export default async function TermsPage() {
 
   return (
     <div className="flex w-full min-h-screen flex-col bg-surface overflow-x-hidden">
-      {/* 1. Sub Navbar Breadcrumbs */}
       <TermsBreadcrumbs currentPage={data.breadcrumbCurrent} />
 
-      {/* 2. Main Terms Layout (Sticky TOC + Content Cards) */}
       <TermsContainer data={data} />
 
-      {/* 3. Customer Reviews Slider */}
       <Reviews />
 
-      {/* 4. Footer */}
       <Footer />
     </div>
   );

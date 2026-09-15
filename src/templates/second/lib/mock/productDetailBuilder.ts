@@ -11,15 +11,6 @@ import { mockProductDetail } from "@/templates/second/lib/mock/productDetail";
 import { discountPercent } from "@/lib/format";
 import { routes } from "@/config/routes";
 
-/**
- * Builds a complete detail page for any catalog product.
- *
- * Every one of the catalog's products resolves to a coherent page — specs,
- * gallery, options and reviews are derived from the product's own attributes
- * instead of falling back to one hardcoded iPhone record.
- */
-
-/** Deterministic hash so the same product always renders the same sample content. */
 function seedOf(value: string): number {
   let hash = 0;
   for (let i = 0; i < value.length; i += 1) {
@@ -64,7 +55,6 @@ const REGIONS = [
   { id: "global", name: "Global" },
 ] as const;
 
-/** Storage ladders differ by category, so options stay plausible per product. */
 const STORAGE_BY_CATEGORY: Record<string, string[]> = {
   phones: ["128GB", "256GB", "512GB", "1TB"],
   computers: ["256GB", "512GB", "1TB", "2TB"],
@@ -76,8 +66,6 @@ const STORAGE_BY_CATEGORY: Record<string, string[]> = {
 };
 
 function buildGallery(product: CatalogProduct): ProductGalleryImage[] {
-  // The mock asset library has one render per product, so the gallery reuses it
-  // at different crops. A backend returning several images replaces this wholesale.
   const angles = ["Front view", "Angle view", "Detail view", "In the box"];
   return angles.map((angle, index) => ({
     id: `${product.slug}-img-${index}`,
@@ -144,7 +132,6 @@ function buildSpecs(product: CatalogProduct): ProductSpecGroup[] {
   return groups;
 }
 
-/** A distribution that actually sums to the review total. */
 function buildReviewSummary(product: CatalogProduct): ProductRatingSummary {
   const total = Math.max(product.reviewCount, 1);
   const weights =
@@ -156,7 +143,6 @@ function buildReviewSummary(product: CatalogProduct): ProductRatingSummary {
 
   const labels = ["Excellent", "Good", "Average", "Poor"];
   const counts = weights.map((weight) => Math.round(total * weight));
-  // Absorb rounding drift into the largest bucket so the counts sum exactly.
   counts[0] += total - counts.reduce((sum, count) => sum + count, 0);
 
   return {

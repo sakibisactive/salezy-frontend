@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useWishlistStore } from "@/templates/second/store/useWishlistStore";
+import { useWishlistStore } from "@/store/useWishlistStore";
+import { useUiStore } from "@/store/useUiStore";
 import { MenuIcon, CloseIcon, HeartIcon, UserIcon } from "./icons";
 import type { NavLink } from "@/templates/second/types/nav";
 import { routes } from "@/config/routes";
@@ -12,7 +13,6 @@ interface MobileMenuProps {
   links: NavLink[];
   accountHref?: string;
   wishlistHref?: string;
-  /** Heading shown at the top of the drawer. */
   title?: string;
 }
 
@@ -22,7 +22,8 @@ export default function MobileMenu({
   wishlistHref = routes.accountTab("wishlist"),
   title = "MENU",
 }: MobileMenuProps) {
-  const [isOpen, setIsOpen] = useState(false);
+  const isOpen = useUiStore((state) => state.isMobileMenuOpen);
+  const setIsOpen = useUiStore((state) => state.setMobileMenuOpen);
   const pathname = usePathname();
   const wishlistCount = useWishlistStore((state) => state.ids.length);
 

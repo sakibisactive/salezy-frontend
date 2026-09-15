@@ -14,20 +14,10 @@ import { AVAILABLE_CATEGORIES } from "@/templates/second/lib/mock/categories";
 import { routes } from "@/config/routes";
 import { formatMoney } from "@/lib/format";
 
-/**
- * The listing engine that backs `/category/[slug]`, `/best-selling`,
- * `/new-arrivals` and header search.
- *
- * Everything on this page — chips, facets, option counts, price bounds — is
- * derived from the catalog, so the sidebar can never advertise a filter that
- * returns nothing, and a larger backend catalog widens the facets on its own.
- */
-
 export const DEFAULT_PAGE_SIZE = Number(process.env.NEXT_PUBLIC_PAGE_SIZE ?? 9);
 
 export type ArrayGroupId = string;
 
-/** Normalised once at module load; a live backend feeds the same pipeline. */
 export const ALL_PRODUCTS: CatalogProduct[] = normalizeCatalog(CATALOG_PRODUCTS);
 
 export const CATEGORY_CHIPS: CategoryChip[] = AVAILABLE_CATEGORIES.map((cat) => ({
@@ -45,7 +35,6 @@ export const SORT_OPTIONS: SortOption[] = [
   { id: "newest", label: "Newest Arrivals" },
 ];
 
-/** Human labels for facet values that should not be title-cased mechanically. */
 const FACET_LABELS: Record<string, string> = {
   "in-stock": "In Stock",
   "pre-order": "Pre Order",
@@ -134,7 +123,6 @@ function compareMemory(a: string, b: string): number {
   const memA = parseMemory(a);
   const memB = parseMemory(b);
   if (memA && memB) {
-    // First all GB in ascending numeric order, then all TB in ascending numeric order
     if (memA.unit !== memB.unit) {
       return memA.unit === "gb" ? -1 : 1;
     }
@@ -146,20 +134,16 @@ function compareMemory(a: string, b: string): number {
 }
 
 const CHIPSET_SORT_ORDER: Record<string, number> = {
-  // Apple Ecosystem
   bionic: 10,
   m3: 20,
-  // Mobile Flagship & Performance
   snapdragon: 30,
   tensor: 40,
   dimensity: 50,
   exynos: 60,
-  // PC & Laptop High Performance
   "intel-i9": 70,
   "intel-i7": 80,
   "ryzen-9": 90,
   "ryzen-7": 100,
-  // Console & Handheld
   "custom-amd": 110,
   tegra: 120,
 };
@@ -219,7 +203,6 @@ function compareOptions(groupId: string, a: string, b: string): number {
   return facetLabel(a).localeCompare(facetLabel(b));
 }
 
-/** Which product field supplies each facet group's values. */
 function facetValuesFor(product: CatalogProduct, groupId: ArrayGroupId): string[] {
   switch (groupId) {
     case "availability":
@@ -257,11 +240,6 @@ const PREFERRED_GROUP_ORDER: string[] = [
   "protectionClass",
 ];
 
-/**
- * Facets for the products actually in scope, so counts are truthful and empty
- * groups disappear rather than offering dead options. Dynamically discovers
- * whatever attributes exist in the products, allowing clients to have arbitrary catalogs.
- */
 export function buildFilterGroups(products: CatalogProduct[]): FilterGroup[] {
   if (!products.length) return [];
 
@@ -277,7 +255,6 @@ export function buildFilterGroups(products: CatalogProduct[]): FilterGroup[] {
     groups.push({ id: "price", label: "Price", kind: "range", minPrice, maxPrice });
   }
 
-  // Discover all attribute keys present on the products in scope
   const presentKeys = new Set<string>();
   if (products.some((p) => p.availability)) presentKeys.add("availability");
   if (products.some((p) => p.brand)) presentKeys.add("brand");
@@ -289,7 +266,6 @@ export function buildFilterGroups(products: CatalogProduct[]): FilterGroup[] {
     }
   }
 
-  // Sort groups: preferred order first, then any custom client keys alphabetically
   const sortedKeys = Array.from(presentKeys).sort((a, b) => {
     const indexA = PREFERRED_GROUP_ORDER.indexOf(a);
     const indexB = PREFERRED_GROUP_ORDER.indexOf(b);
@@ -301,12 +277,9 @@ export function buildFilterGroups(products: CatalogProduct[]): FilterGroup[] {
 
   for (const key of sortedKeys) {
     const options = buildOptions(products, key);
-    // A single-value facet filters nothing (e.g. if all products share 1 brand or 1 attribute)
     if (options.length < 2) continue;
 
-    // Searchable if there are many options
     const isSearchable = options.length > 5;
-    // Collapse secondary attributes by default to keep the sidebar tidy
     const isCollapsed = key !== "availability" && key !== "brand" && key !== "memory";
 
     groups.push({
@@ -323,7 +296,6 @@ export function buildFilterGroups(products: CatalogProduct[]): FilterGroup[] {
 
 export const FILTER_GROUPS: FilterGroup[] = buildFilterGroups(ALL_PRODUCTS);
 
-/** Curated rails are badge-driven, with a rating/recency fallback. */
 function matchesSlug(product: CatalogProduct, slug: string): boolean {
   if (!slug || slug === "all" || slug === "products") return true;
 
@@ -400,7 +372,6 @@ function labelForSlug(slug: string, chip?: CategoryChip): string {
   return special[slug] ?? chip?.label ?? facetLabel(slug);
 }
 
-/** Chips describing what is currently narrowing the results, for the applied-filters bar. */
 function buildAppliedFilters(
   filters: CategoryListingFilters,
   groups: FilterGroup[]
@@ -444,8 +415,6 @@ export function buildCategoryListingMock(
 ): CategoryListingData {
   const activeChip = CATEGORY_CHIPS.find((chip) => chip.slug === slug);
 
-  // Facets describe the category before user filters, so options never vanish
-  // the moment one is selected.
   const inCategory = catalog.filter((product) => matchesSlug(product, slug));
   const scoped = filters.search ? searchProducts(inCategory, filters.search) : inCategory;
   const filterGroups = buildFilterGroups(scoped.length ? scoped : inCategory);
@@ -480,7 +449,6 @@ export function buildCategoryListingMock(
   };
 }
 
-/** Shared helpers for the other mock modules, so no rail hardcodes a product list. */
 export function productsByBadge(badge: string, limit: number): Product[] {
   return ALL_PRODUCTS.filter((product) => product.badges.includes(badge as never)).slice(0, limit);
 }

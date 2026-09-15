@@ -1,17 +1,6 @@
-/**
- * Universal HTTP bridge shared by every template.
- *
- * Contract: the UI never knows whether data came from a live backend or from
- * `lib/mock/`. Connecting a real database means setting NEXT_PUBLIC_API_BASE_URL
- * — no component, page, or store changes.
- */
 
 const rawUrl = process.env.NEXT_PUBLIC_API_BASE_URL?.trim() ?? "";
 
-/**
- * Treat obviously-unreachable placeholder hosts as "unset" so the app runs on
- * mock data instead of burning a 10s timeout on a DNS failure per request.
- */
 const isPlaceholder =
   !rawUrl ||
   rawUrl === "https://" ||
@@ -21,10 +10,8 @@ const isPlaceholder =
 
 export const API_BASE_URL = isPlaceholder ? "" : rawUrl;
 
-/** True while the app is serving mock data because no backend is configured. */
 export const IS_MOCK_MODE = API_BASE_URL === "";
 
-/** Sentinel returned by `apiClient` when no backend is configured. */
 export const MOCK_MODE_ERROR = "MOCK_MODE_ACTIVE";
 
 export function apiUrl(path: string): string {
@@ -33,7 +20,6 @@ export function apiUrl(path: string): string {
   return `${API_BASE_URL.replace(/\/$/, "")}${suffix}`;
 }
 
-/** Next.js fetch caching options, typed so callers don't need `as any`. */
 export interface NextFetchOptions {
   revalidate?: number | false;
   tags?: string[];
@@ -70,10 +56,6 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
 }
 
-/**
- * Low-level fetch with timeout, auth, idempotency and envelope unwrapping.
- * Never throws — failures are returned as `{ ok: false, error }`.
- */
 export async function apiClient<T>(
   path: string,
   options: ApiClientOptions = {}
@@ -135,7 +117,6 @@ export async function apiClient<T>(
       return { ok: false, status: response.status, data: null, error: message, message };
     }
 
-    // Unwrap `{ success, data }` envelopes; pass raw payloads straight through.
     const envelope = isRecord(body) ? (body as DataEnvelope) : null;
     const payload =
       envelope && "data" in envelope && envelope.success !== undefined ? envelope.data : body;

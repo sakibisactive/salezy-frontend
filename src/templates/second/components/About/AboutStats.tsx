@@ -26,8 +26,6 @@ export default function AboutStats({ data, className = "" }: AboutStatsProps) {
 
         <div className="absolute inset-0 bg-[#280900]/85 backdrop-blur-[1px]" />
 
-        {/* The grid tracks the number of stats, so adding or removing one
-            re-flows instead of leaving a gap. */}
         <div className="relative z-10 grid w-full grid-cols-2 gap-6 px-6 py-12 text-center text-white sm:gap-8 sm:px-10 sm:py-16 md:grid-cols-3 lg:grid-cols-5">
           {data.items.map((stat) => (
             <div key={stat.id} className="flex flex-col items-center justify-center gap-1.5">

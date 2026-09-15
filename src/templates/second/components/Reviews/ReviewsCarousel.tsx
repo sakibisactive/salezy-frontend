@@ -5,7 +5,6 @@ import type { Review } from "@/templates/second/types/reviews";
 import ReviewCard from "./ReviewCard";
 import { ArrowLeftIcon, ArrowRightIcon } from "./icons";
 
-/** How many cards are visible at the widest breakpoint. */
 const PAGE_SIZE = 3;
 
 interface ReviewsCarouselProps {
@@ -16,7 +15,6 @@ export default function ReviewsCarousel({ reviews }: ReviewsCarouselProps) {
   const [page, setPage] = useState(0);
   const pageCount = Math.max(1, Math.ceil(reviews.length / PAGE_SIZE));
 
-  // Wrap around so the arrows are never dead ends.
   const go = (delta: number) => setPage((current) => (current + delta + pageCount) % pageCount);
 
   const visible = reviews.slice(page * PAGE_SIZE, page * PAGE_SIZE + PAGE_SIZE);

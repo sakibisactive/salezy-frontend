@@ -5,10 +5,8 @@ export interface Review {
   authorAvatarSrc: string;
   authorAvatarAlt: string;
   rating: number;
-  /** Optional context the card renders when present. */
   authorRole?: string;
   publishedAt?: string;
-  /** Product this review refers to, for deep-linking. */
   productSlug?: string;
 }
 

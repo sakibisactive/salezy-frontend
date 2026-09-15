@@ -11,7 +11,6 @@ interface CartItemListProps {
   emptyTitle?: string;
   emptyDescription?: string;
   emptyActionLabel?: string;
-  /** Placeholder rows rendered before the client cart is known. */
   skeletonRows?: number;
 }
 
@@ -27,8 +26,6 @@ export default function CartItemList({
   const removeItem = useCartStore((state) => state.removeItem);
   const isHydrated = useCartStore((state) => state.isHydrated);
 
-  // The cart lives in client storage, so the server cannot know it. Show a
-  // skeleton rather than claiming the cart is empty and then contradicting it.
   if (!isHydrated) {
     return (
       <div className="flex w-full flex-col gap-4" aria-busy="true" aria-label="Loading cart">

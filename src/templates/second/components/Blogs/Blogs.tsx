@@ -6,9 +6,7 @@ import BlogCard from "./BlogCard";
 import { ArrowCircleIcon } from "./icons";
 
 interface BlogsProps {
-  /** Inject data to reuse this section anywhere; omit to self-fetch. */
   data?: BlogsData;
-  /** How many compact posts sit beside the featured one. */
   compactLimit?: number;
   className?: string;
 }
@@ -18,8 +16,6 @@ export default async function Blogs({ data, compactLimit = 3, className = "" }: 
   if (!posts.length) return null;
 
   const featuredPost = posts.find((post) => post.featured) ?? posts[0];
-  // The rail sits next to the featured card, so it is capped rather than
-  // growing with however many posts the API returns.
   const compactPosts = posts
     .filter((post) => post.id !== featuredPost?.id)
     .slice(0, compactLimit);
