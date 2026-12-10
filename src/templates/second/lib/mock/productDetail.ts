@@ -347,7 +347,7 @@ export const mockProductDetail: ProductDetailData = {
     {
       id: "rel-5",
       name: "Apple iPad Pro M4 Edition",
-      imageSrc: "/second/images/categories/tablets-apple-devices.png",
+      imageSrc: "/second/images/categories/tablets-apple-devices.webp",
       imageAlt: "Apple iPad Pro M4 Edition",
       price: 1099,
       originalPrice: 1199,

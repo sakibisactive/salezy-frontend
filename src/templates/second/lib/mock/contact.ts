@@ -80,6 +80,6 @@ export const initialContactPageData: ContactPageData = {
   formHeadline: "Drop Us a Line",
   formSubtitle:
     "Your email address will not be published. Required fields are marked *",
-  bannerImage: "/second/images/contact/contact-banner.png",
+  bannerImage: "/second/images/contact/contact-banner.webp",
   team: { ...initialAboutPageData.team },
 };

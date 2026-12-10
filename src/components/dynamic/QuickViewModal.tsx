@@ -36,7 +36,7 @@ function QuickViewContent({ product, onClose }: QuickViewContentProps) {
     product.imageSrc ||
     product.image?.src ||
     (Array.isArray(product.images) && product.images[0]?.src) ||
-    "/second/images/categories/laptops.png";
+    "/second/images/categories/laptops.webp";
   const name = product.name || product.title || "Product Details";
   const price = product.price ?? 0;
   const originalPrice = product.originalPrice;

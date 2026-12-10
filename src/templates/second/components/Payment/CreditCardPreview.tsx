@@ -44,7 +44,7 @@ export default function CreditCardPreview({ className = "" }: CreditCardPreviewP
       <div
         className="pointer-events-none absolute inset-0 -z-0 opacity-15 mix-blend-overlay"
         style={{
-          backgroundImage: "url(/second/images/payment/card-noise.png)",
+          backgroundImage: "url(/second/images/payment/card-noise.webp)",
           backgroundSize: "cover",
         }}
       />

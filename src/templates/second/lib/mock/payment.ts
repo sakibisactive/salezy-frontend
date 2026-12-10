@@ -24,7 +24,7 @@ export const mockPaymentOrderItems: PaymentOrderItem[] = [
     id: "item-3",
     name: "Apple Watch Series 9 GPS 41mm",
     price: 399,
-    image: "/second/images/payment/mini-watch.png",
+    image: "/second/images/payment/mini-watch.webp",
     quantity: 1,
   },
 ];

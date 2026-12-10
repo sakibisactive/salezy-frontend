@@ -17,7 +17,7 @@ export default function ContactFormSection({
   badge = "Contact form",
   headline = "Drop Us a Line",
   subtitle = "Your email address will not be published. Required fields are marked *",
-  bannerImage = "/second/images/contact/contact-banner.png",
+  bannerImage = "/second/images/contact/contact-banner.webp",
   className = "",
 }: ContactFormSectionProps) {
   const [formData, setFormData] = useState<ContactFormData>({

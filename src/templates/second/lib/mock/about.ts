@@ -10,14 +10,14 @@ export const initialAboutPageData: AboutPageData = {
       "Ius ferri velit sanctus cu, sed at soleat accusata. Dictas prompta et Ut placerat legendos interpre. Donec vitae sapien ut libero venenatis faucibus. Nullam quis ante. Etiam sit amet orci eget eros faucibus tincidunt.",
       "Quis commodo odio aenean sed adipiscing. Turpis massa tincidunt dui ut ornare lectus. Auctor elit sed vulputate mi sit amet. Commodo consequat duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
     ],
-    mainImage: "/second/images/about/about-hero-main.png",
+    mainImage: "/second/images/about/about-hero-main.webp",
     mainImageAlt: `${siteConfig.name} headquarters and team`,
     thumbnails: [
-      "/second/images/about/about-thumb-3.png",
-      "/second/images/about/about-thumb-1.png",
-      "/second/images/about/about-thumb-2.png",
-      "/second/images/about/performance-1.png",
-      "/second/images/about/performance-2.png",
+      "/second/images/about/about-thumb-3.webp",
+      "/second/images/about/about-thumb-1.webp",
+      "/second/images/about/about-thumb-2.webp",
+      "/second/images/about/performance-1.webp",
+      "/second/images/about/performance-2.webp",
       "/second/images/about/team-1.png",
     ],
     thumbnailAlts: [
@@ -98,8 +98,8 @@ export const initialAboutPageData: AboutPageData = {
       "Ius ferri velit sanctus cu, sed at soleat accusata. Dictas prompta et Ut placerat legendos interpre.Donec vitae sapien ut libero venenatis faucibus.",
     ],
     images: [
-      "/second/images/about/performance-1.png",
-      "/second/images/about/performance-2.png",
+      "/second/images/about/performance-1.webp",
+      "/second/images/about/performance-2.webp",
     ],
     imageAlts: ["Fulfilment centre", "Customer support desk"],
     pillars: [

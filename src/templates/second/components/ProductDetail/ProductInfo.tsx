@@ -63,7 +63,7 @@ export default function ProductInfo({ product }: ProductInfoProps) {
         name: product.name,
         slug: product.slug,
         href: (product as { href?: string }).href || `/product/${product.slug || product.id}`,
-        imageSrc: product.images[0]?.src || "/second/images/categories/laptops.png",
+        imageSrc: product.images[0]?.src || "/second/images/categories/laptops.webp",
         price: product.price,
         originalPrice: product.originalPrice,
       });
@@ -84,7 +84,7 @@ export default function ProductInfo({ product }: ProductInfoProps) {
       productId: product.id,
       name: `${product.name}${selectedStorageObj ? ` ${selectedStorageObj.name}` : ""}`,
       slug: product.slug,
-      image: product.images[0]?.src || "/second/images/categories/laptops.png",
+      image: product.images[0]?.src || "/second/images/categories/laptops.webp",
       price: product.price,
       originalPrice: product.originalPrice,
       quantity: Math.min(quantity, maxQuantity),

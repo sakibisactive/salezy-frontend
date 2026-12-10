@@ -11,7 +11,7 @@ export default function AuthCollage({ className = "" }: AuthCollageProps) {
     >
       <div className="relative w-full h-[640px] flex items-center justify-center">
         <Image
-          src="/second/images/auth/auth-collage.png"
+          src="/second/images/auth/auth-collage.webp"
           alt="Salezy Shopping & Lifestyle Collage"
           fill
           priority
